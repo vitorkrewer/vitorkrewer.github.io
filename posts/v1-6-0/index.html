@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores</title>
+  <meta name="description" content="A versão v1.6.0 eleva a edição rich text com suporte completo a cores e alinhamento de texto. Apresentamos também o novo Portable Mode e sugestões de tags…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/v1-6-0/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores" />
+  <meta property="og:description" content="A versão v1.6.0 eleva a edição rich text com suporte completo a cores e alinhamento de texto. Apresentamos também o novo Portable Mode e sugestões de tags…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/v1-6-0/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-10-08T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Rich Text" />
+  <meta property="article:tag" content="Portable Mode" />
+  <meta property="article:tag" content="Release" />
+  <meta property="article:tag" content="Magnetares Notes" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores" />
+  <meta name="twitter:description" content="A versão v1.6.0 eleva a edição rich text com suporte completo a cores e alinhamento de texto. Apresentamos também o novo Portable Mode e sugestões de tags…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/v1-6-0/#article",
+      "headline": "Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores",
+      "description": "A versão v1.6.0 eleva a edição rich text com suporte completo a cores e alinhamento de texto. Apresentamos também o novo Portable Mode e sugestões de tags…",
+      "datePublished": "2026-10-08T12:00:00-03:00",
+      "dateModified": "2026-10-08T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 351,
+      "keywords": "Rich Text, Portable Mode, Release, Magnetares Notes",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/v1-6-0/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Magnetares Notes"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores",
+          "item": "https://aleatorioehipersensivel.com.br/posts/v1-6-0/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-10-08">08 de outubro de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Magnetares Notes</strong> (7 de 16)</span>
+            <a href="../../index.html?tag=Rich Text" class="post-tag" style="text-decoration:none">#Rich Text</a><a href="../../index.html?tag=Portable Mode" class="post-tag" style="text-decoration:none">#Portable Mode</a><a href="../../index.html?tag=Release" class="post-tag" style="text-decoration:none">#Release</a><a href="../../index.html?tag=Magnetares Notes" class="post-tag" style="text-decoration:none">#Magnetares Notes</a>
+            <span class="post-read-time">⏱ 3 min</span>
+            
+            <a href="../../projects.html?highlight=9" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Magnetares Notes</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>O <strong>Magnetares Notes</strong> atinge um novo patamar de usabilidade e produtividade. Apresentamos a tão aguardada v1.6.0, projetada do zero para agradar criadores de conteúdo que valorizam a estética textual e pessoas dinâmicas que trabalham em movimento!</p>
+<h2>Modo Portátil Autocontido (Pendrive Ready) 💾</h2>
+<p>Queríamos que suas ideias te acompanhassem onde quer que você estivesse. Agora, basta que o seu executável Magnetares detecte uma pasta chamada <code>data/</code> ou o arquivo <code>portable.dat</code> ao seu lado, e automaticamente toda a persistência de dados muda!</p>
+<p>Nenhum arquivo solto nas pastas sensíveis de <code>%APPDATA%</code> ou de Perfil de Usuário. Leve seu banco de dados SQLite num Pendrive, em um HD Externo ou mesmo salvo dentro de uma pasta criptografada do Google Drive. Portabilidade sem abrir mão da segurança!</p>
+<h2>Edição Rich Text Subiu de Nível 📝</h2>
+<p>Ouvimos a comunidade que desejava mais controle estético:</p>
+<ul>
+<li><strong>Alinhamento:</strong> Todo o controle que faltava (Esquerda, Centro, Direita, Justificado).</li>
+<li><strong>Cores Especiais:</strong> Removido o ultrapassado color-picker nativo. Introduzimos um painel de cores flutuante polido com uma paleta de 20 cores pré-configuradas do Magnetares Design System, mais o botão de reversão ao contraste de sistema.</li>
+<li><strong>Espaçamento entre Linhas:</strong> Um elegante menu para escolher entrelinhas (Simples, 1.15, 1.5 e Duplo). Seus parágrafos, suas regras.</li>
+</ul>
+<h2>Etiquetamento (Tagging) Super Inteligente 🏷️</h2>
+<p>Classificar suas notas ficou mais fácil do que nunca. Ao adicionar uma tag (etiqueta), um dropdown ultrarrápido sugere etiquetas baseando-se no que já existe no seu repositório. Mostramos o ícone atual e prevenimos duplicação.
+E tem mais: Se a área de navegação lateral (Sidebar) ficar cheia demais de tags (temos usuários extremos, acredite!), você pode <strong>contraí-las de forma unificada e colapsável</strong>, focando no que realmente importa na sua tela.</p>
+<h2>Windows Nativo</h2>
+<p>Para integrar perfeitamente com a usabilidade de sistema desktop, movemos todos os controles de janela para a barra de topo global (<em>TitleBar</em>), tornando o arrasto das janelas, minimização e maximização da UI algo indistinguível das outras dezenas de ferramentas do seu arsenal.</p>
+<p>Curtiu as novas melhorias? Continue explorando o sistema e não deixe de participar da comunidade do projeto (que se tornou legalmente Source-Available e focado em uso pessoal).</p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Magnetares Notes</h3>
+              </div>
+              <span class="series-counter">Parte 7 de 16</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <a href="../../posts/v1-5-0/" class="series-btn series-btn-prev">
+                <span class="series-btn-sub">← Artigo anterior</span>
+                <span class="series-btn-title">Magnetares Notes v1.5.0: Code Snippets de Primeira Classe</span>
+              </a>
+              
+              <a href="../../posts/v1-7-0/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">Magnetares Notes v1.7.0: Backup, Live Preview e Sincronização Unificada!</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 16 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="">
+                  <a href="../../posts/v1-0-0/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Bem-vindo ao Magnetares Notes: Onde Pensamentos Ganham Gravidade Própria</span>
+                    <span class="series-item-date">24 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v1-1-0/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Magnetares Notes v1.1.0: Pastas Personalizadas, Cores, Ícones e Integridade Local</span>
+                    <span class="series-item-date">25 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v1-2-0/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Magnetares Notes v1.2.0: Editor Ampliado e Sincronização Automática</span>
+                    <span class="series-item-date">28 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v1-3-0/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Magnetares Notes v1.3.0: Novo AppImage e Site Atualizado</span>
+                    <span class="series-item-date">06 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v1-4-0/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Magnetares Notes v1.4.0: Mural de Stickers e Quadros Dinâmicos</span>
+                    <span class="series-item-date">06 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v1-5-0/">
+                    <span class="series-item-num">#6</span>
+                    <span class="series-item-title">Magnetares Notes v1.5.0: Code Snippets de Primeira Classe</span>
+                    <span class="series-item-date">07 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="current">
+                  <a href="../../posts/v1-6-0/">
+                    <span class="series-item-num">#7</span>
+                    <span class="series-item-title">Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores</span>
+                    <span class="series-item-date">08 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v1-7-0/">
+                    <span class="series-item-num">#8</span>
+                    <span class="series-item-title">Magnetares Notes v1.7.0: Backup, Live Preview e Sincronização Unificada!</span>
+                    <span class="series-item-date">08 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/modo-foco-identidade/">
+                    <span class="series-item-num">#9</span>
+                    <span class="series-item-title">Aulas da faculdade, foco e o caminho para a v1.9.0</span>
+                    <span class="series-item-date">12 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v1-8-0/">
+                    <span class="series-item-num">#10</span>
+                    <span class="series-item-title">Magnetares Notes v1.8.0: Novo Módulo de Listas &amp; Tarefas, Prioridades Semânticas e Modais Nativos!</span>
+                    <span class="series-item-date">12 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pendrive-multiverse-markdown/">
+                    <span class="series-item-num">#11</span>
+                    <span class="series-item-title">Portabilidade total e Markdown com vida</span>
+                    <span class="series-item-date">13 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/ciencias-exatas-biologicas-abnt/">
+                    <span class="series-item-num">#12</span>
+                    <span class="series-item-title">Fórmulas KaTeX, Diagramas Mermaid, Active Recall e Exportação ABNT</span>
+                    <span class="series-item-date">14 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/correcoes-atualizacoes-melhorias/">
+                    <span class="series-item-num">#13</span>
+                    <span class="series-item-title">Dia para Correções, Atualizações e Melhorias</span>
+                    <span class="series-item-date">16 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v1-9-0/">
+                    <span class="series-item-num">#14</span>
+                    <span class="series-item-title">Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada</span>
+                    <span class="series-item-date">03 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v2-0-0/">
+                    <span class="series-item-num">#15</span>
+                    <span class="series-item-title">Magnetares Notes v2.0.0: O Novo Fluxo de Ideias</span>
+                    <span class="series-item-date">12 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/v2-1-0/">
+                    <span class="series-item-num">#16</span>
+                    <span class="series-item-title">Magnetares Notes v2.1.0: Galeria de Templates, Minhas Conexões e Salto de Desempenho</span>
+                    <span class="series-item-date">25 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Por que comecei o Pulsares Explorer: seis programas abertos, muitos rascunhos e um plano antes do código</title>
+  <meta name="description" content="Olhei para a barra de tarefas e contei seis janelas abertas para fazer uma única coisa. Como os rascunhos e conversas com Gemini, ChatGPT e Claude deram…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-por-que-construi/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Por que comecei o Pulsares Explorer: seis programas abertos, muitos rascunhos e um plano antes do código" />
+  <meta property="og:description" content="Olhei para a barra de tarefas e contei seis janelas abertas para fazer uma única coisa. Como os rascunhos e conversas com Gemini, ChatGPT e Claude deram…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-por-que-construi/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/content/posts/images/shot-1-explorer-light.png" />
+  <meta property="article:published_time" content="2026-11-04T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Pulsares Explorer" />
+  <meta property="article:tag" content="Go" />
+  <meta property="article:tag" content="Wails" />
+  <meta property="article:tag" content="React" />
+  <meta property="article:tag" content="TypeScript" />
+  <meta property="article:tag" content="SQLite" />
+  <meta property="article:tag" content="Local-First" />
+  <meta property="article:tag" content="Engenharia de Software" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Por que comecei o Pulsares Explorer: seis programas abertos, muitos rascunhos e um plano antes do código" />
+  <meta name="twitter:description" content="Olhei para a barra de tarefas e contei seis janelas abertas para fazer uma única coisa. Como os rascunhos e conversas com Gemini, ChatGPT e Claude deram…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/content/posts/images/shot-1-explorer-light.png" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-por-que-construi/#article",
+      "headline": "Por que comecei o Pulsares Explorer: seis programas abertos, muitos rascunhos e um plano antes do código",
+      "description": "Olhei para a barra de tarefas e contei seis janelas abertas para fazer uma única coisa. Como os rascunhos e conversas com Gemini, ChatGPT e Claude deram…",
+      "datePublished": "2026-11-04T12:00:00-03:00",
+      "dateModified": "2026-11-04T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 1268,
+      "keywords": "Pulsares Explorer, Go, Wails, React, TypeScript, SQLite, Local-First, Engenharia de Software",
+      "image": "https://aleatorioehipersensivel.com.br/content/posts/images/shot-1-explorer-light.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-por-que-construi/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Pulsares Explorer"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Por que comecei o Pulsares Explorer: seis programas abertos, muitos rascunhos e um plano antes do código",
+          "item": "https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-por-que-construi/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Por que comecei o Pulsares Explorer: seis programas abertos, muitos rascunhos e um plano antes do código
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-11-04">04 de novembro de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Pulsares Explorer</strong> (1 de 5)</span>
+            <a href="../../index.html?tag=Pulsares Explorer" class="post-tag" style="text-decoration:none">#Pulsares Explorer</a><a href="../../index.html?tag=Go" class="post-tag" style="text-decoration:none">#Go</a><a href="../../index.html?tag=Wails" class="post-tag" style="text-decoration:none">#Wails</a><a href="../../index.html?tag=React" class="post-tag" style="text-decoration:none">#React</a><a href="../../index.html?tag=TypeScript" class="post-tag" style="text-decoration:none">#TypeScript</a><a href="../../index.html?tag=SQLite" class="post-tag" style="text-decoration:none">#SQLite</a><a href="../../index.html?tag=Local-First" class="post-tag" style="text-decoration:none">#Local-First</a><a href="../../index.html?tag=Engenharia de Software" class="post-tag" style="text-decoration:none">#Engenharia de Software</a>
+            <span class="post-read-time">⏱ 7 min</span>
+            
+            <a href="../../projects.html?highlight=12" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Pulsares Explorer</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>Olhei para a barra de tarefas do computador no meio de uma tarde de trabalho e contei seis janelas abertas para fazer uma única coisa.</p>
+<p>De um lado estava o explorador de arquivos do sistema, travando para abrir uma pasta cheia de arquivos pequenos. Ao lado dele, um terminal solto. Mais à direita, um cliente SFTP só para puxar um arquivo de um servidor, um visualizador de banco SQLite para checar uma tabela, um editor pesado aberto só para mudar duas linhas de um <code>.json</code> e um programa avulso para comparar duas pastas.</p>
+<p>Eu já tinha testado quase todo gerenciador de arquivos alternativo que existe. Alguns são ótimos em atalhos de teclado; outros têm painel duplo clássico; outros têm uma interface bonita. Mas nenhum resolvia essa fragmentação. Eu continuava precisando de meia dúzia de ferramentas abertas ao mesmo tempo para dar conta da minha rotina entre aulas, pesquisa e desenvolvimento.</p>
+<p>Foi aí que me veio a pergunta que deu origem ao <strong>Pulsares Explorer</strong>: <em>e se essas ferramentas estivessem juntas no mesmo ecossistema, leves, locais e falando a mesma língua?</em></p>
+<hr />
+<h2>Antes da primeira linha de código: os cadernos, as IAs e o <code>AGENTS.md</code></h2>
+<p>Seria bonito dizer que abri o editor e saí programando tudo de cabeça num fim de semana, mas não foi assim que aconteceu.</p>
+<p>O Pulsares Explorer nasceu primeiro como uma pilha de rascunhos. Passei dias conversando e debatendo ideias com o <strong>Gemini</strong>, o <strong>ChatGPT</strong> e o <strong>Claude</strong>. Usei os três como parede de rebote: jogava um problema na mesa, questionava como evitar que a interface congelasse numa pasta com cem mil arquivos, pedia críticas sobre o desenho das abas, comparava o peso de diferentes arquiteturas e descartava o que parecia complicado demais.</p>
+<p>Desses diálogos saiu uma lição que mudou meu jeito de construir software: <strong>antes de escrever uma única linha da aplicação, escrevi toda a documentação de base</strong>.</p>
+<p>Sentamos e estruturamos primeiro o <code>AGENTS.md</code> (com as regras do projeto e o papel de cada módulo), o <code>docs/architecture.md</code>, o catálogo de funcionalidades em <code>docs/features.md</code> e um <code>docs/roadmap.md</code> completo, fatiado da versão <code>0.1.0</code> até a <code>1.0.0</code>.</p>
+<p>Quando você programa em dupla com inteligência artificial sem um mapa, cada conversa puxa o código para um lado. Quando o repositório já nasce com um <code>AGENTS.md</code> rigoroso e um roadmap claro, a IA deixa de improvisar e passa a construir dentro dos trilhos que você escolheu. A visão de produto, o corte do que entra ou sai e o teste no uso real continuam sendo meus; a velocidade de execução é que muda de patamar.</p>
+<hr />
+<h2>O repositório fechado e o teste silencioso</h2>
+<p>Tomei outra decisão logo no início: <strong>o repositório começou privado, e todas as primeiras versões foram geradas e usadas apenas localmente, em modo <code>dev</code></strong>. O clássico <code>wails dev</code> rodava a todo momento, atualizando a cada alteração feita na aplicação e ajustes feitos no Antigravity.</p>
+<p>Eu não queria publicar um protótipo frágil só para dizer que lancei alguma coisa. Queria usar o explorador de verdade, todos os dias, nas minhas próprias pastas da faculdade e do trabalho, nos meus bancos de dados e nos meus projetos. Se algo quebrasse ou ficasse lento, quebrava na minha mão. Quando a primeira versão ao público finalmente saiu, ela já tinha passado por testes reais.</p>
+<p>Como utilizo nuvens do Google Drive for Education e OneDrive for Business como &quot;HD&quot; na minha máquina, em pastas do Windows, o explorador precisava lidar com arquivos sincronizados na nuvem, o que significa que às vezes o arquivo pode não estar disponível localmente. Para resolver isso, implementei um sistema de cache local que armazena os arquivos que estão sendo acessados no momento. Terabytes de arquivos exigiam buscas avançadas para auxiliar. Ideias iam e vinham e tudo ia para o papel, ou melhor, para os arquivos .md e documentos de especificação.</p>
+<p>Para guiar essa construção, deixei cinco regras no topo do <code>AGENTS.md</code>, em ordem de prioridade:</p>
+<ol>
+<li><strong>Segurança dos dados acima de tudo.</strong> Nenhuma operação pode perder arquivo em silêncio. Cópias passam por arquivo temporário (<code>.pulsares-part</code>), <code>fsync</code> no disco e só então ganham o nome final. Exclusão vai para a Lixeira nativa por padrão. E tudo fica registrado no SQLite para poder desfazer com <code>Ctrl+Z</code>.</li>
+<li><strong>A tela nunca trava.</strong> Leitura de pasta grande tem que vir aos poucos, em lotes (<em>streaming</em>), e se eu mudar de ideia e clicar em outra pasta no meio do caminho, a leitura anterior é cancelada na hora.</li>
+<li><strong>Mouse e teclado em pé de igualdade.</strong> Tudo o que faço com clique direito ou arrastando também precisa ter atalho para quando estou com as mãos no teclado.</li>
+<li><strong>Privacidade total.</strong> Tudo local, 100% offline, zero telemetria.</li>
+<li><strong>Um sistema de arquivos virtual (<code>VFS</code>).</strong> O código não fala direto com o disco em qualquer lugar; ele conversa com uma camada abstrata. Foi isso que permitiu, mais tarde, tratar um arquivo <code>.zip</code> ou um servidor SSH remoto exatamente como se fossem pastas comuns.</li>
+</ol>
+<hr />
+<h2>Da 0.1.0 à 0.4.0: colocando o alicerce de pé</h2>
+<p>Com o plano traçado e a stack escolhida — <strong>Go</strong> no núcleo, <strong>Wails v2</strong> na ponte nativa, <strong>React + TypeScript</strong> na interface e <strong>SQLite</strong> para guardar o estado — as quatro primeiras versões locais saíram uma atrás da outra:</p>
+<ul>
+<li><strong>O esqueleto que não engasga (<code>0.1.0</code>):</strong> listagem em streaming do Go para o React com virtualização de linhas. Abri pastas enormes que antes congelavam a janela e a rolagem continuou lisa. Entraram também a barra de endereço clicável, a ordenação natural (<code>arquivo2</code> antes de <code>arquivo10</code>) e os temas claro e escuro.</li>
+<li><strong>Abas de verdade e árvore preguiçosa (<code>0.2.0</code>):</strong> cada aba ganhou vida própria, com histórico independente, fixação de aba e o <code>Ctrl+Shift+T</code> para reabrir aquela aba que a gente sempre fecha sem querer. Na lateral esquerda (<code>Ctrl+B</code>), a árvore de pastas carrega só o que está visível e reconhece <em>symlinks</em> para não cair em loops infinitos.</li>
+<li><strong>Fila de cópia segura e <code>Ctrl+Z</code> (<code>0.3.0</code>):</strong> copiar e mover viraram trabalhos em segundo plano, com barra de progresso, velocidade em tempo real, botão de pausar e uma janela clara para resolver conflitos quando o arquivo já existe no destino.</li>
+<li><strong>Painel Duplo Commander e arrastar e soltar (<code>0.4.0</code>):</strong> dividi a tela em dois painéis independentes. Seleciono na esquerda, aperto <code>F5</code> e ele copia para a pasta da direita; <code>F6</code> move. E, ao arrastar arquivos com o mouse, coloquei uma trava simples que evita aquela dor de cabeça clássica de soltar uma pasta dentro dela mesma sem perceber.</li>
+</ul>
+<figure class="post-figure"><img loading="lazy" decoding="async" src="../../content/posts/images/shot-1-explorer-light.png" alt="Pulsares Explorer no tema claro exibindo a árvore de pastas, barra de endereços e a própria estrutura do projeto com o AGENTS.md e o CHANGELOG.md" /><figcaption class="post-figcaption">Pulsares Explorer no tema claro exibindo a árvore de pastas, barra de endereços e a própria estrutura do projeto com o AGENTS.md e o CHANGELOG.md</figcaption></figure>
+<p>O gerenciador básico já funcionava melhor do que o padrão do sistema. Mas eu ainda estava com o terminal e os outros programas abertos ao lado. Era hora de começar a trazê-los para dentro.</p>
+<hr />
+<h2>Quadro rápido</h2>
+<table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Etapa</th>
+<th>O que entrou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pré-0.1</td>
+<td>Planejamento</td>
+<td>Rascunhos com Gemini, ChatGPT e Claude; criação do <code>AGENTS.md</code>, arquitetura, catálogo de recursos e <code>roadmap.md</code></td>
+</tr>
+<tr>
+<td>0.1.0</td>
+<td>Dev Local</td>
+<td>Base em Go + Wails + React, contrato <code>VFS</code>, listagem em streaming virtualizada, barra de endereço e temas</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>Dev Local</td>
+<td>Múltiplas abas com sessão salva no SQLite, reabrir aba fechada (<code>Ctrl+Shift+T</code>) e árvore de pastas sob demanda</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>Dev Local</td>
+<td>Fila de operações com escrita atômica (<code>.pulsares-part</code>), resolução de conflitos, Lixeira nativa e Desfazer (<code>Ctrl+Z</code>)</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>Dev Local</td>
+<td>Painel duplo estilo Commander (<code>F5</code>/<code>F6</code>), Favoritos, Recentes, Unidades e arrastar e soltar com trava anti-loop</td>
+</tr>
+</tbody>
+</table>
+<p><em>Acompanhe o projeto pelo <a href="https://github.com/vitorkrewer/pulsares-file-explorer">GitHub</a>.</em></p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Pulsares Explorer</h3>
+              </div>
+              <span class="series-counter">Parte 1 de 5</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <div class="series-btn series-btn-disabled">
+                <span class="series-btn-sub">Início da série</span>
+                <span class="series-btn-title">Este é o primeiro artigo</span>
+              </div>
+              
+              <a href="../../posts/pulsares-explorer-terminal-previas-busca/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">Pulsares Explorer, parte 2: o terminal morando embaixo da pasta, quatro jeitos de enxergar arquivos e busca sem espera</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 5 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="current">
+                  <a href="../../posts/pulsares-explorer-por-que-construi/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Por que comecei o Pulsares Explorer: seis programas abertos, muitos rascunhos e um plano antes do código</span>
+                    <span class="series-item-date">04 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-explorer-terminal-previas-busca/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Pulsares Explorer, parte 2: o terminal morando embaixo da pasta, quatro jeitos de enxergar arquivos e busca sem espera</span>
+                    <span class="series-item-date">05 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-explorer-produtividade-arquivos-v1/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Pulsares Explorer, parte 3: do laboratório privado à versão 1.0, aposentando utilitários soltos pelo caminho</span>
+                    <span class="series-item-date">06 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-explorer-sftp-tofu-multimidia-studio/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Pulsares Explorer, parte 4: servidores SSH sem programas extras, vídeos gigantes sem engasgo e o nascimento dos estúdios</span>
+                    <span class="series-item-date">08 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-explorer-janelas-autonomas-erd-live-preview/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Pulsares Explorer, parte 5: janelas independentes, Mapa ER de bancos de dados, prévia web viva e o terminal que caminha junto</span>
+                    <span class="series-item-date">10 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

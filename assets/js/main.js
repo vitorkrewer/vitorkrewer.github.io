@@ -263,13 +263,67 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- NAV: highlight active link ---
+  const isPostPage = window.location.pathname.includes('/posts/') || window.location.pathname.includes('/blog/');
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a, .sidebar-nav-link').forEach(a => {
     const href = a.getAttribute('href') || '';
     const linkPage = href.split('/').pop();
-    a.classList.toggle('active', linkPage === currentPath ||
-      (currentPath === '' && linkPage === 'index.html'));
+    const isActive = (isPostPage && linkPage === 'index.html') ||
+      (!isPostPage && (linkPage === currentPath || (currentPath === '' && linkPage === 'index.html')));
+    a.classList.toggle('active', isActive);
   });
+
+  // --- TRANSIÇÃO SUAVE + PREFETCH ENTRE PÁGINAS HTML ---
+  const prefetchedUrls = new Set();
+  const isInternalHtmlLink = (a) => {
+    if (!a || !a.href) return false;
+    if (a.target === '_blank' || a.hasAttribute('download')) return false;
+    const rawHref = a.getAttribute('href') || '';
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('javascript:')) return false;
+    if (/\.(pdf|png|jpe?g|webp|gif|svg|zip|docx|md|xml|json)$/i.test(a.pathname)) return false;
+    try {
+      const url = new URL(a.href, window.location.href);
+      return url.origin === window.location.origin;
+    } catch {
+      return false;
+    }
+  };
+
+  // Prefetch leve ao passar o mouse/focar em links internos para transição instantânea
+  const prefetchLink = (a) => {
+    if (!isInternalHtmlLink(a) || prefetchedUrls.has(a.href)) return;
+    prefetchedUrls.add(a.href);
+    const linkEl = document.createElement('link');
+    linkEl.rel = 'prefetch';
+    linkEl.as = 'document';
+    linkEl.href = a.href;
+    document.head.appendChild(linkEl);
+  };
+
+  document.addEventListener('pointerenter', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (a) prefetchLink(a);
+  }, true);
+
+  // Fallback JS apenas para navegadores sem suporte nativo a @view-transition
+  const supportsViewTransition = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('view-transition-name', 'main-content');
+  if (!supportsViewTransition) {
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!isInternalHtmlLink(a)) return;
+      if (a.href === window.location.href) return;
+      e.preventDefault();
+      document.documentElement.classList.add('vk-page-leaving');
+      const targetHref = a.href;
+      setTimeout(() => {
+        window.location.href = targetHref;
+      }, 150);
+    });
+    window.addEventListener('pageshow', () => {
+      document.documentElement.classList.remove('vk-page-leaving');
+    });
+  }
 
   // --- FADE IN on scroll ---
   const observer = new IntersectionObserver((entries) => {
@@ -293,5 +347,33 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.js-year').forEach(el => {
     el.textContent = new Date().getFullYear();
   });
+
+  // --- BOTÃO DISCRETO VOLTAR AO TOPO ---
+  if (!document.querySelector('.back-to-top-btn')) {
+    const topBtn = document.createElement('button');
+    topBtn.type = 'button';
+    topBtn.className = 'back-to-top-btn';
+    topBtn.setAttribute('aria-label', 'Voltar ao topo');
+    topBtn.setAttribute('title', 'Voltar ao topo');
+    topBtn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 15-6-6-6 6"/>
+      </svg>
+    `;
+    document.body.appendChild(topBtn);
+
+    const toggleBackToTop = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      topBtn.classList.toggle('visible', y > 320);
+    };
+
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+
+    topBtn.addEventListener('click', () => {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
 });
 

@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Crawler Semantic Auditor: como construí um motor de inteligência competitiva para sites de concursos</title>
+  <meta name="description" content="Como transformei a pergunta &#x27;o que o concorrente tem?&#x27; em uma pipeline completa de crawling, extração semântica com IA e grafo de conhecimento — do terminal…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/siteaudit-pro-inteligencia-competitiva/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Crawler Semantic Auditor: como construí um motor de inteligência competitiva para sites de concursos" />
+  <meta property="og:description" content="Como transformei a pergunta &#x27;o que o concorrente tem?&#x27; em uma pipeline completa de crawling, extração semântica com IA e grafo de conhecimento — do terminal…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/siteaudit-pro-inteligencia-competitiva/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-05-13T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Python" />
+  <meta property="article:tag" content="FalkorDB" />
+  <meta property="article:tag" content="Playwright" />
+  <meta property="article:tag" content="Gemini API" />
+  <meta property="article:tag" content="Análise Competitiva" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crawler Semantic Auditor: como construí um motor de inteligência competitiva para sites de concursos" />
+  <meta name="twitter:description" content="Como transformei a pergunta &#x27;o que o concorrente tem?&#x27; em uma pipeline completa de crawling, extração semântica com IA e grafo de conhecimento — do terminal…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/siteaudit-pro-inteligencia-competitiva/#article",
+      "headline": "Crawler Semantic Auditor: como construí um motor de inteligência competitiva para sites de concursos",
+      "description": "Como transformei a pergunta 'o que o concorrente tem?' em uma pipeline completa de crawling, extração semântica com IA e grafo de conhecimento — do terminal…",
+      "datePublished": "2026-05-13T12:00:00-03:00",
+      "dateModified": "2026-05-13T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 1564,
+      "keywords": "Python, FalkorDB, Playwright, Gemini API, Análise Competitiva",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/siteaudit-pro-inteligencia-competitiva/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Crawler Semantic Auditor: como construí um motor de inteligência competitiva para sites de concursos",
+          "item": "https://aleatorioehipersensivel.com.br/posts/siteaudit-pro-inteligencia-competitiva/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Crawler Semantic Auditor: como construí um motor de inteligência competitiva para sites de concursos
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-05-13">13 de maio de 2026</time>
+            
+            <a href="../../index.html?tag=Python" class="post-tag" style="text-decoration:none">#Python</a><a href="../../index.html?tag=FalkorDB" class="post-tag" style="text-decoration:none">#FalkorDB</a><a href="../../index.html?tag=Playwright" class="post-tag" style="text-decoration:none">#Playwright</a><a href="../../index.html?tag=Gemini API" class="post-tag" style="text-decoration:none">#Gemini API</a><a href="../../index.html?tag=Análise Competitiva" class="post-tag" style="text-decoration:none">#Análise Competitiva</a>
+            <span class="post-read-time">⏱ 14 min</span>
+            
+            <a href="../../projects.html?highlight=7" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Crawler Semantic Auditor</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<h1>Crawler Semantic Auditor: como construí um motor de inteligência competitiva para sites de concursos e Instituições de Ensino Superior</h1>
+<p>Existe uma distância enorme entre <em>ter um site</em> e <em>entender o que ele representa competitivamente</em>. Trabalhando em projetos em uma empresa do setor educacional, convivi com perguntas que ninguém conseguia responder com precisão: quantos cursos um concorrente tem? Nossa plataforma cobra mais ou menos que a concorrência? Quais páginas dos concorrentes têm estrutura de conversão melhor?</p>
+<p>A resposta era sempre &quot;dá trabalho descobrir&quot;. O Crawler Semantic Auditor nasceu para mudar isso.</p>
+<h2>O Problema</h2>
+<p>O mercado de preparatórios para concursos públicos é denso, competitivo e movimenta bilhões por ano. Plataformas do setor publicam centenas, às vezes milhares, de páginas com cursos, apostilas, preços e conteúdo de blog.</p>
+<p>Mapear tudo isso manualmente é inviável. As ferramentas existentes (Semrush, Ahrefs) são caras e superficiais: te dizem palavras-chave, não te mostram a estrutura de produto do concorrente.</p>
+<p>A proposta do Crawler Semantic Auditor é diferente: <strong>crawlar, extrair, classificar e grafar</strong> toda a estrutura de um site — e comparar múltiplos sites dentro de um grafo de conhecimento.</p>
+<h2>Arquitetura em 4 Camadas</h2>
+<p>O sistema funciona em quatro camadas que se alimentam sequencialmente:</p>
+<pre><code> ┌─────────────────────┐
+ │  1. CRAWLER (httpx  │   Playwright para JS-heavy
+ │     + Playwright)   │   httpx para volume
+ └──────────┬──────────┘
+            │
+ ┌──────────▼──────────┐
+ │  2. SQLITE          │   crawled_urls, seo_analysis,
+ │  (dados brutos)     │   security_analysis, ads_analysis,
+ └──────────┬──────────┘   page_content, robots_txt, sitemaps
+            │
+ ┌──────────▼──────────┐
+ │  3. AI PIPELINE     │   content_extractor → ai_classifier
+ │  (Gemini Flash)     │   (classifica tipos, limpa preços)
+ └──────────┬──────────┘
+            │
+ ┌──────────▼──────────┐
+ │  4. FALKORDB        │   Grafo de nós: Site, Page, Product,
+ │  (grafo semântico)  │   Price, Tracking — comparação multi-site
+ └─────────────────────┘
+</code></pre>
+<h3>Camada 1 — Crawler Híbrido</h3>
+<p>O crawler usa duas estratégias dependendo da complexidade da página:</p>
+<ul>
+<li><strong>httpx + BeautifulSoup</strong>: para volume. Rápido, eficiente, processa centenas de páginas por minuto.</li>
+<li><strong>Playwright (Chromium headless)</strong>: para páginas com JavaScript pesado. Usa CDP (Chrome DevTools Protocol) para interceptar requests de rede em tempo real — fundamental para detectar trackers como GA4, Meta Pixel e TikTok que são carregados via GTM após o render.</li>
+</ul>
+<p>Um aprendizado importante: <code>wait_until=&quot;networkidle&quot;</code> trava em sites modernos com polling contínuo (ads, chat, analytics). A solução foi uma cascata: tenta <code>domcontentloaded</code> → aguarda <code>networkidle</code> por no máximo 3s → aceita o que tiver. Isso reduziu o timeout de 30s para casos médios de ~8s.</p>
+<h3>Camada 2 — SQLite como Buffer</h3>
+<p>Tudo que o crawler coleta vai para um banco SQLite local antes de qualquer análise. As tabelas principais:</p>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>O que armazena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crawled_urls</code></td>
+<td>URL, status, profundidade, SEO on-page</td>
+</tr>
+<tr>
+<td><code>seo_analysis</code></td>
+<td>Score, issues, tags OG, <a href="http://schema.org">schema.org</a></td>
+</tr>
+<tr>
+<td><code>security_analysis</code></td>
+<td>Headers HTTP, HSTS, CSP, SSL</td>
+</tr>
+<tr>
+<td><code>ads_analysis</code></td>
+<td>GTM, GA4, Meta Pixel, Clarity, TikTok</td>
+</tr>
+<tr>
+<td><code>page_content</code></td>
+<td>Tipo da página, texto, produtos, preços</td>
+</tr>
+<tr>
+<td><code>robots_txt</code></td>
+<td>Caminhos bloqueados, crawl-delay, sitemaps</td>
+</tr>
+<tr>
+<td><code>sitemaps</code></td>
+<td>URLs declaradas por sitemap</td>
+</tr>
+</tbody>
+</table>
+<p>O SQLite como buffer é uma decisão deliberada: permite reprocessamento sem recrawlar, scripts de backfill para sessões antigas, e análise local com qualquer ferramenta SQL.</p>
+<h3>Camada 3 — Pipeline de IA</h3>
+<p>Essa é a camada que diferencia o Crawler Semantic Auditor de um simples crawler. Após a extração, o <code>content_extractor.py</code> classifica cada página por tipo (<code>course</code>, <code>product</code>, <code>blog</code>, <code>home</code>, <code>other</code>) e extrai preços com regex.</p>
+<p>O problema: <strong>regex é ingênua</strong>. Um artigo de blog sobre &quot;concurso da Polícia Civil com salário de R$ 5.488,70&quot; extrai esse valor como preço de produto. Um sidebar com &quot;Assine por R$ 26/mês&quot; vaza para todas as páginas do blog.</p>
+<p>A solução foi o <code>ai_classifier.py</code> — um reclassificador com Gemini 2.5 Flash que recebe URL, tipo atual, preços detectados e texto da página, e retorna:</p>
+<pre><code class="language-json">{
+  &quot;page_type&quot;: &quot;blog&quot;,
+  &quot;has_real_price&quot;: false,
+  &quot;real_prices&quot;: [],
+  &quot;contaminated_prices&quot;: [&quot;R$ 26&quot;, &quot;R$ 5.488,70&quot;],
+  &quot;confidence&quot;: 0.97,
+  &quot;reason&quot;: &quot;Artigo informativo; valores são salários de cargo, não preços de produto&quot;
+}
+</code></pre>
+<p>O Gemini identifica corretamente que <code>R$ 26</code> é um plano de assinatura aparecendo no sidebar de um artigo — não o preço da página — e <code>R$ 5.488,70</code> é o vencimento do cargo mencionado no texto informativo.</p>
+<h3>Camada 4 — FalkorDB como Grafo de Inteligência</h3>
+<p>O grafo é onde a análise competitiva ganha forma visual. Cada site é um nó <code>Site</code>, suas páginas são nós <code>Page</code>, cursos e produtos viram nós <code>Product</code>, preços viram <code>Price</code>, e as tags de rastreamento viram <code>Tracking</code>.</p>
+<p>A query que mais uso para comparação:</p>
+<pre><code class="language-cypher">MATCH p1 = (a:Site {domain: &quot;plataforma-a.com.br&quot;})-[:TEM_PAGINA]-&gt;(pg1:Page)
+MATCH p2 = (b:Site {domain: &quot;plataforma-b.com.br&quot;})-[:TEM_PAGINA]-&gt;(pg2:Page)
+RETURN p1, p2 LIMIT 200
+</code></pre>
+<p>Isso renderiza visualmente a diferença de escala entre os sites — tornando palpável o que antes era abstrato: quantas páginas cada player tem, como estão conectadas, onde há buracos de conteúdo.</p>
+<h2>A TUI — Interface no Terminal</h2>
+<p>O sistema inteiro é controlado via uma TUI (Terminal User Interface) construída com <a href="https://textual.textualize.io/">Textual</a>, a framework Python para interfaces de terminal modernas.</p>
+<p>A decisão de usar terminal em vez de uma interface web foi pragmática: o sistema roda localmente, precisa de controle preciso sobre threads, e a audiência somos eu e a equipe de estratégia — não clientes externos.</p>
+<p>A TUI tem 7 abas:</p>
+<ul>
+<li><strong>🕷️ Crawler</strong> — inicia sessões, monitora progresso, log em tempo real</li>
+<li><strong>📄 URLs</strong> — lista todas as URLs com status, filtros por quebrado/externo</li>
+<li><strong>🎯 SEO</strong> — score médio, issues por página, análise AI</li>
+<li><strong>🛡️ Segurança</strong> — headers HTTP, SSL, CSP por página</li>
+<li><strong>📊 Ads/Tracking</strong> — quais trackers o site usa</li>
+<li><strong>🏢 Sites</strong> — painel comparativo com todos os sites cadastrados</li>
+<li><strong>⚡ Performance</strong> — tempos de carga, core web vitals</li>
+</ul>
+<h2>Pipeline Pós-Crawl Automática</h2>
+<p>O fluxo mais importante é o que acontece <em>depois</em> que o crawler termina. Em vez de rodar scripts manuais, tudo é encadeado automaticamente em 4 passos:</p>
+<p><strong>[1/4] Extração de conteúdo semântico</strong>
+O <code>content_extractor.py</code> processa cada página e classifica tipo, extrai produtos e preços.</p>
+<p><strong>[2/4] Robots.txt e Sitemaps</strong>
+O <code>backfill_robots_sitemaps.py</code> coleta e armazena as diretivas de crawling e o mapa de URLs declarado pelo site.</p>
+<p><strong>[3/4] Reclassificação com IA</strong>
+O <code>ai_classifier.py</code> passa pelo Gemini Flash corrigindo tipos errados e removendo preços contaminados (salários, widgets de sidebar).</p>
+<p><strong>[4/4] Sync do Grafo</strong>
+O <code>enrich_sites.py</code> e o <code>graph_db.py</code> sincronizam tudo para o FalkorDB, atualizam contadores de produtos e respeitam o tipo de cada site (<code>meu</code> vs <code>concorrente</code>).</p>
+<h2>Insights que o Sistema Revelou</h2>
+<p>Após crawlar os principais players do setor onde atuei, alguns padrões ficaram claros:</p>
+<p><strong>Modelo de precificação</strong></p>
+<p>O setor apresenta modelos de negócio bastante distintos. Uma das plataformas analisadas adota preço único de assinatura anual com acesso a todo o catálogo — o produto é o ecossistema, não o curso individual. Outra oferece cursos avulsos com ticket unitário baixo, apostando na granularidade. Uma terceira atua no segmento de pós-graduação com ticket alto e público diferente. Cada modelo reflete uma proposta de valor distinta e um estágio diferente do funil de decisão do aluno.</p>
+<p><strong>Tracking</strong></p>
+<p>Todos os players usam GTM como camada de gerenciamento. GA4, Meta Pixel e outros pixels são carregados via GTM em runtime — invisíveis no HTML estático, visíveis apenas com Playwright + CDP. Esse foi um dos achados mais relevantes: a análise de HTML puro subestima drasticamente o uso de rastreadores.</p>
+<p><strong>Escala de conteúdo</strong></p>
+<p>A proporção entre páginas de produto e páginas de blog varia muito entre os players. Alguns concentram a maior parte do volume em páginas de produto — estratégia de fundo de funil. Outros dominam em blog — estratégia de topo de funil com SEO informacional. Essa diferença é visível diretamente no grafo e difícil de enxergar com outras ferramentas.</p>
+<h2>O Que Aprendi</h2>
+<h3>1. Grafos são a estrutura certa para dados relacionais complexos</h3>
+<p>A pergunta &quot;quais produtos o concorrente A tem que eu não tenho?&quot; é trivial num grafo. Em SQL seria um anti-join com múltiplas tabelas. A forma como o FalkorDB renderiza visualmente a rede de páginas, produtos e preços torna a análise intuitiva de um jeito que tabelas não conseguem.</p>
+<h3>2. IA não substitui estrutura — ela limpa ruído</h3>
+<p>O <code>ai_classifier.py</code> não faz milagre: ele limpa o que a extração ingênua sujou. O trabalho pesado (crawl, extração, armazenamento) ainda é estruturado. A IA entra como um filtro de qualidade, não como a fundação.</p>
+<h3>3. A interface importa tanto quanto o backend</h3>
+<p>A TUI com Textual foi um investimento que se pagou. Ver o progresso do crawl em tempo real, os logs de pipeline, os scores de SEO em tabela — isso torna o sistema utilizável. Um script de linha de comando puro, por mais poderoso, teria sido abandonado.</p>
+<h3>4. SQLite é subestimado</h3>
+<p>O SQLite como buffer entre crawler e grafo se mostrou extremamente flexível. Qualquer query de diagnóstico, qualquer backfill de dados históricos, qualquer exportação para Excel — tudo parte do mesmo arquivo local. Sem servidor, sem configuração, sem latência.</p>
+<h2>Estado Atual e Próximos Passos</h2>
+<p>O sistema está em uso para análise competitiva contínua em projetos nos quais atuo. As próximas evoluções planejadas:</p>
+<ul>
+<li><strong>Persona Builder</strong> — classificar cursos por público-alvo (policial, fiscal, administrativo) e gerar mapa de cobertura por disciplina</li>
+<li><strong>Alertas de mudança</strong> — detectar quando um concorrente adiciona ou remove produtos entre sessões</li>
+<li><strong>Dashboard web</strong> — interface visual para não-técnicos consultarem os dados do grafo</li>
+</ul>
+<hr />
+<p><em>O repositório é privado. Se você tem interesse em discutir a arquitetura ou adaptar algo para seu contexto, entre em contato pelo <a href="https://linkedin.com/in/vitorkrewer">LinkedIn</a>.</em></p>
+
+        </div>
+
+        
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

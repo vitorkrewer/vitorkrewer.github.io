@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens</title>
+  <meta name="description" content="Como criei o módulo de Cadernos de Aulas para fatiar disciplinas em aulas com Storytelling, Microcopy e método socrático, implementei o histórico de versões…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens" />
+  <meta property="og:description" content="Como criei o módulo de Cadernos de Aulas para fatiar disciplinas em aulas com Storytelling, Microcopy e método socrático, implementei o histórico de versões…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-09-21T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Magnetares Knowledge" />
+  <meta property="article:tag" content="Python" />
+  <meta property="article:tag" content="Cadernos de Aulas" />
+  <meta property="article:tag" content="Didática" />
+  <meta property="article:tag" content="Copywriting" />
+  <meta property="article:tag" content="Medium" />
+  <meta property="article:tag" content="SQLite" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens" />
+  <meta name="twitter:description" content="Como criei o módulo de Cadernos de Aulas para fatiar disciplinas em aulas com Storytelling, Microcopy e método socrático, implementei o histórico de versões…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/#article",
+      "headline": "Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens",
+      "description": "Como criei o módulo de Cadernos de Aulas para fatiar disciplinas em aulas com Storytelling, Microcopy e método socrático, implementei o histórico de versões…",
+      "datePublished": "2026-09-21T12:00:00-03:00",
+      "dateModified": "2026-09-21T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 2392,
+      "keywords": "Magnetares Knowledge, Python, Cadernos de Aulas, Didática, Copywriting, Medium, SQLite",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Magnetares Knowledge"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens",
+          "item": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-09-21">21 de setembro de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Magnetares Knowledge</strong> (9 de 11)</span>
+            <a href="../../index.html?tag=Magnetares Knowledge" class="post-tag" style="text-decoration:none">#Magnetares Knowledge</a><a href="../../index.html?tag=Python" class="post-tag" style="text-decoration:none">#Python</a><a href="../../index.html?tag=Cadernos de Aulas" class="post-tag" style="text-decoration:none">#Cadernos de Aulas</a><a href="../../index.html?tag=Didática" class="post-tag" style="text-decoration:none">#Didática</a><a href="../../index.html?tag=Copywriting" class="post-tag" style="text-decoration:none">#Copywriting</a><a href="../../index.html?tag=Medium" class="post-tag" style="text-decoration:none">#Medium</a><a href="../../index.html?tag=SQLite" class="post-tag" style="text-decoration:none">#SQLite</a>
+            <span class="post-read-time">⏱ 8 min</span>
+            
+            <a href="../../projects.html?highlight=13" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Magnetares Knowledge</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>Quando terminei o gerador de Trilhas de Aprendizagem e os módulos de apostilas para concursos e leis comentadas no <strong>Magnetares Knowledge</strong>, percebi que ainda faltava uma peça essencial para a rotina de sala de aula. A trilha organizava muito bem o roteiro pedagógico, as atividades avaliativas e os vídeos complementares, enquanto a apostila de concurso mergulhava na letra fria da banca e na jurisprudência. Mas, na hora de preparar uma disciplina universitária ou um curso livre de ponta a ponta, eu precisava de um texto-base corrido, com ritmo de aula falada, exemplos concretos no início de cada encontro e perguntas que fizessem o aluno pensar antes de receber a resposta pronta.</p>
+<p>Eu queria pegar uma disciplina de 60 ou 80 horas da minha base, dizer ao sistema <em>&quot;divida essa ementa em exatamente 8 aulas&quot;</em> e escolher quais técnicas didáticas conduziriam a explicação de cada encontro. Foi dessa necessidade prática que nasceu o módulo <code>src/modules/caderno_aulas.py</code>, inaugurado na versão <code>2.3.0</code> e amadurecido ao longo das versões <code>2.4.0</code> e <code>2.5.0</code>.</p>
+<p>Como quase tudo o que construí neste projeto, o caminho entre o primeiro protótipo funcional e uma ferramenta que dá gosto de usar no dia a dia foi cheio de idas e vindas. Descobri rápido que gerar uma aula inteira não basta quando você decide mudar a abordagem da Aula 3 e tem medo de perder o texto que já estava bom, ou quando você quer transformar um caderno de seis aulas em uma série encadeada de artigos para o Medium sem precisar copiar e colar texto de um módulo para o outro.</p>
+<hr />
+<h2>O salto da trilha de aprendizagem para a redação didática em caderno_aulas.py</h2>
+<p>O primeiro obstáculo apareceu antes mesmo de chamar a API do Gemini. Na versão <code>2.3.0</code>, o meu banco de dados já acumulava mais de 500 disciplinas espalhadas entre planos de ensino gerados por inteligência artificial e o catálogo geral da base. Um seletor simples de terminal que despejasse todas as linhas na tela não funcionava mais.</p>
+<p>Precisei construir primeiro a função <code>selecionar_disciplina_interativa</code>, uma interface paginada no terminal (<code>Pág X de Y</code>) com busca textual por termo, filtro por Área do Conhecimento e uma chave para alternar instantaneamente entre as disciplinas dos Planos de Ensino e o Catálogo Geral. Só depois de resolver a localização da matéria é que entrei na engenharia de particionamento pedagógico.</p>
+<p>Em vez de pedir para o modelo escrever tudo de uma vez, dividi o fluxo em duas fases estritas, apoiadas em duas novas tabelas relacionais no SQLite (<code>cadernos_aulas</code> e <code>caderno_aula_itens</code>). Na primeira fase, o prompt <code>PROMPT_DIVIDIR_AULAS</code> recebe a carga horária, a ementa e o conteúdo programático completo da disciplina e tem a obrigação de fatiar toda a matéria no número exato de aulas que eu defini, combinando o conteúdo com uma lista de dez técnicas de aprendizagem que estruturei no código:</p>
+<pre><code class="language-python">LISTA_TECNICAS_APRENDIZAGEM = [
+    &quot;Storytelling &amp; Narrativa Didática (Engajamento através de estudos de caso e cenários do mundo real)&quot;,
+    &quot;Copywriting &amp; Microcopying (Títulos persuasivos, gatilhos de memorização, destaques e resumos sintéticos)&quot;,
+    &quot;Método Socrático (Diálogo reflexivo, perguntas investigativas e exame de premissas)&quot;,
+    &quot;Aprendizagem em Espiral - Bruner (Aprofundamento contínuo conectando conhecimentos prévios)&quot;,
+    &quot;Aprendizagem Baseada em Problemas - PBL (Problemas autênticos como ponto de partida)&quot;,
+    &quot;Aprendizagem Baseada em Projetos - ABP (Construção prática de soluções aplicadas)&quot;,
+    &quot;Taxonomia de Bloom (Níveis progressivos: lembrar, compreender, aplicar, analisar, criar)&quot;,
+    &quot;Aprendizagem por Competências (Articulação de Competências, Habilidades e Atitudes - CHA)&quot;,
+    &quot;Sala de Aula Invertida (Contato prévio e consolidação prática em aula)&quot;,
+    &quot;Gamificação &amp; Desafios (Gatilhos de engajamento, progressão e verificação de aprendizagem)&quot;
+]
+</code></pre>
+<p>O modelo analisa a progressão dos tópicos e devolve um array JSON onde cada aula já nasce com número, título instrucional, lista de subtópicos atribuídos e a <code>metodologia_foco</code> mais adequada para aquele recorte.</p>
+<p>Na segunda fase, cada aula é redigida individualmente pelo <code>PROMPT_ESCREVER_AULA_DIDATICA</code>, podendo usar apenas o conhecimento do modelo ou o grounding híbrido com busca vetorial RAG no meu acervo local de livros e artigos. Configurei as diretrizes de redação para exigir quatro elementos que mudam completamente a leitura do material:</p>
+<ol>
+<li><strong>Abertura com Storytelling ou estudo de caso real</strong>, situando o problema no mundo concreto antes de apresentar qualquer definição teórica ou fórmula.</li>
+<li><strong>Intervenções pelo Método Socrático</strong>, inserindo perguntas investigativas no meio das seções para desmontar premissas superficiais e conduzir o raciocínio passo a passo.</li>
+<li><strong>Aprendizagem em Espiral de Bruner</strong>, retomando conceitos das aulas anteriores em um nível maior de complexidade.</li>
+<li><strong>Caixas de Microcopy (<code>INSIGHT CHAVE DE MEMORIZAÇÃO</code>)</strong>, blocos curtos e diretos que sintetizam o conceito central da seção e que o exportador Word (<code>docx_utils.py</code>) transforma em caixas sombreadas com margens de 2 cm, capa própria e sumário navegável.</li>
+</ol>
+<hr />
+<h2>Separando as águas entre planos de ensino acadêmicos e editais de concursos</h2>
+<p>Logo que comecei a gerar os primeiros cadernos na versão <code>2.3.0</code>, percebi uma mistura conceitual que me incomodava. Eu havia conectado o <code>caderno_aulas.py</code> tanto ao menu do Escritor Acadêmico (<code>escritor_academico.py</code>) quanto ao módulo de Material para Concursos Públicos (<code>material_concursos.py</code>), já que o formato de aulas numeradas funcionava muito bem nos dois mundos. O problema é que, no primeiro desenho, o cadastro de cadernos buscava sempre da mesma listagem de disciplinas, mesmo quando eu estava preparando aulas focadas em um edital da FGV ou do Cebraspe.</p>
+<p>Na versão <code>2.4.0</code>, voltei ao esquema do banco e refatorei o fluxo de entrada para separar estritamente as duas origens de dados:</p>
+<ul>
+<li><strong>Quando entro pelo modo Acadêmico</strong>, o sistema consulta apenas os Planos de Ensino e a base curricular universitária, orientando a redação para profundidade conceitual, debate bibliográfico e articulação de Competências, Habilidades e Atitudes (CHA).</li>
+<li><strong>Quando entro pelo modo Concursos Públicos</strong>, o seletor ignora as disciplinas universitárias e busca diretamente as matérias, tópicos e subtópicos cadastrados na base de editais, vinculando o caderno às chaves <code>id_concurso</code> e <code>id_topico</code> no SQLite. Com isso, o prompt injeta automaticamente o perfil da banca organizadora, o cargo pretendido, a jurisprudência do STF e do STJ, os alertas de pegadinhas recorrentes e uma bateria de questões comentadas ao final de cada aula.</li>
+</ul>
+<p>Também reformulei o painel visual de progresso no terminal. Antes, quando eu criava a estrutura de um caderno com 10 aulas mas só mandava escrever as três primeiras para testar o tom, a listagem não deixava claro o que estava pronto e o que era apenas esqueleto. Criei indicadores explícitos de estado para o caderno inteiro (<code>⏳ AULAS AINDA NÃO GERADAS</code>, <code>⏳ PARCIALMENTE GERADO</code> e <code>✔ TOTALMENTE GERADO</code>) e badges individuais por aula (<code>[✔ CONCLUÍDA]</code>, <code>[⏳ NÃO GERADA]</code> e <code>[✖ ERRO]</code>), exibindo a contagem de palavras de cada encontro e permitindo escolher se quero gerar todas as pendentes em lote ou redigir apenas uma aula específica.</p>
+<hr />
+<h2>O problema de reescrever a Aula 3 e a chegada do controle de versão no SQLite</h2>
+<p>A maior dor de cabeça prática surgiu quando comecei a revisar as aulas prontas no editor Markdown de tela dividida (<code>editor_md.py</code>). Imagine que gerei um caderno de oito aulas sobre <em>Arquitetura de Sistemas Distribuídos</em>. As aulas 1 e 2 ficaram excelentes com foco em <em>Storytelling</em>, mas achei a Aula 3 teórica demais e quis refazê-la aplicando <em>Aprendizagem Baseada em Problemas (PBL)</em> e pedindo um exemplo prático de falha de consenso em banco de dados.</p>
+<p>Na versão <code>2.3.0</code>, clicar em <em>&quot;Regenerar Aula&quot;</em> simplesmente sobrescrevia a coluna <code>conteudo_markdown</code> daquela aula no SQLite. Se a nova geração ficasse pior do que a primeira, ou se eu quisesse aproveitar uma explicação que estava na versão antiga, aquele texto já tinha desaparecido.</p>
+<p>Para resolver isso de forma definitiva na <code>2.4.0</code>, implementei um sistema de controle de versão nativo por aula (<code>v1</code>, <code>v2</code>, <code>v3...</code>) diretamente na tabela <code>caderno_aula_itens</code>. Adicionei duas novas colunas na migração automática do banco: <code>versao</code> (inteiro iniciando em <code>1</code>) e <code>historico_versoes_json</code> (um array JSON persistido no SQLite).</p>
+<pre><code class="language-python"># Estrutura lógica de arquivamento em arquivar_e_incrementar_versao_aula()
+registro_historico = {
+    &quot;versao&quot;: versao_atual,
+    &quot;conteudo_markdown&quot;: conteudo_atual,
+    &quot;metodologia_foco&quot;: metodologia_anterior,
+    &quot;instrucoes_extras&quot;: instrucoes_anteriores,
+    &quot;palavras&quot;: len(conteudo_atual.split()),
+    &quot;arquivado_em&quot;: datetime.now().isoformat()
+}
+</code></pre>
+<p>Sempre que peço uma nova versão de uma aula já escrita, o módulo abre um formulário rápido onde posso manter ou trocar a metodologia pedagógica daquele encontro (por exemplo, trocar <em>Método Socrático</em> por <em>Estudo de Caso + PBL</em>) e digitar instruções extras de direcionamento para a IA. Antes de disparar a chamada ao Gemini, a função <code>arquivar_e_incrementar_versao_aula</code> empacota o texto atual da <code>v1</code> com seu timestamp, contagem de palavras e metodologia original dentro de <code>historico_versoes_json</code> e incrementa a aula ativa para <code>v2</code>.</p>
+<p>Se eu quiser comparar as abordagens, abro o menu de histórico daquela aula no terminal, leio qualquer versão anterior no visualizador split-screen do <code>editor_md.py</code> e, com um comando (<code>restaurar_versao_historico_aula</code>), promovo a <code>v1</code> ou a <code>v2</code> de volta ao posto de versão principal sem perder nenhuma das tentativas no arquivo histórico.</p>
+<hr />
+<h2>O bug da coluna em branco e o excesso de arquivos .zip na exportação</h2>
+<p>Duas correções aparentemente pequenas na <code>2.4.0</code> eliminaram atritos constantes que eu enfrentava no uso diário.</p>
+<p>O primeiro era um bug silencioso na tabela do terminal Rich. Quando o Gemini dividia a disciplina em aulas no passo inicial, ele devolvia no JSON a chave <code>&quot;metodologia_foco&quot;: &quot;Storytelling + Método Socrático&quot;</code>. Porém, ao persistir os itens no SQLite ou recarregar o dicionário da aula para desenhar a tabela no terminal, um desalinhamento no nome da chave fazia com que a coluna <strong>Técnica / Metodologia</strong> aparecesse completamente em branco na listagem, embora o dado existisse na resposta bruta. Corrigi o mapeamento de <code>metodologia_foco</code> na camada de persistência e nos seletores de aula, garantindo que a técnica atribuída apareça tanto na tabela do terminal quanto na ficha técnica do documento exportado.</p>
+<p>O segundo ajuste veio de uma irritação com os pacotes <code>.zip</code>. Na primeira versão do exportador, sempre que eu pedia para exportar aulas em Word (<code>.docx</code>), o sistema criava um arquivo <code>.zip</code> — mesmo quando eu acabava de escrever uma única aula avulsa e só queria abrir o <code>.docx</code> imediatamente no Word. Pior ainda: se eu exportasse um caderno de 10 aulas no qual apenas 4 estavam concluídas e 6 ainda estavam pendentes (<code>[⏳ NÃO GERADA]</code>), o pacote <code>.zip</code> incluía seis documentos <code>.docx</code> quase vazios, contendo apenas a capa e o cabeçalho das aulas não escritas.</p>
+<p>Reescrevi a lógica de exportação com duas regras simples:</p>
+<ol>
+<li><strong>Exportação direta de aula única</strong>, que grava e entrega diretamente o arquivo <code>.docx</code> diagramado na pasta de exportação assim que termino de gerar ou revisar uma aula individual, sem embrulhar um único arquivo dentro de um <code>.zip</code>.</li>
+<li><strong>Filtro estrito no pacote <code>.zip</code> do caderno completo</strong>, que inspeciona o status e o tamanho de <code>conteudo_markdown</code> de cada item e ignora todas as aulas vazias ou pendentes, empacotando exclusivamente as aulas efetivamente concluídas junto com o documento consolidado.</li>
+</ol>
+<hr />
+<h2>Conectando os cadernos de aulas e papers estrangeiros ao gerador de séries</h2>
+<p>Com dezenas de aulas densas armazenadas e versionadas no SQLite, percebi que tinha uma mina de conteúdo autoral parada dentro do banco. Até então, o meu módulo de Ghostwriter e Copywriting (<code>src/modules/copywriting.py</code>) gerava postagens avulsas para LinkedIn, Instagram e blogs a partir de artigos científicos ou livros do acervo. Mas faltavam duas pontes que implementei entre as versões <code>2.4.0</code> e <code>2.5.0</code>.</p>
+<p>A primeira foi a criação do canal <strong>Medium</strong> dentro do <code>copywriting.py</code> e a conexão direta com os <strong>Cadernos de Aulas</strong>. Primeiro, habilitei a seleção de uma aula específica de qualquer caderno para servir como <em>grounding</em> teórico de um ensaio analítico de 800 a 2.500 palavras para o Medium. Em seguida, na versão <code>2.5.0</code>, dei o passo que eu realmente queria: o <strong>Gerador de Séries de Postagens e Histórias Encadeadas</strong>.</p>
+<p>Quando seleciono um Caderno de Aulas com 6 aulas concluídas no modo de série, o <code>copywriting.py</code> percorre as aulas em ordem cronológica e transforma o caderno inteiro em uma temporada contínua de artigos ou postagens (<code>PARTE 1 de 6</code>, <code>PARTE 2 de 6</code>... até <code>PARTE 6 de 6</code>). O prompt de cada episódio recebe o contexto do episódio anterior e da aula seguinte, abrindo com uma recapitulação fluida do que foi discutido antes e encerrando cada texto com um gancho de retenção (<em>open loop</em>) que convida o leitor para a próxima parte da série. Ao final, a função <code>_exportar_postagens_lote_zip</code> empacota toda a temporada de uma vez em <code>.docx</code> (passando pelo renderizador editorial unificado <code>_gerar_arquivo_post_docx</code>) e em <code>.md</code>.</p>
+<p>Na mesma versão <code>2.5.0</code>, adicionei mais uma modalidade ao <code>copywriting.py</code> que uso toda semana: o <strong>Grounding com Papers e Obras Estrangeiras da Base de Conhecimento</strong>. Boa parte dos livros e artigos que subo para o meu acervo RAG está em inglês e não tem tradução publicada no Brasil. Criei um fluxo dedicado em que seleciono um ou mais papers estrangeiros do acervo, e o sistema traduz os conceitos-chave, sintetiza as descobertas em português claro para o público brasileiro no Medium ou no LinkedIn e insere ao final a seção <code>### Referências e Obras Consultadas</code> formatada rigorosamente no padrão ABNT.</p>
+<hr />
+<h2>Quadro de evolução entre as versões 2.3.0 e 2.5.0</h2>
+<table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Módulo Principal</th>
+<th>O que foi construído e corrigido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v2.3.0</code></td>
+<td><code>caderno_aulas.py</code></td>
+<td>Particionamento exato de disciplinas por IA, 10 técnicas pedagógicas (Storytelling, Método Socrático, Espiral de Bruner, Microcopy), tabelas <code>cadernos_aulas</code> e <code>caderno_aula_itens</code> e seletor paginado para 500+ disciplinas</td>
+</tr>
+<tr>
+<td><code>v2.4.0</code></td>
+<td><code>caderno_aulas.py</code></td>
+<td>Controle de versão por aula (<code>v1</code>, <code>v2</code>, <code>v3...</code>) com <code>historico_versoes_json</code> e restauração no SQLite, separação entre origem Acadêmica e Concursos (<code>id_concurso</code>, <code>id_topico</code>), correção do campo <code>metodologia_foco</code> e exportação direta <code>.docx</code> sem <code>.zip</code> desnecessário</td>
+</tr>
+<tr>
+<td><code>v2.4.0</code></td>
+<td><code>copywriting.py</code></td>
+<td>Novo canal Medium para artigos densos e uso de aulas individuais dos Cadernos de Aulas como lastro teórico das publicações</td>
+</tr>
+<tr>
+<td><code>v2.5.0</code></td>
+<td><code>copywriting.py</code></td>
+<td>Gerador de Séries encadeadas (<code>PARTE X de Y</code>) a partir de todas as aulas concluídas de um caderno, tradução e síntese comentada de papers estrangeiros com referências ABNT e exportação em lote <code>.zip</code> com renderização DOCX unificada</td>
+</tr>
+</tbody>
+</table>
+<p>Com os módulos de ensino, pesquisa, concursos, leis comentadas, cadernos de aulas versionados e séries editoriais funcionando de ponta a ponta no terminal, o motor em Python do <strong>Magnetares Knowledge</strong> tinha chegado à maturidade que eu planejava. Foi aí que olhei para aquela tela de terminal cheia de menus numéricos e decidi encarar o maior desafio arquitetural do projeto até então: construir uma interface gráfica completa para Desktop e Web sem quebrar nem reescrever uma única linha do sistema de terminal. É essa virada para a versão <code>3.0.0</code> que eu conto no próximo artigo da série.</p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Magnetares Knowledge</h3>
+              </div>
+              <span class="series-counter">Parte 9 de 11</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <a href="../../posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/" class="series-btn series-btn-prev">
+                <span class="series-btn-sub">← Artigo anterior</span>
+                <span class="series-btn-title">Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API</span>
+              </a>
+              
+              <a href="../../posts/magnetares-knowledge-database-studio-tauri-react-milkdown-v3/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">Da tela azul do terminal ao desktop multiplataforma com Tauri v2, React, FastAPI, Docker e editor Milkdown</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 11 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite</span>
+                    <span class="series-item-date">16 de abril de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-matrizes-embeddings-instituicoes-bi/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Matrizes curriculares sem repetição, busca vetorial entre áreas e o filtro por produtoras e instituições</span>
+                    <span class="series-item-date">30 de julho de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs</span>
+                    <span class="series-item-date">06 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-planos-ensino-livros-didaticos-ia/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Planos de ensino completos, disciplinas avulsas e o escritor iterativo de livros didáticos</span>
+                    <span class="series-item-date">12 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico</span>
+                    <span class="series-item-date">20 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cha-ebooks-legislacao-turso-cloud/">
+                    <span class="series-item-num">#6</span>
+                    <span class="series-item-title">Competências CHA, eBooks comerciais de cursos, base de legislação educacional e réplica na nuvem Turso</span>
+                    <span class="series-item-date">02 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/">
+                    <span class="series-item-num">#7</span>
+                    <span class="series-item-title">Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem</span>
+                    <span class="series-item-date">11 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/">
+                    <span class="series-item-num">#8</span>
+                    <span class="series-item-title">Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API</span>
+                    <span class="series-item-date">17 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="current">
+                  <a href="../../posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/">
+                    <span class="series-item-num">#9</span>
+                    <span class="series-item-title">Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens</span>
+                    <span class="series-item-date">21 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-studio-tauri-react-milkdown-v3/">
+                    <span class="series-item-num">#10</span>
+                    <span class="series-item-title">Da tela azul do terminal ao desktop multiplataforma com Tauri v2, React, FastAPI, Docker e editor Milkdown</span>
+                    <span class="series-item-date">07 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/vicios-escrita-ia-sicofantia-engenharia-texto/">
+                    <span class="series-item-num">#11</span>
+                    <span class="series-item-title">O que aprendi depurando os vícios de escrita de LLMs em um motor de textos longos</span>
+                    <span class="series-item-date">17 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

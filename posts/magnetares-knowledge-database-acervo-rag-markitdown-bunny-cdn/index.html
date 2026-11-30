@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs</title>
+  <meta name="description" content="Para que a IA parasse de escrever no vazio, precisei construir uma biblioteca real de livros, teses e artigos convertidos para Markdown. Como integrei o…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs" />
+  <meta property="og:description" content="Para que a IA parasse de escrever no vazio, precisei construir uma biblioteca real de livros, teses e artigos convertidos para Markdown. Como integrei o…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-08-06T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Magnetares Knowledge" />
+  <meta property="article:tag" content="Python" />
+  <meta property="article:tag" content="RAG" />
+  <meta property="article:tag" content="MarkItDown" />
+  <meta property="article:tag" content="Bunny CDN" />
+  <meta property="article:tag" content="SQLite" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs" />
+  <meta name="twitter:description" content="Para que a IA parasse de escrever no vazio, precisei construir uma biblioteca real de livros, teses e artigos convertidos para Markdown. Como integrei o…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/#article",
+      "headline": "Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs",
+      "description": "Para que a IA parasse de escrever no vazio, precisei construir uma biblioteca real de livros, teses e artigos convertidos para Markdown. Como integrei o…",
+      "datePublished": "2026-08-06T12:00:00-03:00",
+      "dateModified": "2026-08-06T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 1987,
+      "keywords": "Magnetares Knowledge, Python, RAG, MarkItDown, Bunny CDN, SQLite",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Magnetares Knowledge"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs",
+          "item": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-08-06">06 de agosto de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Magnetares Knowledge</strong> (3 de 11)</span>
+            <a href="../../index.html?tag=Magnetares Knowledge" class="post-tag" style="text-decoration:none">#Magnetares Knowledge</a><a href="../../index.html?tag=Python" class="post-tag" style="text-decoration:none">#Python</a><a href="../../index.html?tag=RAG" class="post-tag" style="text-decoration:none">#RAG</a><a href="../../index.html?tag=MarkItDown" class="post-tag" style="text-decoration:none">#MarkItDown</a><a href="../../index.html?tag=Bunny CDN" class="post-tag" style="text-decoration:none">#Bunny CDN</a><a href="../../index.html?tag=SQLite" class="post-tag" style="text-decoration:none">#SQLite</a>
+            <span class="post-read-time">⏱ 8 min</span>
+            
+            <a href="../../projects.html?highlight=13" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Magnetares Knowledge</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>Quando terminei a unificação do banco SQLite e o filtro de instituições na versão <code>1.5.1</code> do <strong>Magnetares Knowledge</strong>, achei que a geração de matrizes curriculares e planos de ensino finalmente estava redonda. O catálogo de disciplinas funcionava bem, as cargas horárias batiam e o sistema já exportava os documentos básicos. Mas bastou usar o gerador para criar três ou quatro planos de ensino de pós-graduação seguidos para notar um problema incômodo nas bibliografias e no aprofundamento teórico das ementas.</p>
+<p>Pedir para um modelo de linguagem sugerir bibliografias e estruturar tópicos acadêmicos apoiando-se apenas nos pesos do próprio treinamento é pedir para receber respostas genéricas ou referências inventadas. O modelo conhece os autores clássicos de Ciência da Computação, Direito ou Educação, mas frequentemente mistura edições, troca o ano de publicação de um livro ou simplesmente fabrica um artigo com título plausível que nunca existiu.</p>
+<p>Para trabalho acadêmico sério, prompt bom não substitui biblioteca. Se eu queria que o <strong>Magnetares Knowledge</strong> montasse planos de ensino rigorosos e me ajudasse a redigir livros didáticos, apostilas e artigos científicos, ele precisava consultar obras reais que eu mesmo curasse: meus próprios livros em PDF, teses de doutorado, dissertações de mestrado e artigos de periódicos salvos na minha máquina.</p>
+<p>Foi assim que entrei na construção da versão <code>1.5.2</code>, entre os dias 5 e 6 de agosto, focada em três frentes: o <strong>Gerenciador de Conhecimento (<code>conhecimento.py</code>)</strong>, o pipeline de conversão para Markdown com <strong>MarkItDown</strong> e armazenamento no <strong>Bunny CDN</strong>, e o conserto de um <em>database lock</em> no SQLite que congelava o terminal quando eu menos esperava.</p>
+<hr />
+<h2>Modelando uma biblioteca acadêmica no SQLite</h2>
+<p>Antes de pensar em embeddings ou busca vetorial, eu precisava de um catálogo relacional onde cada obra tivesse identidade bibliográfica completa e texto limpo extraído. Não adiantava jogar dezenas de arquivos PDF soltos numa pasta e esperar que o sistema adivinhasse quem era o autor, qual era a editora ou como citar aquilo segundo a ABNT NBR 6023.</p>
+<p>Abri o <code>src/core/academico_db.py</code> e desenhei quatro tabelas interligadas por chaves estrangeiras com <code>ON DELETE CASCADE</code>:</p>
+<ul>
+<li><code>conhecimento_materiais</code> — armazena os metadados da obra (<code>id</code>, <code>titulo</code>, <code>tipo_material</code> como <code>ebook</code>, <code>artigo</code>, <code>tese</code>, <code>dissertacao</code>, <code>tcc</code> ou <code>monografia</code>, <code>autores</code>, <code>ano</code>, <code>editora_periodico</code>, <code>volume_edicao</code>, <code>local_publicacao</code>, <code>isbn</code>, <code>issn</code>, <code>doi</code>), ponteiros de armazenamento (<code>link_storage_original</code> e <code>link_storage_markdown</code>) e métricas (<code>total_caracteres</code> e <code>total_tokens_est</code>).</li>
+<li><code>conhecimento_referencias</code> — guarda as três variações canônicas da referência processadas no cadastro: <code>abnt_referencia_completa</code>, <code>abnt_citacao_autor_data</code> — como <code>(PRESSMAN, 2021)</code> ou <code>(SOMMERVILLE et al., 2019)</code> — e <code>abnt_citacao_indireta</code> — como <code>Segundo Pressman (2021)</code>.</li>
+<li><code>conhecimento_tags</code> e <code>material_tag</code> — relação muitos-para-muitos para marcar cada obra com assuntos (<code>Engenharia de Software</code>, <code>NoSQL</code>, <code>Redes Neurais</code>) e cruzá-la com as disciplinas dos cursos.</li>
+</ul>
+<p>Automatizar a montagem da referência ABNT logo na entrada (<code>gerar_referencia_abnt</code> em <code>conhecimento_utils.py</code>) me poupou muita dor de cabeça. Em vez de deixar o LLM formatar o nome dos autores de um jeito diferente a cada chamada, o código Python separa os autores por ponto e vírgula, joga o último sobrenome para caixa alta, aplica a regra de <code>et al.</code> acima de três autores e monta a string exata conforme o tipo de material. Quando a IA vai escrever um plano de ensino ou capítulo, ela já recebe a chave <code>abnt_citacao_autor_data</code> pronta.</p>
+<hr />
+<h2>O gargalo dos PDFs de duas colunas e a entrada do MarkItDown</h2>
+<p>Com o esquema relacional pronto, veio a parte suja do trabalho: extrair texto útil de arquivos <code>.pdf</code>, <code>.docx</code>, <code>.doc</code> e <code>.txt</code> que variam de artigos de 12 páginas a livros técnicos de 900 páginas.</p>
+<p>Modelos de linguagem estruturam melhor suas respostas quando leem Markdown limpo, onde títulos são <code>#</code> e <code>##</code>, listas são <code>-</code> e tabelas usam pipes <code>|</code>. Se você extrai o texto bruto de um PDF sem preservar hierarquia, os títulos de capítulos se misturam com o parágrafo, os cabeçalhos se repetem a cada 40 linhas e as notas de rodapé cortam frases ao meio.</p>
+<p>Para atacar a conversão de múltiplos formatos sem escrever cinco parsers do zero, integrei o <strong>MarkItDown</strong>, a biblioteca da Microsoft projetada para converter documentos de escritório e PDFs em Markdown voltado para LLMs:</p>
+<pre><code class="language-python">from markitdown import MarkItDown
+
+def converter_documento_bruto(caminho_arquivo: Path) -&gt; tuple[str, int, int]:
+    mid = MarkItDown()
+    resultado = mid.convert(str(caminho_arquivo))
+    conteudo_md = resultado.text_content.strip()
+    
+    total_caracteres = len(conteudo_md)
+    total_tokens_est = int(total_caracteres / 4)
+    return conteudo_md, total_caracteres, total_tokens_est
+</code></pre>
+<p>Para arquivos <code>.docx</code> e <code>.txt</code>, o MarkItDown funcionou de primeira, preservando níveis de <code>Heading</code> e tabelas. Mas, quando comecei a subir artigos científicos em PDF diagramados em <strong>duas colunas</strong> (o padrão da IEEE, ACM e de boa parte dos periódicos nacionais), bati de frente com um problema clássico de extração.</p>
+<p>Em vários PDFs de duas colunas, a leitura bruta atravessava a página horizontalmente: lia a primeira linha da coluna da esquerda e emendava direto com a primeira linha da coluna da direita, gerando frases sem sentido e palavras cortadas por hifens órfãos (<code>desen- volvimento</code>).</p>
+<p>No commit <code>ec7362c</code>, criei uma etapa de pós-processamento no <code>conhecimento_utils.py</code> chamada <code>refinar_markdown_ia</code>. Antes de enviar ao modelo, passo o texto pelo <code>mdformat</code> para enxugar quebras redundantes; em seguida, se a obra for grande, fatio o Markdown em blocos de <code>250.000</code> caracteres (cerca de 60 mil tokens por fatia) e aplico um prompt específico de reconstrução estrutural:</p>
+<ul>
+<li><strong>Proibição de resumo</strong> — o modelo é proibido de omitir ou resumir parágrafos, atuando estritamente como normalizador de layout.</li>
+<li><strong>Desmembramento de colunas mescladas</strong> — quando detecta linhas que perderam o sentido por fusão horizontal de duas colunas, reordena o fluxo lógico da coluna esquerda antes da direita.</li>
+<li><strong>Remoção de ruído de paginação</strong> — limpa cabeçalhos repetitivos, numeração solta (<code>Page 12 of 45</code>) e une palavras separadas por hifenação de fim de linha.</li>
+</ul>
+<p>Se um bloco falhar na API após três tentativas, o sistema mantém a fatia original bruta para nunca perder uma página sequer do livro. Mais tarde, complementei essa esteira colocando também o <code>PyMuPDF4LLM</code> na linha de frente para PDFs nativos e o <code>RapidOCR</code> em CPU para PDFs escaneados antigos, mas essa arquitetura de fatiamento e limpeza em Markdown nasceu aqui na <code>1.5.2</code>.</p>
+<hr />
+<h2>Armazenamento duplo no Bunny CDN, roteamento Anycast e timeouts de 180 segundos</h2>
+<p>Converter um livro de 600 páginas para Markdown resolve a leitura pela IA, mas cria outra questão: onde guardar tanto o binário original (<code>.pdf</code> ou <code>.docx</code>) quanto o arquivo <code>.md</code> processado, sem transformar o banco SQLite em um arquivo pesado de vários gigabytes?</p>
+<p>Escolhi o <strong>Bunny CDN Storage</strong> pela simplicidade da API HTTP e pelo custo baixo. Mantive um <strong>pipeline de upload duplo</strong>: a cada obra cadastrada, o sistema sobe o arquivo original em <code>conhecimento/originais/</code> e o Markdown limpo em <code>conhecimento/markdown/</code>, gravando no SQLite apenas as URLs e metadados.</p>
+<p>Logo nos primeiros testes de upload com livros reais da minha biblioteca, três problemas apareceram.</p>
+<p>O primeiro foi de endpoint regional. O Bunny CDN usa subdomínios diferentes conforme a região da Storage Zone (<code>storage.bunnycdn.com</code> para Frankfurt, <code>ny.storage.bunnycdn.com</code> para Nova York, <code>la.storage.bunnycdn.com</code> para Los Angeles). Além disso, ao preencher o <code>.env</code>, era fácil colar a URL inteira no lugar do nome da zona. Adicionei uma sanitização na inicialização do <code>conhecimento_utils.py</code> para limpar protocolos <code>https://</code> e barras extras, montando o gateway Anycast correto a partir de <code>BUNNY_STORAGE_REGION</code>.</p>
+<p>O segundo problema apareceu ao subir um livro de engenharia de software de <code>118 MB</code>. O <code>requests.put</code> padrão abortava por <em>timeout</em>. Ajustei o pipeline para operar com timeout estendido de <strong>180 segundos</strong> e fallback automático para disco local (<code>data/backup/storage_mock/</code>) quando estivesse offline:</p>
+<pre><code class="language-python">def upload_bunny_cdn(conteudo_bytes: bytes, nome_arquivo_destino: str) -&gt; str | None:
+    nome_arquivo_destino = nome_arquivo_destino.lstrip(&quot;/&quot;)
+    url = f&quot;https://{BUNNY_ENDPOINT}/{BUNNY_ZONE}/{nome_arquivo_destino}&quot;
+    headers = {
+        &quot;AccessKey&quot;: BUNNY_KEY,
+        &quot;Content-Type&quot;: &quot;application/octet-stream&quot;,
+    }
+    response = requests.put(url, data=conteudo_bytes, headers=headers, timeout=180)
+    response.raise_for_status()
+    return gerar_url_assinada_bunny(nome_arquivo_destino)
+</code></pre>
+<p>O terceiro ponto era privacidade. Meu acervo contém livros comprados e documentos de pesquisa que não podem ficar expostos em uma Pull Zone pública. Ativei a autenticação por token (<em>Url Token Authentication</em>) no Bunny e implementei a função <code>gerar_url_assinada_bunny</code> (inicialmente <code>assinar_url_bunny</code> nos commits de 5 de agosto).</p>
+<p>A assinatura calcula um hash <strong>MD5</strong> binário sobre a concatenação da chave (<code>BUNNY_SECURITY_KEY</code>), o caminho relativo do arquivo e o timestamp Unix de expiração (<code>expires</code>), codificando o digest em <strong>Base64 URL-Safe</strong>:</p>
+<pre><code class="language-python">def gerar_url_assinada_bunny(caminho_relativo: str, tempo_expiracao_segundos: int = 3600) -&gt; str:
+    pull_url = BUNNY_PULL_ZONE.rstrip(&quot;/&quot;) or f&quot;https://{BUNNY_ZONE}.b-cdn.net&quot;
+    caminho_relativo = &quot;/&quot; + caminho_relativo.lstrip(&quot;/&quot;)
+    expires = int(time.time() + tempo_expiracao_segundos)
+
+    token_input = f&quot;{BUNNY_SECURITY_KEY}{caminho_relativo}{expires}&quot;
+    md5_hash = hashlib.md5(token_input.encode(&quot;utf-8&quot;)).digest()
+    token = base64.b64encode(md5_hash).decode(&quot;utf-8&quot;)
+    token = token.replace(&quot;\n&quot;, &quot;&quot;).replace(&quot;+&quot;, &quot;-&quot;).replace(&quot;/&quot;, &quot;_&quot;).replace(&quot;=&quot;, &quot;&quot;)
+
+    return f&quot;{pull_url}{caminho_relativo}?token={token}&amp;expires={expires}&quot;
+</code></pre>
+<p>Com isso, a Pull Zone permanece fechada para acesso externo direto, mas o <strong>Magnetares Knowledge</strong> gera links válidos por 1 hora sempre que precisa baixar o <code>.md</code> ou abrir o PDF original.</p>
+<hr />
+<h2>Caçando o <code>database is locked</code> no menu Curses e os backups a quente</h2>
+<p>Quando conectei o Gerenciador de Conhecimento ao módulo de <strong>Planos de Ensino (<code>plano_ensino.py</code>)</strong> — permitindo priorizar livros reais do acervo local na bibliografia das disciplinas —, um bug derrubou minha sessão no meio de um teste:</p>
+<pre><code class="language-text">sqlite3.OperationalError: database is locked
+</code></pre>
+<p>Eu já tinha configurado <code>PRAGMA journal_mode=WAL</code> no <code>conectar()</code> do <code>academico_db.py</code>, e o aplicativo rodava localmente no meu terminal. Quem estava segurando um lock de escrita no SQLite?</p>
+<p>Rastreando a pilha de chamadas, encontrei uma armadilha clássica: em uma das rotinas de vinculação em <code>plano_ensino.py</code>, eu tinha aberto um bloco <code>with academico_db.conectar() as conn:</code>, executado uma atualização preliminar e, <strong>ainda dentro do bloco <code>with</code></strong>, chamado o <code>menu_retro()</code> em <code>curses</code> para perguntar em qual instituição o registro deveria ser alocado.</p>
+<p>Enquanto o menu <code>curses</code> ficava parado esperando <code>Enter</code>, aquela conexão continuava aberta com uma transação pendente. Quando a função chamada dentro do menu tentava abrir uma segunda conexão via <code>academico_db.salvar_instituicao()</code>, esbarrava na primeira transação aberta que nunca dava <code>commit()</code> porque estava bloqueada esperando meu teclado.</p>
+<p>A correção na <code>v1.5.2</code> virou regra para todo o projeto: <strong>nenhum prompt interativo (<code>Prompt.ask</code>, <code>Confirm.ask</code> ou <code>menu_retro</code> em <code>curses</code>) pode existir dentro do escopo de um <code>with conectar() as conn:</code></strong>. Toda leitura carrega os dados para memória e fecha a conexão imediatamente; a interface interage com o usuário fora de qualquer transação; e a escrita abre uma conexão curta, grava e commita em milissegundos. Também corrigi um sombreamento de variável nos callbacks de upload do <code>conhecimento.py</code> e o sangramento vertical de bordas no Dashboard Executivo.</p>
+<p>Por fim, como o banco <code>academico.db</code> agora guardava todo o meu catálogo de obras e referências ABNT, criei o módulo <code>src/modules/backup.py</code> utilizando a API nativa <code>sqlite3.Connection.backup()</code>:</p>
+<pre><code class="language-python">src_conn = sqlite3.connect(DB_PATH)
+dst_conn = sqlite3.connect(dest_path)
+with src_conn, dst_conn:
+    src_conn.backup(dst_conn)
+</code></pre>
+<p>Ao contrário de um <code>shutil.copyfile</code> simples, o <code>src_conn.backup(dst_conn)</code> copia página por página de forma atômica mesmo com o banco em uso, gerando um snapshot <code>.db</code> acompanhado de um manifesto <code>.json</code> em <code>data/backup/</code>, além de criar um backup preventivo automático antes de qualquer restauração.</p>
+<hr />
+<h2>Resumo da versão 1.5.2</h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>O que foi implementado</th>
+<th>Problema real que resolveu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conhecimento.py</code> e Schema SQLite</td>
+<td>Tabelas <code>conhecimento_materiais</code>, <code>conhecimento_referencias</code> e tags relacionais</td>
+<td>Fim das bibliografias inventadas; referências ABNT NBR 6023 geradas de forma determinística</td>
+</tr>
+<tr>
+<td>Conversão <code>MarkItDown</code> + Refinamento IA</td>
+<td>Extração de <code>.pdf</code>, <code>.docx</code>, <code>.doc</code> e <code>.txt</code> em Markdown com limpeza em fatias de <code>250k</code> caracteres</td>
+<td>Reconstrução de leitura em PDFs científicos de duas colunas e remoção de cabeçalhos/hifens</td>
+</tr>
+<tr>
+<td><code>upload_bunny_cdn</code> e Token Auth</td>
+<td>Upload duplo (binário + <code>.md</code>), timeout de <code>180s</code> e assinatura MD5 + Base64 URL-Safe</td>
+<td>Suporte a livros pesados (+100 MB) mantendo a Pull Zone privada com links temporários</td>
+</tr>
+<tr>
+<td>Desacoplamento em <code>plano_ensino.py</code></td>
+<td>Retirada dos loops <code>curses</code> e prompts do Rich de dentro do contexto <code>with conectar()</code></td>
+<td>Eliminação definitiva do erro <code>sqlite3.OperationalError: database is locked</code></td>
+</tr>
+<tr>
+<td><code>backup.py</code> (<code>sqlite3.backup</code>)</td>
+<td>Cópias a quente do banco unificado com metadados JSON e backup preventivo na restauração</td>
+<td>Segurança contra perda de dados no banco central do acervo acadêmico</td>
+</tr>
+</tbody>
+</table>
+<p>Com os livros e artigos convertidos para Markdown, guardados no Bunny CDN e catalogados no SQLite, eu tinha a matéria-prima na mão. O próximo passo apareceu quatro dias depois: usar esse acervo para redigir livros didáticos inteiros e planos de disciplinas avulsas. É o que conto no próximo artigo da série.</p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Magnetares Knowledge</h3>
+              </div>
+              <span class="series-counter">Parte 3 de 11</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <a href="../../posts/magnetares-knowledge-database-matrizes-embeddings-instituicoes-bi/" class="series-btn series-btn-prev">
+                <span class="series-btn-sub">← Artigo anterior</span>
+                <span class="series-btn-title">Matrizes curriculares sem repetição, busca vetorial entre áreas e o filtro por produtoras e instituições</span>
+              </a>
+              
+              <a href="../../posts/magnetares-knowledge-database-planos-ensino-livros-didaticos-ia/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">Planos de ensino completos, disciplinas avulsas e o escritor iterativo de livros didáticos</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 11 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite</span>
+                    <span class="series-item-date">16 de abril de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-matrizes-embeddings-instituicoes-bi/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Matrizes curriculares sem repetição, busca vetorial entre áreas e o filtro por produtoras e instituições</span>
+                    <span class="series-item-date">30 de julho de 2026</span>
+                  </a>
+                </li>
+                <li class="current">
+                  <a href="../../posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs</span>
+                    <span class="series-item-date">06 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-planos-ensino-livros-didaticos-ia/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Planos de ensino completos, disciplinas avulsas e o escritor iterativo de livros didáticos</span>
+                    <span class="series-item-date">12 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico</span>
+                    <span class="series-item-date">20 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cha-ebooks-legislacao-turso-cloud/">
+                    <span class="series-item-num">#6</span>
+                    <span class="series-item-title">Competências CHA, eBooks comerciais de cursos, base de legislação educacional e réplica na nuvem Turso</span>
+                    <span class="series-item-date">02 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/">
+                    <span class="series-item-num">#7</span>
+                    <span class="series-item-title">Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem</span>
+                    <span class="series-item-date">11 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/">
+                    <span class="series-item-num">#8</span>
+                    <span class="series-item-title">Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API</span>
+                    <span class="series-item-date">17 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/">
+                    <span class="series-item-num">#9</span>
+                    <span class="series-item-title">Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens</span>
+                    <span class="series-item-date">21 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-studio-tauri-react-milkdown-v3/">
+                    <span class="series-item-num">#10</span>
+                    <span class="series-item-title">Da tela azul do terminal ao desktop multiplataforma com Tauri v2, React, FastAPI, Docker e editor Milkdown</span>
+                    <span class="series-item-date">07 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/vicios-escrita-ia-sicofantia-engenharia-texto/">
+                    <span class="series-item-num">#11</span>
+                    <span class="series-item-title">O que aprendi depurando os vícios de escrita de LLMs em um motor de textos longos</span>
+                    <span class="series-item-date">17 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

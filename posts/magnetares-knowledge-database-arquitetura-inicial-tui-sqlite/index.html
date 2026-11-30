@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite</title>
+  <meta name="description" content="Como uma pasta cheia de arquivos JSON com 1.650 disciplinas deu origem ao Magnetares Knowledge. As idas e vindas dos primeiros scripts numerados por ciclos…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite" />
+  <meta property="og:description" content="Como uma pasta cheia de arquivos JSON com 1.650 disciplinas deu origem ao Magnetares Knowledge. As idas e vindas dos primeiros scripts numerados por ciclos…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-04-16T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Magnetares Knowledge" />
+  <meta property="article:tag" content="Python" />
+  <meta property="article:tag" content="SQLite" />
+  <meta property="article:tag" content="Curses" />
+  <meta property="article:tag" content="Rich" />
+  <meta property="article:tag" content="Textual" />
+  <meta property="article:tag" content="Arquitetura de Software" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite" />
+  <meta name="twitter:description" content="Como uma pasta cheia de arquivos JSON com 1.650 disciplinas deu origem ao Magnetares Knowledge. As idas e vindas dos primeiros scripts numerados por ciclos…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/#article",
+      "headline": "Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite",
+      "description": "Como uma pasta cheia de arquivos JSON com 1.650 disciplinas deu origem ao Magnetares Knowledge. As idas e vindas dos primeiros scripts numerados por ciclos…",
+      "datePublished": "2026-04-16T12:00:00-03:00",
+      "dateModified": "2026-04-16T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 1906,
+      "keywords": "Magnetares Knowledge, Python, SQLite, Curses, Rich, Textual, Arquitetura de Software",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Magnetares Knowledge"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite",
+          "item": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-04-16">16 de abril de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Magnetares Knowledge</strong> (1 de 11)</span>
+            <a href="../../index.html?tag=Magnetares Knowledge" class="post-tag" style="text-decoration:none">#Magnetares Knowledge</a><a href="../../index.html?tag=Python" class="post-tag" style="text-decoration:none">#Python</a><a href="../../index.html?tag=SQLite" class="post-tag" style="text-decoration:none">#SQLite</a><a href="../../index.html?tag=Curses" class="post-tag" style="text-decoration:none">#Curses</a><a href="../../index.html?tag=Rich" class="post-tag" style="text-decoration:none">#Rich</a><a href="../../index.html?tag=Textual" class="post-tag" style="text-decoration:none">#Textual</a><a href="../../index.html?tag=Arquitetura de Software" class="post-tag" style="text-decoration:none">#Arquitetura de Software</a>
+            <span class="post-read-time">⏱ 8 min</span>
+            
+            <a href="../../projects.html?highlight=13" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Magnetares Knowledge</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>Tudo começou com um arquivo chamado <code>disciplinas.json</code> aberto em uma aba do editor e uma planilha de controle na outra.</p>
+<p>Dentro daquele arquivo moravam mais de <strong>1.650 disciplinas</strong> de ensino superior e pós-graduação <em>lato sensu</em>, cada uma com seu <code>id</code> em UUID, nome, carga horária padrão e unidades programáticas. O meu trabalho prático era cruzar esse catálogo para montar matrizes curriculares completas — geralmente grades de 9 a 12 disciplinas somando 360, 420 ou 480 horas, sempre encerradas pela disciplina obrigatória de <em>Docência do Ensino Superior</em> — além de redigir justificativa de mercado, apresentação, objetivos e perfil do egresso para cada novo curso.</p>
+<p>Fazer essa curadoria manualmente para dois ou três cursos é perfeitamente viável. Você abre o arquivo, dá <code>Ctrl+F</code>, filtra termos próximos, soma as cargas horárias na calculadora e escreve a proposta pedagógica. Quando a meta passa para dezenas ou centenas de cursos distribuídos em múltiplas áreas do conhecimento, o processo manual trava. Você começa a esquecer quais disciplinas já existem no fim do catálogo, perde horas procurando equivalências e gasta uma energia mental enorme apenas copiando e colando IDs entre documentos.</p>
+<p>Foi para resolver esse gargalo na minha própria mesa que comecei a escrever os primeiros scripts em Python do que viria a se tornar o <strong>Magnetares Knowledge</strong>.</p>
+<hr />
+<h2>O erro de batizar módulos como etapas de uma linha de montagem</h2>
+<p>Na primeira semana de código, eu enxergava o problema como uma linha de produção estritamente sequencial. Na minha cabeça, o programa faria apenas uma viagem de ida, dividida em passos numerados.</p>
+<p>Sem pensar duas vezes, batizei os arquivos do repositório exatamente na ordem em que eu pretendia rodá-los no terminal:</p>
+<ol>
+<li><code>ciclo_1_classificador.py</code> — lia o arquivo bruto <code>disciplinas.json</code> em blocos (<em>chunks</em> de 150 itens) e pedia para a API do Gemini classificar cada disciplina dentro de uma grande Área do Conhecimento, salvando o resultado em <code>areas_conhecimento.json</code>.</li>
+<li><code>ciclo_2_gerador.py</code> — lia o <code>areas_conhecimento.json</code>, recebia a configuração de carga horária e montava os cursos sugeridos dentro de <code>cursos_sugeridos.json</code>, acompanhados de um <code>inventario.json</code> para rastrear os lotes gerados.</li>
+<li><code>ciclo_3_exportador.py</code> — pegava o JSON de cursos gerados e despejava tudo em uma planilha Excel multi-abas com <code>pandas</code> e <code>openpyxl</code>.</li>
+</ol>
+<p>Por alguns dias, essa estrutura pareceu suficiente. O problema apareceu assim que precisei voltar um passo.</p>
+<p>Enquanto revisava as grades geradas, percebi que precisava sincronizar backups (<code>ciclo_4</code>), visualizar estatísticas das áreas no terminal (<code>ciclo_5</code>), emitir portarias institucionais em Markdown para cursos aprovados (<code>ciclo_6_portarias.py</code>) e consultar rapidamente quais cursos tinham determinada carga horária ou disciplina (<code>ciclo_7_consultas.py</code>). Quando dei por mim, a pasta <code>src/modules/</code> parecia um calendário fora de ordem, chegando até um <code>ciclo_14</code>.</p>
+<p>A numeração por ciclos virou uma armadilha arquitetural por dois motivos simples:</p>
+<ul>
+<li><strong>O fluxo deixou de ser linear.</strong> Eu não queria mais rodar o passo 1, depois o 2 e depois o 3. Na rotina real, eu abria o programa apenas para consultar um curso no passo 7, editar uma matriz no passo 11 e emitir uma portaria no passo 6.</li>
+<li><strong>Os nomes dos arquivos escondiam a responsabilidade do código.</strong> Abrir um arquivo chamado <code>ciclo_6_portarias.py</code> ou lembrar a diferença entre o <code>ciclo_4</code> e o <code>ciclo_12</code> exigia consultar minhas próprias anotações.</li>
+</ul>
+<p>Foi o primeiro grande aprendizado do projeto. Scripts utilitários podem ter nomes de etapas, mas um sistema vivo precisa ser organizado pelo que cada módulo <strong>é</strong> no domínio do problema, nunca pela ordem cronológica em que foi programado.</p>
+<hr />
+<h2>Por que desenhei uma interface de ERP dos anos 90 com Curses</h2>
+<p>Quando decidi transformar aqueles scripts soltos em uma aplicação interativa operada a partir de um único ponto de entrada (<code>main.py</code>), precisei escolher como seria a navegação.</p>
+<p>Eu não queria gastar semanas montando um frontend web naquele momento inicial, mas também já estava cansado de menus de terminal baseados em <code>input(&quot;Digite o número da opção: &quot;)</code>. Quando você usa uma ferramenta por horas seguidas, digitar números e apertar <code>Enter</code> o tempo todo cansa e induz a erros de digitação. Eu queria navegar com as setas direcionais (<code>↑</code> e <code>↓</code>), bater o olho na barra selecionada e confirmar no <code>Enter</code>, exatamente como nos antigos sistemas ERP de MS-DOS e Clipper que dominavam escritórios nos anos 90.</p>
+<p>Para construir essa experiência sem abrir mão de tabelas modernas e textos formatados, combinei três bibliotecas no terminal, dando a cada uma um papel bem delimitado:</p>
+<ul>
+<li><strong>Curses (<code>_menu_retro_curses</code> em <code>src/core/utils.py</code>)</strong> para os menus flutuantes de navegação rápida com fundo azul clássico, janela central cinza com sombra projetada à direita e embaixo, e barra de seleção vermelha com texto branco em negrito;</li>
+<li><strong>Rich</strong> para os painéis de leitura, logs coloridos de execução, tabelas de auditoria e prompts de entrada de dados;</li>
+<li><strong>Textual</strong> para telas que exigiam componentes assíncronos mais pesados, como o console interativo de consultas SQL (<code>console_sql.py</code>) com tabela rolável (<code>DataTable</code>).</li>
+</ul>
+<p>O coração visual desse menu retrô em <code>curses</code> cabia em poucas dezenas de linhas e lidava inclusive com a limpeza das tags de formatação do Rich para calcular a largura exata da janela e desenhar a sombra no terminal:</p>
+<pre><code class="language-python">def _menu_retro_curses(stdscr, titulo_app, sub_titulo, opcoes):
+    curses.curs_set(0)
+    curses.start_color()
+    curses.init_pair(1, curses.COLOR_WHITE, curses.COLOR_BLUE)    # Fundo azul estilo DOS
+    curses.init_pair(2, curses.COLOR_BLACK, curses.COLOR_WHITE)   # Corpo da janela
+    curses.init_pair(3, curses.COLOR_WHITE, curses.COLOR_RED)     # Barra de seleção ativa
+    curses.init_pair(4, curses.COLOR_YELLOW, curses.COLOR_BLUE)   # Título superior
+    curses.init_pair(5, curses.COLOR_RED, curses.COLOR_WHITE)     # Alerta para ações críticas
+</code></pre>
+<p>Na versão <code>1.1.0</code>, publicada em 8 de abril, essa interface deu cara própria ao <strong>Magnetares Knowledge</strong>. Adicionei também o gerador automatizado de portarias — onde eu selecionava um curso recém-aprovado na lista com as setas e o sistema preenchia um template Markdown com variáveis <code>{{nome_curso}}</code>, <code>{{carga_horaria}}</code> e a tabela da matriz curricular (depois de trocar os colchetes <code>[]</code> originais por chaves duplas <code>{{}}</code>, já que os colchetes viviam conflitando com links nativos do Markdown nos meus editores).</p>
+<p>Mas havia um problema sério escondido embaixo daquele menu azul.</p>
+<hr />
+<h2>O caos silencioso de três arquivos JSON tentando conversar</h2>
+<p>Enquanto o sistema apenas acrescentava cursos novos ao final de <code>cursos_sugeridos.json</code>, o armazenamento em arquivos planos parecia funcionar. Bastava carregar o dicionário na memória e chamar <code>salvar_json()</code> a cada curso gerado para garantir persistência incremental caso a conexão caísse no meio de um lote.</p>
+<p>O castelo de cartas começou a balançar quando adicionei o módulo de consultas avançadas e o editor de matrizes.</p>
+<p>De repente, a mesma informação existia replicada em três ou quatro lugares diferentes:</p>
+<ol>
+<li>O catálogo bruto morava em <code>data/input/disciplinas.json</code>.</li>
+<li>As disciplinas agrupadas por área ficavam em <code>data/output/areas_conhecimento.json</code>.</li>
+<li>Os cursos gerados e suas respectivas grades ficavam em <code>data/output/cursos_sugeridos.json</code>.</li>
+<li>Um banco SQLite inicial (<code>academico.db</code>) recebia cópias desses dados por meio de uma rotina de sincronização (<code>ciclo_4</code>) para permitir filtros com operadores condicionais (<code>carga_horaria &gt;= 400</code>, buscas por substring na justificativa, etc.).</li>
+</ol>
+<p>Se eu excluísse um curso defeituoso no banco SQLite, ele reaparecia como um fantasma na próxima vez que a rotina de sincronização lia o <code>cursos_sugeridos.json</code>. Se eu alterasse o nome ou a carga horária de uma disciplina no catálogo JSON, os cursos já salvos continuavam exibindo o dado antigo. E quando o <code>disciplinas.json</code> ou algum arquivo auxiliar de configuração amanhecia vazio (<code>0 bytes</code>) por causa de uma interrupção abrupta, o sistema inteiro quebrava na inicialização com <code>json.decoder.JSONDecodeError</code>.</p>
+<p>Ficou óbvio que manter arquivos JSON e um banco relacional disputando quem tinha a versão certa dos dados só me daria dor de cabeça.</p>
+<hr />
+<h2>A virada da versão 1.3.0 e o susto do botão de reset</h2>
+<p>Em 16 de abril, parei a adição de novas funcionalidades para fazer a faxina arquitetural que consolidou a versão <code>1.3.0</code> do <strong>Magnetares Knowledge</strong>.</p>
+<p>A primeira decisão foi decretar que o banco SQLite (<code>data/db/academico.db</code>) passaria a ser a <strong>única fonte da verdade</strong> para disciplinas, áreas, cursos, matrizes curriculares (<code>curso_disciplina</code>), planos de ensino e logs de auditoria. O arquivo <code>disciplinas.json</code> voltou para o único papel que fazia sentido: um arquivo de entrada inicial para alimentar ou atualizar o catálogo no banco. Toda criação de curso, edição de ementa, exclusão de matriz ou exportação para Excel passou a ler e gravar diretamente em transações SQLite.</p>
+<p>A segunda decisão foi arrancar de vez os prefixos <code>ciclo_X_</code> de todo o código-fonte. O repositório finalmente ganhou nomes que diziam exatamente o que cada arquivo fazia:</p>
+<table>
+<thead>
+<tr>
+<th>Nome antigo (orientado a etapas)</th>
+<th>Nome novo na v1.3.0 (orientado a domínio)</th>
+<th>Responsabilidade real no sistema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ciclo_1_classificador.py</code></td>
+<td><code>src/modules/classificador.py</code></td>
+<td>Classificação de disciplinas por área via Gemini e atualização incremental</td>
+</tr>
+<tr>
+<td><code>ciclo_2_gerador.py</code></td>
+<td><code>src/modules/gerador_auto.py</code>, <code>gerador_manual.py</code>, <code>gerador_lote.py</code></td>
+<td>Geração de matrizes curriculares nos três modos de operação</td>
+</tr>
+<tr>
+<td><code>ciclo_3_exportador.py</code></td>
+<td><code>src/modules/exporter_excel.py</code></td>
+<td>Exportação gerencial multi-abas para planilhas <code>.xlsx</code></td>
+</tr>
+<tr>
+<td><code>ciclo_5_dashboard.py</code></td>
+<td><code>src/modules/dashboard.py</code></td>
+<td>Estatísticas executivas e gráficos ASCII no terminal</td>
+</tr>
+<tr>
+<td><code>ciclo_6_portarias.py</code></td>
+<td><code>src/modules/gerador_portarias.py</code></td>
+<td>Emissão de resoluções e portarias institucionais em Markdown</td>
+</tr>
+<tr>
+<td><code>ciclo_7_consultas.py</code></td>
+<td><code>src/modules/console_sql.py</code></td>
+<td>Console de consultas relacionais e filtros dinâmicos em Textual</td>
+</tr>
+</tbody>
+</table>
+<p>Nessa mesma refatoração, corrigi dois problemas de usabilidade que me irritavam todos os dias.</p>
+<p>O primeiro era a falta de uma saída limpa nos submenus de texto. Antes da <code>1.3.0</code>, se eu entrasse no gerador manual ou no configurador de cargas horárias por engano, a única forma de abortar e voltar ao menu principal era apertando <code>Ctrl+C</code>, o que disparava um <code>KeyboardInterrupt</code> feio na tela ou encerrava o processo inteiro. Padronizei a opção universal <code>0</code> em todos os prompts e menus para voltar ao nível anterior sem derrubar a sessão.</p>
+<p>O segundo foi um bug real — e gelado na espinha — que apareceu logo após reorganizar a lista de opções do menu principal em <code>main.py</code>.</p>
+<p>Na época, os despachos do menu principal dependiam do índice numérico (<code>idx</code>) retornado pelo <code>menu_retro</code>. Ao remover um item obsoleto de sincronização da lista de strings do menu e esquecer de deslocar um <code>elif idx == ...</code> logo abaixo no loop principal, o índice da opção <strong>&quot;Console de Consultas SQL&quot;</strong> passou a cair exatamente no bloco condicional que chamava a função de <strong>Resetar o Banco de Dados</strong>.</p>
+<p>Felizmente, duas coisas me salvaram naquele teste local: a opção de reset exibia uma confirmação explícita antes de apagar as tabelas e eu já mantinha cópias dos dados em <code>data/backup/</code>. Corrigi o mapeamento dos índices na hora, adicionei destaque em vermelho (<code>color_pair(5)</code>) exclusivo para opções destrutivas na janela do <code>curses</code> e aprendi a nunca confiar em índices numéricos mágicos ao alterar a ordem de um menu.</p>
+<hr />
+<h2>O saldo da primeira fundação</h2>
+<p>Ao final daquela segunda semana de abril, o <strong>Magnetares Knowledge Database</strong> tinha deixado de ser um punhado de scripts que liam e sobrescreviam arquivos JSON soltos para se tornar uma aplicação de terminal estável, rápida e centrada em um banco relacional único.</p>
+<table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Data</th>
+<th>Marco principal na arquitetura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1.1.0</code></td>
+<td>08/04/2026</td>
+<td>Menu central interativo em <code>curses</code> (estilo ERP MS-DOS), gerador de portarias em Markdown (<code>{{}}</code>) e módulo de consultas</td>
+</tr>
+<tr>
+<td><code>1.2.0</code></td>
+<td>14/04/2026</td>
+<td>Primeiros testes com busca vetorial, explorador de catálogo, auditoria de tokens/custos da API e travas contra duplicidade</td>
+</tr>
+<tr>
+<td><code>1.3.0</code></td>
+<td>16/04/2026</td>
+<td>Migração definitiva para o SQLite (<code>academico.db</code>) como única fonte da verdade, fim dos arquivos <code>ciclo_X_</code> e navegação universal com <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Com a casa em ordem e as 1.650 disciplinas devidamente estruturadas no SQLite, pude finalmente atacar o problema mais interessante do projeto: como impedir que a inteligência artificial montasse grades curriculares repetidas e como ensinar o sistema a cruzar disciplinas de áreas diferentes sem perder a coerência acadêmica. Mas essa é a história do próximo artigo da série.</p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Magnetares Knowledge</h3>
+              </div>
+              <span class="series-counter">Parte 1 de 11</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <div class="series-btn series-btn-disabled">
+                <span class="series-btn-sub">Início da série</span>
+                <span class="series-btn-title">Este é o primeiro artigo</span>
+              </div>
+              
+              <a href="../../posts/magnetares-knowledge-database-matrizes-embeddings-instituicoes-bi/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">Matrizes curriculares sem repetição, busca vetorial entre áreas e o filtro por produtoras e instituições</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 11 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="current">
+                  <a href="../../posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite</span>
+                    <span class="series-item-date">16 de abril de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-matrizes-embeddings-instituicoes-bi/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Matrizes curriculares sem repetição, busca vetorial entre áreas e o filtro por produtoras e instituições</span>
+                    <span class="series-item-date">30 de julho de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs</span>
+                    <span class="series-item-date">06 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-planos-ensino-livros-didaticos-ia/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Planos de ensino completos, disciplinas avulsas e o escritor iterativo de livros didáticos</span>
+                    <span class="series-item-date">12 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico</span>
+                    <span class="series-item-date">20 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cha-ebooks-legislacao-turso-cloud/">
+                    <span class="series-item-num">#6</span>
+                    <span class="series-item-title">Competências CHA, eBooks comerciais de cursos, base de legislação educacional e réplica na nuvem Turso</span>
+                    <span class="series-item-date">02 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/">
+                    <span class="series-item-num">#7</span>
+                    <span class="series-item-title">Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem</span>
+                    <span class="series-item-date">11 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/">
+                    <span class="series-item-num">#8</span>
+                    <span class="series-item-title">Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API</span>
+                    <span class="series-item-date">17 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/">
+                    <span class="series-item-num">#9</span>
+                    <span class="series-item-title">Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens</span>
+                    <span class="series-item-date">21 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-studio-tauri-react-milkdown-v3/">
+                    <span class="series-item-num">#10</span>
+                    <span class="series-item-title">Da tela azul do terminal ao desktop multiplataforma com Tauri v2, React, FastAPI, Docker e editor Milkdown</span>
+                    <span class="series-item-date">07 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/vicios-escrita-ia-sicofantia-engenharia-texto/">
+                    <span class="series-item-num">#11</span>
+                    <span class="series-item-title">O que aprendi depurando os vícios de escrita de LLMs em um motor de textos longos</span>
+                    <span class="series-item-date">17 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

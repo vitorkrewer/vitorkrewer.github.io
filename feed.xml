@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vitor Krewer | Dev &amp; Educação</title>
+    <link>https://aleatorioehipersensivel.com.br/</link>
+    <atom:link href="https://aleatorioehipersensivel.com.br/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Artigos técnicos sobre engenharia de software, inteligência artificial, regulação educacional e projetos em tecnologia.</description>
+    <language>pt-br</language>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 -0300</lastBuildDate>
+    <item>
+      <title>A Resolução CNE/CP nº 1/2026 no Ensino Superior e na EaD, parte 2 — por que chatbot não conta como tutor e o impacto no PDI e nos PPCs</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ensino-superior-ead-tutoria-pdi-ppc/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ensino-superior-ead-tutoria-pdi-ppc/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0300</pubDate>
+      <description>O que muda na regulação do Ensino Superior, na Educação a Distância e na Educação Profissional com o Art. 9º, § 2º e o Capítulo V da Resolução CNE/CP nº 1/2026, da proibição de substituir tutores humanos por avatares à revisão obrigatória de PDI e PPCs.</description>
+      <category>Resolução CNE/CP 1/2026</category><category>Ensino Superior</category><category>EaD</category><category>PDI</category><category>PPC</category><category>Tutoria</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v2.1.0: Galeria de Templates, Minhas Conexões e Salto de Desempenho</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v2-1-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v2-1-0/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0300</pubDate>
+      <description>A versão 2.1.0 traz uma Galeria com 26 Templates prontos em 10 áreas do conhecimento (+ biblioteca pessoal Meus Templates), o novo módulo Minhas Conexões com grafo interativo e vínculos [[Nota]], além de um amplo ciclo de segurança e desempenho.</description>
+      <category>Magnetares Notes</category><category>Engenharia de Software</category><category>Templates</category><category>Grafo de Conhecimento</category><category>SQLite</category>
+    </item>
+    <item>
+      <title>A Resolução CNE/CP nº 1/2026 explicada na prática, parte 1 — princípios, contratos de software e o fim da adoção de IA por impulso</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca/</guid>
+      <pubDate>Tue, 24 Nov 2026 12:00:00 -0300</pubDate>
+      <description>Uma análise artigo por artigo dos Capítulos I, II e III (Arts. 1º a 8º) e dos Anexos I e II da Resolução CNE/CP nº 1/2026 sob a ótica de quem atua no Ensino Superior e constrói ferramentas de IA para engenharia acadêmica.</description>
+      <category>Resolução CNE/CP 1/2026</category><category>MEC</category><category>Ensino Superior</category><category>Governança de IA</category><category>Legislação Educacional</category>
+    </item>
+    <item>
+      <title>O que aprendi depurando os vícios de escrita de LLMs em um motor de textos longos</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/vicios-escrita-ia-sicofantia-engenharia-texto/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/vicios-escrita-ia-sicofantia-engenharia-texto/</guid>
+      <pubDate>Tue, 17 Nov 2026 12:00:00 -0300</pubDate>
+      <description>Quando construí um pipeline em Python para ler artigos científicos completos e planos de ensino em Markdown, o problema deixou de ser o limite de tokens e passou a ser o estilo do modelo. Da equipe fantasma de post-its à sicofantia e aos títulos com dois-pontos, veja como corrigi os vícios mais comuns de textos gerados por IA.</description>
+      <category>Magnetares Knowledge</category><category>Inteligência Artificial</category><category>Engenharia de Prompt</category><category>Escrita Científica</category><category>LLMs</category><category>Engenharia de Software</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v2.0.0: O Novo Fluxo de Ideias</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v2-0-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v2-0-0/</guid>
+      <pubDate>Thu, 12 Nov 2026 12:00:00 -0300</pubDate>
+      <description>Apresento a versão 2.0.0 e o novo módulo Fluxo de Ideias: mapas mentais e diagramas conectados diretamente às suas notas, tarefas e stickers, com exportação em PNG e diversas melhorias de conforto no uso diário.</description>
+      <category>Magnetares Notes</category><category>Engenharia de Software</category>
+    </item>
+    <item>
+      <title>Pulsares Explorer, parte 5: janelas independentes, Mapa ER de bancos de dados, prévia web viva e o terminal que caminha junto</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-janelas-autonomas-erd-live-preview/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-janelas-autonomas-erd-live-preview/</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 -0300</pubDate>
+      <description>O que aconteceu quando abri um banco real de 52 mil linhas e a pasta de um projeto web no Pulsares: a separação do Studio Editor e do DB Studio em janelas próprias com ícones distintos na barra de tarefas, o Mapa de Entidade-Relacionamento, o Criador SQLite, a prévia HTML conectada ao CSS/JS e o botão Follow-up no terminal.</description>
+      <category>Pulsares Explorer</category><category>SQLite</category><category>Modelagem de Dados</category><category>Editor</category><category>Terminal</category><category>Go</category><category>Wails</category><category>Engenharia de Software</category>
+    </item>
+    <item>
+      <title>Pulsares Explorer, parte 4: servidores SSH sem programas extras, vídeos gigantes sem engasgo e o nascimento dos estúdios</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-sftp-tofu-multimidia-studio/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-sftp-tofu-multimidia-studio/</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 -0300</pubDate>
+      <description>Depois da versão 1.0, observei as três situações que ainda me faziam abrir programas separados: servidores remotos SSH/SFTP, vídeos grandes e slides de aula, e a edição rápida de código e bancos SQLite. Assim nasceram o cliente SFTP com segurança TOFU, o streaming HTTP 206, o Studio Editor e o DB Studio.</description>
+      <category>Pulsares Explorer</category><category>SFTP</category><category>SSH</category><category>Cibersegurança</category><category>SQLite</category><category>Go</category><category>Wails</category><category>Engenharia de Software</category>
+    </item>
+    <item>
+      <title>Da tela azul do terminal ao desktop multiplataforma com Tauri v2, React, FastAPI, Docker e editor Milkdown</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-studio-tauri-react-milkdown-v3/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-studio-tauri-react-milkdown-v3/</guid>
+      <pubDate>Sat, 07 Nov 2026 12:00:00 -0300</pubDate>
+      <description>O salto para a versão 3.0 sem tocar em uma única linha da interface de terminal. Como construí a interface gráfica Desktop e Web usando Tauri v2 em Rust, FastAPI em Python, React, temas claro e escuro, controle do .env em tempo real e o editor visual Milkdown.</description>
+      <category>Magnetares Knowledge</category><category>Tauri</category><category>Rust</category><category>React</category><category>TypeScript</category><category>FastAPI</category><category>Milkdown</category><category>Docker</category>
+    </item>
+    <item>
+      <title>Pulsares Explorer, parte 3: do laboratório privado à versão 1.0, aposentando utilitários soltos pelo caminho</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-produtividade-arquivos-v1/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-produtividade-arquivos-v1/</guid>
+      <pubDate>Fri, 06 Nov 2026 12:00:00 -0300</pubDate>
+      <description>A liberdade de construir da versão 0.1.0 à 0.10.0 em repositório fechado e apenas para uso próprio: como aposentei o renomeador em lote, o comparador de pastas e o descompactador de .zip antes de abrir a primeira versão pública já madura e testada na rotina real.</description>
+      <category>Pulsares Explorer</category><category>Produtividade</category><category>Regex</category><category>Segurança</category><category>Go</category><category>SQLite</category><category>Release</category>
+    </item>
+    <item>
+      <title>Pulsares Explorer, parte 2: o terminal morando embaixo da pasta, quatro jeitos de enxergar arquivos e busca sem espera</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-terminal-previas-busca/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-terminal-previas-busca/</guid>
+      <pubDate>Thu, 05 Nov 2026 12:00:00 -0300</pubDate>
+      <description>Para acabar com o hábito de copiar caminho no explorador e dar Alt+Tab para o terminal, coloquei um pseudoterminal nativo no andar debaixo da janela, quatro modos de visão (incluindo Colunas Miller e miniaturas em cache), prévia rápida na tecla Espaço e busca profunda sem travar a tela.</description>
+      <category>Pulsares Explorer</category><category>Terminal</category><category>ConPTY</category><category>Xterm.js</category><category>Busca</category><category>Go</category><category>Wails</category><category>Engenharia de Software</category>
+    </item>
+    <item>
+      <title>Por que comecei o Pulsares Explorer: seis programas abertos, muitos rascunhos e um plano antes do código</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-por-que-construi/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-por-que-construi/</guid>
+      <pubDate>Wed, 04 Nov 2026 12:00:00 -0300</pubDate>
+      <description>Olhei para a barra de tarefas e contei seis janelas abertas para fazer uma única coisa. Como os rascunhos e conversas com Gemini, ChatGPT e Claude deram origem primeiro ao AGENTS.md, à documentação e ao roadmap — e como construí da v0.1.0 à v0.4.0 em repositório privado.</description>
+      <category>Pulsares Explorer</category><category>Go</category><category>Wails</category><category>React</category><category>TypeScript</category><category>SQLite</category><category>Local-First</category><category>Engenharia de Software</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v1-9-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-9-0/</guid>
+      <pubDate>Tue, 03 Nov 2026 12:00:00 -0300</pubDate>
+      <description>O lançamento oficial da v1.9.0 chegou! Compartilho os ajustes finais de hoje na impressão sem bordas ou rodapés técnicos do WebView, a criação da exportação nativa em Documento PDF (.pdf) e a chegada oficial do Modo Foco Picture-in-Picture, exportação ABNT (.docx), suíte científica offline (KaTeX, mhchem, Mermaid.js) e edição Portable Multiverse.</description>
+      <category>Magnetares Notes</category><category>Engenharia de Software</category>
+    </item>
+    <item>
+      <title>Pulsares, dia 3: importar manuscritos .docx, .odt e .doc sem perder a estrutura</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-importador-de-documentos/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-importador-de-documentos/</guid>
+      <pubDate>Thu, 29 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Quem já tem um manuscrito em Word ou LibreOffice não começa do zero. O importador estrutural do Pulsares reconhece capítulos, resumo e referências, e oferece um vinculador manual para o que a máquina não detecta. Mais as correções de travamento e botões do dia.</description>
+      <category>Pulsares Research</category><category>Importador</category><category>DOCX</category><category>ABNT</category><category>Engenharia de Software</category>
+    </item>
+    <item>
+      <title>Pulsares, dia 2 (parte 5): uma IDE para escrever tese, dissertação e artigo</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-projetos-academicos/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-projetos-academicos/</guid>
+      <pubDate>Wed, 28 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Projetos ou Pesquisas? A escolha do nome, a IDE em três colunas com modelos ABNT, referências que se montam sozinhas, IA opcional e figuras salvas no disco para manter o banco leve.</description>
+      <category>Pulsares Research</category><category>ABNT</category><category>Projetos Acadêmicos</category><category>Editor</category><category>Escrita Científica</category>
+    </item>
+    <item>
+      <title>Pulsares, dia 2 (parte 4): fichamento de verdade, com fórmulas, diagramas e ABNT</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-fichamentos/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-fichamentos/</guid>
+      <pubDate>Wed, 28 Oct 2026 12:00:00 -0300</pubDate>
+      <description>O editor que já era robusto no Magnetares ganha a cara do Pulsares: fichamento de obras da Biblioteca ou avulsas, estrutura de 10 seções, citações ABNT em um clique, IA opcional e a rodada de correções de estilo.</description>
+      <category>Pulsares Research</category><category>Fichamento</category><category>Tiptap</category><category>KaTeX</category><category>Mermaid</category><category>ABNT</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Pulsares, dia 2 (parte 3): trazendo stickers e tarefas do Magnetares</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-stickers-e-tarefas/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-stickers-e-tarefas/</guid>
+      <pubDate>Wed, 28 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Como reaproveitar a lógica de stickers e listas de tarefas do Magnetares Notes sem copiar a interface, e dois defeitos que só apareceram usando: o botão de nova lista que não fazia nada e a ordem da barra lateral.</description>
+      <category>Pulsares Research</category><category>Magnetares Notes</category><category>Stickers</category><category>Tarefas</category><category>Produtividade</category>
+    </item>
+    <item>
+      <title>Pulsares, dia 2 (parte 2): coleções e as correções que ninguém comemora</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-colecoes/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-colecoes/</guid>
+      <pubDate>Wed, 28 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Agrupar obras por projeto de pesquisa sem mover arquivo nenhum, coleções dentro do grafo e a parte menos glamourosa do trabalho: caixas de seleção gigantes, paginação fora do lugar e HTML cru no meio das notas.</description>
+      <category>Pulsares Research</category><category>Coleções</category><category>UX</category><category>Qualidade</category><category>SQLite</category>
+    </item>
+    <item>
+      <title>Pulsares, dia 2 (parte 1): etiquetas que se organizam e um grafo para enxergar as ideias</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-etiquetas-e-grafo/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-etiquetas-e-grafo/</guid>
+      <pubDate>Wed, 28 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Etiquetas com grupos e anti-duplicata, busca tolerante, e um grafo interativo com d3-force para ligar notas, citações e obras com relações tipadas como complementa, exemplo e contradiz.</description>
+      <category>Pulsares Research</category><category>Etiquetas</category><category>Grafo de Conhecimento</category><category>d3-force</category><category>Pesquisa Acadêmica</category>
+    </item>
+    <item>
+      <title>Por que comecei o Pulsares Research (e o que o Magnetares tem a ver com isso)</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pulsares-por-que-comecei/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pulsares-por-que-comecei/</guid>
+      <pubDate>Tue, 27 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Um ambiente local-first para ler, anotar, citar e escrever trabalho acadêmico. O propósito do projeto, a relação com o Magnetares Notes, o trabalho em dupla com um assistente de IA e o que saiu no primeiro dia.</description>
+      <category>Pulsares Research</category><category>Local-First</category><category>Pesquisa Acadêmica</category><category>Magnetares Notes</category><category>Go</category>
+    </item>
+    <item>
+      <title>Dia para Correções, Atualizações e Melhorias</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/correcoes-atualizacoes-melhorias/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/correcoes-atualizacoes-melhorias/</guid>
+      <pubDate>Fri, 16 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Um dia dedicado ao refinamento e à excelência: novo Guia de Uso com 11 capítulos, impressão em PDF reprojetada com rodapé institucional e fundo branco puro, revisão de tecnologias, expansão da FAQ e unificação completa da navegação em todo o portal.</description>
+      <category>Magnetares Notes</category><category>Engenharia de Software</category><category>Qualidade</category><category>UX</category>
+    </item>
+    <item>
+      <title>Fórmulas KaTeX, Diagramas Mermaid, Active Recall e Exportação ABNT</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/ciencias-exatas-biologicas-abnt/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/ciencias-exatas-biologicas-abnt/</guid>
+      <pubDate>Wed, 14 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Um mergulho aprofundado nas ferramentas acadêmicas da v1.9.0: equações matemáticas offline, reações químicas com mhchem, teclado de engenharia, diagramas biológicos com Mermaid.js, toggles para auto-teste e exportação de artigos no padrão ABNT (.docx).</description>
+      <category>KaTeX</category><category>Mermaid.js</category><category>ABNT</category><category>Active Recall</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Portabilidade total e Markdown com vida</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/pendrive-multiverse-markdown/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/pendrive-multiverse-markdown/</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Um relato sobre como o uso diário de diferentes computadores e anotações antigas inspirou a versão Portable Multiverse para pendrives, o compilador rico de Markdown e melhorias que chegam na v1.9.0.</description>
+      <category>Markdown</category><category>Portable</category><category>SQLite</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.8.0: Novo Módulo de Listas &amp; Tarefas, Prioridades Semânticas e Modais Nativos!</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v1-8-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-8-0/</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 -0300</pubDate>
+      <description>A versão v1.8.0 inaugura um módulo completo de produtividade pessoal: hierarquia em 4 níveis (Listas, Tarefas, Subtarefas e Múltiplas Notas), prioridades visuais semânticas, arquivamento inteligente de listas com modo consulta, modais nativos centralizados e sincronização em tempo real na nuvem Turso.</description>
+      <category>Listas &amp; Tarefas</category><category>Release</category><category>Turso</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Aulas da faculdade, foco e o caminho para a v1.9.0</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/modo-foco-identidade/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/modo-foco-identidade/</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Um relato pessoal sobre como a necessidade de assistir a aulas e fazer anotações de estudo inspirou o desenvolvimento do Modo Foco em janela independente (Picture-in-Picture) e o que esperar da futura versão 1.9.0.</description>
+      <category>Modo Foco</category><category>Picture-in-Picture</category><category>Produtividade</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.7.0: Backup, Live Preview e Sincronização Unificada!</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v1-7-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-7-0/</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 -0300</pubDate>
+      <description>O aguardado modo de backup e restauração local chegou. Além disso, incluímos um novo painel de sincronização, suporte a renderização rica de Markdown e um Live Preview poderoso para protótipos de desenvolvimento.</description>
+      <category>Backup</category><category>Live Preview</category><category>Release</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v1-6-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-6-0/</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 -0300</pubDate>
+      <description>A versão v1.6.0 eleva a edição rich text com suporte completo a cores e alinhamento de texto. Apresentamos também o novo Portable Mode e sugestões de tags super dinâmicas.</description>
+      <category>Rich Text</category><category>Portable Mode</category><category>Release</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.5.0: Code Snippets de Primeira Classe</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v1-5-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-5-0/</guid>
+      <pubDate>Wed, 07 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Transformamos o Magnetares em um repositório poderoso para desenvolvedores. Notas de código nativas impulsionadas pelo Monaco Editor com syntax highlighting para dezenas de linguagens.</description>
+      <category>Monaco Editor</category><category>Code Snippets</category><category>Release</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.4.0: Mural de Stickers e Quadros Dinâmicos</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v1-4-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-4-0/</guid>
+      <pubDate>Tue, 06 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Novo mural em tela cheia para gerenciar dezenas de notas adesivas (Stickers) coloridas com Drag &amp; Drop e suporte nativo a múltiplos quadros (Boards).</description>
+      <category>Mural de Stickers</category><category>Release</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.3.0: Novo AppImage e Site Atualizado</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v1-3-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-3-0/</guid>
+      <pubDate>Tue, 06 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Trazendo a experiência Magnetares nativamente para distribuições Linux (Debian/Ubuntu via .deb e AppImage universal). Melhorias severas de sincronização de estado.</description>
+      <category>Linux</category><category>AppImage</category><category>Release</category><category>Magnetares Notes</category>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.2.0: Editor Ampliado e Sincronização Automática</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/v1-2-0/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-2-0/</guid>
+      <pubDate>Mon, 28 Sep 2026 12:00:00 -0300</pubDate>
+      <description>Editor Tiptap super carregado com hiperlinks, formatação de código inline e criação rica de tabelas. Sincronização em nuvem agora rodando em background perfeitamente.</description>
+      <category>Tiptap</category><category>Sincronização</category><category>Release</category><category>Magnetares Notes</category>
+    </item>
+  </channel>
+</rss>

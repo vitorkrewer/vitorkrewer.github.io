@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem</title>
+  <meta name="description" content="Como transformei a interface de terminal em uma IDE de escrita inspirada no Ekphos com árvore do acervo e modos Split e Zen, criei o exportador HTML5 para…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem" />
+  <meta property="og:description" content="Como transformei a interface de terminal em uma IDE de escrita inspirada no Ekphos com árvore do acervo e modos Split e Zen, criei o exportador HTML5 para…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-09-11T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Magnetares Knowledge" />
+  <meta property="article:tag" content="Python" />
+  <meta property="article:tag" content="Textual" />
+  <meta property="article:tag" content="OJS" />
+  <meta property="article:tag" content="SciELO" />
+  <meta property="article:tag" content="Trilhas de Aprendizagem" />
+  <meta property="article:tag" content="EAD" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem" />
+  <meta name="twitter:description" content="Como transformei a interface de terminal em uma IDE de escrita inspirada no Ekphos com árvore do acervo e modos Split e Zen, criei o exportador HTML5 para…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/#article",
+      "headline": "Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem",
+      "description": "Como transformei a interface de terminal em uma IDE de escrita inspirada no Ekphos com árvore do acervo e modos Split e Zen, criei o exportador HTML5 para…",
+      "datePublished": "2026-09-11T12:00:00-03:00",
+      "dateModified": "2026-09-11T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 1865,
+      "keywords": "Magnetares Knowledge, Python, Textual, OJS, SciELO, Trilhas de Aprendizagem, EAD",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Magnetares Knowledge"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem",
+          "item": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-09-11">11 de setembro de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Magnetares Knowledge</strong> (7 de 11)</span>
+            <a href="../../index.html?tag=Magnetares Knowledge" class="post-tag" style="text-decoration:none">#Magnetares Knowledge</a><a href="../../index.html?tag=Python" class="post-tag" style="text-decoration:none">#Python</a><a href="../../index.html?tag=Textual" class="post-tag" style="text-decoration:none">#Textual</a><a href="../../index.html?tag=OJS" class="post-tag" style="text-decoration:none">#OJS</a><a href="../../index.html?tag=SciELO" class="post-tag" style="text-decoration:none">#SciELO</a><a href="../../index.html?tag=Trilhas de Aprendizagem" class="post-tag" style="text-decoration:none">#Trilhas de Aprendizagem</a><a href="../../index.html?tag=EAD" class="post-tag" style="text-decoration:none">#EAD</a>
+            <span class="post-read-time">⏱ 8 min</span>
+            
+            <a href="../../projects.html?highlight=13" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Magnetares Knowledge</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>Quando o <strong>Magnetares Knowledge</strong> chegou à primeira semana de setembro de 2026, o banco de dados SQLite já guardava um volume considerável de produção: artigos científicos gerados a partir de propostas com grounding vetorial, livros didáticos divididos em capítulos, fichamentos ABNT, eBooks comerciais de lançamento de cursos e planos de ensino com Competências, Habilidades e Atitudes (CHA).</p>
+<p>O problema é que cada um desses módulos tinha nascido no seu próprio canto do menu de terminal. Se eu quisesse revisar o capítulo 3 de um livro didático enquanto consultava um fichamento e ajustava a introdução de um artigo científico, precisava sair de um submenu Rich, voltar ao menu principal, entrar em outro módulo, selecionar o ID no banco e abrir o editor Markdown isolado. A navegação estava engessada.</p>
+<p>Ao mesmo tempo, duas necessidades práticas da rotina acadêmica e docente bateram à porta entre os dias 3 e 11 de setembro (versões <code>v1.8.7</code> a <code>v1.8.9</code>): publicar artigos prontos diretamente no formato HTML exigido por revistas científicas que rodam Open Journal Systems (OJS) e transformar planos de ensino estáticos em trilhas de aprendizagem completas, aula por aula, com player navegável para os alunos e caderno docente em Word para o professor.</p>
+<hr />
+<h2>Exportando artigos científicos no padrão OJS, PKP e SciELO</h2>
+<p>Até a versão <code>v1.8.6</code>, o módulo de escrita científica exportava os artigos em Markdown e Word (<code>.docx</code>). Isso resolvia a submissão inicial na maioria dos congressos, mas deixava uma ponta solta para publicação em periódicos digitais. Quem já trabalhou na editoração de revistas que utilizam o <strong>OJS (Open Journal Systems / PKP)</strong> ou acompanhou o fluxo de indexação na <strong>SciELO</strong> e no <strong>Google Scholar</strong> sabe que o arquivo final de leitura — o chamado <em>HTML Galley</em> — precisa cumprir uma lista estrita de requisitos semânticos e de metadados no <code>&lt;head&gt;</code>.</p>
+<p>Se o HTML publicado não tiver as meta tags corretas do padrão <strong>Highwire Press</strong> (<code>citation_title</code>, <code>citation_author</code>, <code>citation_publication_date</code>, <code>citation_keywords</code>) e do <strong>Dublin Core</strong> (<code>DC.Title</code>, <code>DC.Creator</code>, <code>DC.Description</code>, <code>DC.Rights</code>), os indexadores do Google Scholar simplesmente ignoram o artigo ou registram os autores de forma truncada.</p>
+<p>No dia 3 de setembro (<code>v1.8.7</code>), escrevi o módulo <code>src/modules/artigo_html_exportador.py</code> para gerar esse HTML5 semântico direto do SQLite. Em vez de converter Markdown às pressas, desenhei um template autônomo que já sai pronto para hospedagem ou upload no OJS:</p>
+<pre><code class="language-html">&lt;!-- Meta tags Highwire Press (Google Scholar) e Dublin Core geradas no cabeçalho --&gt;
+&lt;meta name=&quot;citation_title&quot; content=&quot;Arquiteturas Híbridas de Recuperação Vetorial no Ensino Superior&quot;&gt;
+&lt;meta name=&quot;citation_author&quot; content=&quot;Krewer, Vitor&quot;&gt;
+&lt;meta name=&quot;citation_publication_date&quot; content=&quot;2026/09/03&quot;&gt;
+&lt;meta name=&quot;citation_language&quot; content=&quot;pt-BR&quot;&gt;
+&lt;meta name=&quot;DC.Title&quot; content=&quot;Arquiteturas Híbridas de Recuperação Vetorial no Ensino Superior&quot;&gt;
+&lt;meta name=&quot;DC.Creator.PersonalName&quot; content=&quot;Vitor Krewer&quot;&gt;
+&lt;meta name=&quot;DC.Rights&quot; content=&quot;https://creativecommons.org/licenses/by/4.0/&quot;&gt;
+</code></pre>
+<p>Durante os primeiros testes com artigos reais da minha base, percebi três pontos que faziam falta na leitura em tela e no papel:</p>
+<ol>
+<li><strong>Caixas bilíngues de Resumo e Abstract</strong> — separei visualmente o resumo em português e o <em>abstract</em> em inglês com palavras-chave destacadas em <em>badges</em> semânticos, evitando que o parser misturasse os dois blocos com a Introdução.</li>
+<li><strong>Cópia de citação ABNT com um clique</strong> — adicionei um quadro lateral &quot;Como citar este artigo (ABNT NBR 6023)&quot; com um botão que copia a referência completa formatada para a área de transferência via <code>navigator.clipboard</code>.</li>
+<li><strong>Folha de estilo <code>@media print</code> em A4</strong> — quando mandei imprimir o HTML em PDF pelo navegador na primeira versão, o sumário lateral flutuante (<em>sticky TOC</em>) saía por cima do texto e os botões de ação apareciam na folha. Ajustei o CSS para ocultar a navegação lateral na impressão, forçar margens editoriais A4, evitar quebras no meio de tabelas (<code>page-break-inside: avoid</code>) e exibir o selo Creative Commons CC-BY 4.0 no rodapé.</li>
+</ol>
+<p>Aproveitei o mesmo commit para ajustar a exportação de Projetos de Pesquisa completos: passei a criar automaticamente uma subpasta higienizada em <code>snake_case</code> truncada em até 100 caracteres dentro do diretório de destino, mantendo o artigo, a proposta original e o pacote de fontes locais agrupados.</p>
+<hr />
+<h2>O Workspace Studio no terminal inspirado no Ekphos</h2>
+<p>Com a exportação OJS pronta, voltei ao incômodo da fragmentação entre módulos. Sempre gostei da proposta do <strong>Ekphos</strong> — a ideia de ter um ambiente de escrita e pesquisa em texto puro direto no terminal, leve, rápido e focado no conteúdo. Pensei: por que não construir um estúdio unificado dentro do próprio <strong>Magnetares Knowledge DB</strong> usando <strong>Textual</strong>, onde todas as coleções do banco pudessem ser abertas, lidas e editadas lado a lado sem sair da mesma tela?</p>
+<p>O desafio arquitetural apareceu nos primeiros quinze minutos. Cada coleção do projeto morava em tabelas diferentes do SQLite e tinha granularidades distintas:</p>
+<ul>
+<li>Um <strong>Artigo Científico</strong> guarda metadados em <code>artigos_cientificos</code> e o texto fatiado em <code>artigo_secoes</code>;</li>
+<li>Um <strong>Livro / Material Acadêmico</strong> divide os capítulos em <code>material_capitulos</code>;</li>
+<li><strong>Propostas de Pesquisa</strong>, <strong>Fichamentos ABNT</strong>, <strong>eBooks Comerciais</strong> e <strong>Postagens Sociais</strong> possuem esquemas próprios em suas respectivas tabelas.</li>
+</ul>
+<p>Se a TUI tentasse fazer queries SQL direto em seis tabelas diferentes, o código da interface viraria um espaguete. Para evitar isso, criei no dia 4 de setembro (<code>v1.8.8</code>) uma camada intermediária desacoplada chamada <code>src/modules/workspace_adapter.py</code>.</p>
+<p>O papel do <code>workspace_adapter.py</code> é traduzir qualquer item do banco para um contrato único (<code>WorkspaceDocument</code>), permitindo abrir tanto a <strong>obra integral consolidada</strong> quanto uma <strong>seção ou capítulo específico</strong>, e gravar as alterações de volta no SQLite em uma transação atômica.</p>
+<p>Por cima desse adaptador, construí o <code>src/modules/workspace_studio.py</code> com um layout de 3 colunas no terminal:</p>
+<table>
+<thead>
+<tr>
+<th>Painel / Atalho</th>
+<th>Função no Workspace Studio (<code>v1.8.8</code>)</th>
+<th>Detalhe Técnico de Implementação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coluna Esquerda (<code>Tree</code> + <code>Outline</code>)</strong></td>
+<td>Árvore hierárquica do acervo e sumário dinâmico (TOC)</td>
+<td>Carrega todas as coleções do SQLite e extrai em tempo real os cabeçalhos <code>#</code>, <code>##</code> e <code>###</code>; clicar em um tópico posiciona o cursor na linha correspondente</td>
+</tr>
+<tr>
+<td><strong>Coluna Central (<code>TextArea</code>)</strong></td>
+<td>Editor Markdown com telemetria ao vivo</td>
+<td>Barra inferior com contagem de palavras, caracteres, linhas, cabeçalhos e estimativa de tempo de leitura acadêmica</td>
+</tr>
+<tr>
+<td><strong>Coluna Direita (<code>Markdown Preview</code>)</strong></td>
+<td>Preview formatado com diagramas Mermaid</td>
+<td>Renderização instantânea com rolagem proporcional sincronizada e conversão de blocos Mermaid em diagramas Unicode via <code>termaid</code></td>
+</tr>
+<tr>
+<td><strong><code>Ctrl+P</code></strong></td>
+<td>Paleta de Busca Global</td>
+<td>Modal instantâneo para filtrar qualquer obra do acervo por título, autor ou termo de pesquisa</td>
+</tr>
+<tr>
+<td><strong><code>Ctrl+T</code></strong></td>
+<td>Alternância de Modos de Visualização</td>
+<td>Cicla entre o modo <strong>Split</strong> (3 colunas), modo <strong>Zen</strong> (foco 100% no editor amplo) e modo <strong>Leitura</strong> (preview amplo)</td>
+</tr>
+</tbody>
+</table>
+<p>A sincronização de rolagem entre o editor e o preview exigiu cuidado: quando o texto continha diagramas Mermaid convertidos pelo <code>termaid</code>, a altura das linhas mudava bastante entre os painéis. Resolvi calculando a razão percentual da linha ativa em relação ao total de linhas do documento e aplicando o deslocamento proporcional no container direito.</p>
+<hr />
+<h2>Trilhas de Aprendizagem por Disciplina e o bug do <code>Select[str]</code> no Textual</h2>
+<p>Em 11 de setembro (<code>v1.8.9</code>), encarei uma lacuna pedagógica do sistema. O <strong>Magnetares Knowledge</strong> já gerava Planos de Ensino completos, com ementa, objetivos, bibliografia verificada e matriz CHA (Competências, Habilidades e Atitudes). Mas, quando uma disciplina vai para a sala de aula — no presencial ou na Educação a Distância (EAD) —, é preciso desdobrar aquele plano em uma <strong>Trilha de Aprendizagem</strong> sequencial: Aula 1, Aula 2, até a Aula 16 ou 20, cada uma com roteiro detalhado, atividades práticas, avaliação e objetos de aprendizagem (vídeos do YouTube, artigos, podcasts, simuladores em HTML).</p>
+<p>Tentar gerar 16 aulas em uma única chamada para a API do Gemini resulta em texto raso ou estoura o limite de saída. Por isso, desenhei o módulo sobre três novas tabelas relacionais (<code>trilhas_aprendizagem</code>, <code>trilha_aulas</code> e <code>trilha_objetos_aprendizagem</code>) operando em <strong>dois ciclos resilientes</strong>:</p>
+<ol>
+<li><strong>Ciclo 1 (Mapa da Trilha)</strong> — o sistema lê a ementa, o conteúdo programático e a matriz CHA da disciplina e estrutura o cronograma completo de aulas em JSON, garantindo progressão pedagógica.</li>
+<li><strong>Ciclo 2 (Detalhamento Aula a Aula com Retomada)</strong> — o motor redige cada aula individualmente e salva no SQLite assim que termina. Se a conexão cair na aula 11, basta acionar <strong>Retomar</strong> e o sistema continua da aula 12.</li>
+</ol>
+<p>Também adicionei um seletor de <strong>Nível Acadêmico da Trilha</strong> (<code>Graduação</code>, <code>Pós-Graduação Lato Sensu</code>, <code>Mestrado</code> e <code>Doutorado</code>), que recalibra nos prompts a profundidade teórica, o grau de autonomia exigido, o peso de papers primários e o formato avaliativo.</p>
+<h3>As idas e vindas na TUI e o crash em runtime com <code>query_one(Select[str])</code></h3>
+<p>Logo que terminei a tela de criação de trilhas e o modal de cadastro de Objetos de Aprendizagem, fui testar a gravação de um vídeo do YouTube na Aula 1 e tomei um <code>TypeError</code> em tempo de execução que derrubou o aplicativo.</p>
+<p>O culpado era uma sutileza do Textual ao lidar com tipos genéricos parametrizados:</p>
+<pre><code class="language-python"># O código que causava TypeError em runtime no Textual:
+nivel_select = self.query_one(&quot;#select-nivel-academico&quot;, Select[str])
+
+# A correção aplicada em todo o módulo:
+nivel_select = self.query_one(&quot;#select-nivel-academico&quot;, Select)
+</code></pre>
+<p>O método <code>query_one</code> do Textual usa o segundo argumento para checar a instância do widget em runtime (<code>isinstance</code>), e passar o tipo subscrito <code>Select[str]</code> quebrava a validação interna. Removi os genéricos parametrizados de todas as chamadas <code>query_one</code> e o fluxo estabilizou.</p>
+<p>Outros dois problemas visuais apareceram no uso real e exigiram correção imediata antes de fechar a <code>v1.8.9</code>:</p>
+<ul>
+<li><strong>Vazamento de tags Rich no painel Markdown</strong> — durante a montagem das aulas, eu injetava mensagens de status com marcações Rich (<code>[bold cyan]...[/bold cyan]</code>) em um widget <code>Markdown</code> do Textual, fazendo os colchetes aparecerem literalmente na tela. Converti todas as mensagens de status para Markdown nativo.</li>
+<li><strong>Barra de botões e rodapé fixo</strong> — reduzi a barra de ações da TUI para uma única linha com gradação cromática <em>flat</em> (inclusive nos estados desabilitados) e substituí o rodapé nativo filtrado por uma faixa clássica fixa que mantém <code>Montar</code>, <code>Retomar</code>, <code>Editar</code>, <code>Recurso</code>, <code>Pacote</code>, <code>HTML</code>, <code>Word</code>, <code>Excluir</code>, <code>Atualizar</code> e <code>Sair</code> sempre visíveis.</li>
+</ul>
+<hr />
+<h2>O Course Player HTML estilo Alura/Udemy e o Plano Docente em DOCX</h2>
+<p>Na primeira tentativa de exportar a Trilha de Aprendizagem em HTML, gerei uma página única onde todas as aulas ficavam empilhadas em acordeões. Ao abrir no navegador, parecia uma apostila comprida demais.</p>
+<p>Reescrevi o exportador HTML para transformá-lo em um <strong>Course Player interativo</strong>, inspirado nas plataformas de cursos modernas:</p>
+<ul>
+<li>A publicação abre em uma <strong>Visão Geral</strong> com <em>hero</em> do curso, carga horária, nível acadêmico e barra de progresso;</li>
+<li>O currículo lateral esquerdo carrega dinamicamente o Plano de Ensino ou a aula selecionada na área principal, já com vídeos do YouTube e recursos incorporados (<em>embeds</em> responsivos);</li>
+<li>O progresso de conclusão de cada aula fica salvo no <code>localStorage</code> do navegador, e em telas móveis o menu lateral funciona como painel <em>off-canvas</em> com fechamento automático.</li>
+</ul>
+<p>Para fechar a entrega ao professor e à coordenação, criei o exportador <code>src/modules/trilha_docx_exportador.py</code> e um seletor de pastas no Textual que gera o pacote completo: o <strong>Course Player HTML</strong> para os estudantes e o <strong>Plano Docente em Word (<code>.docx</code>)</strong> com plano da disciplina, mapa da trilha, roteiros, atividades, avaliações e objetos de aprendizagem.</p>
+<p>Na semana seguinte, o sistema daria o salto para a versão <code>2.0.0</code>, entrando em um território onde o rigor com a letra da lei e a resiliência contra falhas da API seriam colocados à prova: os módulos de concursos públicos e leis comentadas artigo por artigo.</p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Magnetares Knowledge</h3>
+              </div>
+              <span class="series-counter">Parte 7 de 11</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <a href="../../posts/magnetares-knowledge-database-cha-ebooks-legislacao-turso-cloud/" class="series-btn series-btn-prev">
+                <span class="series-btn-sub">← Artigo anterior</span>
+                <span class="series-btn-title">Competências CHA, eBooks comerciais de cursos, base de legislação educacional e réplica na nuvem Turso</span>
+              </a>
+              
+              <a href="../../posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 11 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite</span>
+                    <span class="series-item-date">16 de abril de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-matrizes-embeddings-instituicoes-bi/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Matrizes curriculares sem repetição, busca vetorial entre áreas e o filtro por produtoras e instituições</span>
+                    <span class="series-item-date">30 de julho de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs</span>
+                    <span class="series-item-date">06 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-planos-ensino-livros-didaticos-ia/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Planos de ensino completos, disciplinas avulsas e o escritor iterativo de livros didáticos</span>
+                    <span class="series-item-date">12 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico</span>
+                    <span class="series-item-date">20 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cha-ebooks-legislacao-turso-cloud/">
+                    <span class="series-item-num">#6</span>
+                    <span class="series-item-title">Competências CHA, eBooks comerciais de cursos, base de legislação educacional e réplica na nuvem Turso</span>
+                    <span class="series-item-date">02 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="current">
+                  <a href="../../posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/">
+                    <span class="series-item-num">#7</span>
+                    <span class="series-item-title">Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem</span>
+                    <span class="series-item-date">11 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/">
+                    <span class="series-item-num">#8</span>
+                    <span class="series-item-title">Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API</span>
+                    <span class="series-item-date">17 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/">
+                    <span class="series-item-num">#9</span>
+                    <span class="series-item-title">Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens</span>
+                    <span class="series-item-date">21 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-studio-tauri-react-milkdown-v3/">
+                    <span class="series-item-num">#10</span>
+                    <span class="series-item-title">Da tela azul do terminal ao desktop multiplataforma com Tauri v2, React, FastAPI, Docker e editor Milkdown</span>
+                    <span class="series-item-date">07 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/vicios-escrita-ia-sicofantia-engenharia-texto/">
+                    <span class="series-item-num">#11</span>
+                    <span class="series-item-title">O que aprendi depurando os vícios de escrita de LLMs em um motor de textos longos</span>
+                    <span class="series-item-date">17 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

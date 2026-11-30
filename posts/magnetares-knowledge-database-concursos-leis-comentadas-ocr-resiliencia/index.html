@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API</title>
+  <meta name="description" content="O salto para a versão 2.0 com os módulos de apostilas para editais de concursos e leis comentadas artigo por artigo, a entrada do OCR local em CPU com…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API" />
+  <meta property="og:description" content="O salto para a versão 2.0 com os módulos de apostilas para editais de concursos e leis comentadas artigo por artigo, a entrada do OCR local em CPU com…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-09-17T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Magnetares Knowledge" />
+  <meta property="article:tag" content="Python" />
+  <meta property="article:tag" content="Concursos Públicos" />
+  <meta property="article:tag" content="Leis Comentadas" />
+  <meta property="article:tag" content="OCR" />
+  <meta property="article:tag" content="DOCX" />
+  <meta property="article:tag" content="Resiliência" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API" />
+  <meta name="twitter:description" content="O salto para a versão 2.0 com os módulos de apostilas para editais de concursos e leis comentadas artigo por artigo, a entrada do OCR local em CPU com…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/#article",
+      "headline": "Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API",
+      "description": "O salto para a versão 2.0 com os módulos de apostilas para editais de concursos e leis comentadas artigo por artigo, a entrada do OCR local em CPU com…",
+      "datePublished": "2026-09-17T12:00:00-03:00",
+      "dateModified": "2026-09-17T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 1660,
+      "keywords": "Magnetares Knowledge, Python, Concursos Públicos, Leis Comentadas, OCR, DOCX, Resiliência",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Magnetares Knowledge"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API",
+          "item": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-09-17">17 de setembro de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Magnetares Knowledge</strong> (8 de 11)</span>
+            <a href="../../index.html?tag=Magnetares Knowledge" class="post-tag" style="text-decoration:none">#Magnetares Knowledge</a><a href="../../index.html?tag=Python" class="post-tag" style="text-decoration:none">#Python</a><a href="../../index.html?tag=Concursos Públicos" class="post-tag" style="text-decoration:none">#Concursos Públicos</a><a href="../../index.html?tag=Leis Comentadas" class="post-tag" style="text-decoration:none">#Leis Comentadas</a><a href="../../index.html?tag=OCR" class="post-tag" style="text-decoration:none">#OCR</a><a href="../../index.html?tag=DOCX" class="post-tag" style="text-decoration:none">#DOCX</a><a href="../../index.html?tag=Resiliência" class="post-tag" style="text-decoration:none">#Resiliência</a>
+            <span class="post-read-time">⏱ 9 min</span>
+            
+            <a href="../../projects.html?highlight=13" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Magnetares Knowledge</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>O dia 17 de setembro de 2026 foi um dos dias mais intensos de desenvolvimento do <strong>Magnetares Knowledge</strong>. Em menos de vinte e quatro horas, o projeto saltou da versão <code>2.0.0</code> para a <code>2.2.0</code>, ganhando dois módulos grandes voltados para o estudo jurídico e preparatório, um pipeline de OCR local rodando na CPU e uma cirurgia de emergência no motor de geração após um bug silencioso contaminar o capítulo 24 de uma apostila real de Saúde Mental.</p>
+<p>Até aquele momento, toda a arquitetura pedagógica do sistema estava voltada para o ensino superior e pós-graduação: planos de ensino, artigos científicos, fichamentos e livros acadêmicos. Mas quem estuda ou prepara materiais para <strong>concursos públicos</strong>, <strong>Exame da OAB</strong> ou disciplinas de Direito sabe que a lógica de um edital é muito diferente da lógica de uma ementa universitária.</p>
+<p>Em um curso de graduação, você explora correntes teóricas e debates abertos. Em uma apostila para enfrentar a <strong>FGV</strong>, o <strong>Cebraspe (CESPE)</strong>, a <strong>FCC</strong> ou a <strong>Vunesp</strong>, você precisa mapear exatamente cada tópico e subtópico do edital, entender como a banca cobra a letra da lei, cruzar com a jurisprudência dominante do STF e do STJ, apontar as pegadinhas recorrentes de prova e treinar com questões comentadas alternativa por alternativa.</p>
+<hr />
+<h2>O salto para a v2.0.0 com Concursos Públicos e Leis Comentadas</h2>
+<p>Para atender essa demanda sem descaracterizar o módulo de livros acadêmicos, criei dois novos motores independentes no banco SQLite unificado.</p>
+<p>O primeiro foi o <strong>Escritor de Material Didático para Concursos Públicos</strong> (<code>src/modules/material_concursos.py</code>). Em vez de amarrar o conteúdo a um curso universitário, estruturei um cadastro relacional de <strong>Concursos, Órgãos, Cargos, Escolaridade (Médio, Técnico, Superior), Ano do Edital e Banca Organizadora</strong>. Um detalhe de modelagem que fez diferença prática foi permitir vincular o mesmo conjunto de tópicos e subtópicos a múltiplos concursos: ao preparar uma matéria comum a três editais, não é preciso recadastrar a árvore programática do zero.</p>
+<p>A geração da apostila roda em ciclos iterativos subtópico a subtópico, combinando o perfil da banca escolhida com o acervo RAG vetorial (quando ativado) e salvando cada seção concluída em tempo real no SQLite.</p>
+<p>O segundo módulo que estreou na <code>v2.0.0</code> foi o <strong>Escritor de Leis Comentadas Artigo por Artigo</strong> (<code>src/modules/lei_comentada.py</code>), apoiado pelas tabelas <code>leis_comentadas</code> e <code>lei_comentada_artigos</code>. A ideia nasceu de uma dor clássica: ler uma lei extensa direto do PDF oficial é árido, e muitos comentários jurídicos tradicionais usam um jargão que afasta estudantes de outras áreas.</p>
+<p>Desenhei o fluxo do <code>lei_comentada.py</code> em duas etapas:</p>
+<ol>
+<li><strong>Ingestão e Fatiamento Sequencial</strong> — faço o upload da norma em <code>.pdf</code>, <code>.docx</code> ou <code>.txt</code>, o sistema converte o texto e fatia a estrutura sequencialmente dispositivo por dispositivo (<code>Art. 1º</code>, <code>Art. 2º</code>, parágrafos, incisos e alíneas), gravando cada artigo como um registro individual no banco.</li>
+<li><strong>Comentário Estruturado em Cinco Camadas</strong> — para cada artigo, o motor gera o texto legal seguido de explicação em linguagem simples para não-advogados, exemplos práticos do cotidiano, decisões dos Tribunais Superiores (STF/STJ), quadro de pegadinhas OAB/bancas e esquemas em tabelas com links diretos para as fontes.</li>
+</ol>
+<hr />
+<h2>OCR local na CPU com RapidOCR antes de chamar a nuvem</h2>
+<p>Logo que comecei a subir leis municipais antigas, portarias e editais de concursos em PDF para testar os novos módulos, esbarrei em um clássico da administração pública: <strong>PDFs digitalizados como imagem ou gerados por impressoras antigas sem camada de texto selecionável</strong>.</p>
+<p>No pipeline original, o sistema tentava extrair o texto com <code>PyMuPDF4LLM</code> e <code>PyMuPDF</code>. Quando o arquivo voltava vazio, ele recorria ao <code>MarkItDown</code> ou enviava o PDF para a API do Gemini fazer a leitura multimodal. Mandar um PDF escaneado de 80 páginas para a API a cada teste consumia cota e demorava.</p>
+<p>Na mesma versão <code>v2.0.0</code> (e refinado na <code>v2.1.0</code>), inseri uma camada de <strong>OCR local orientado a CPU</strong> usando o <code>rapidocr_onnxruntime</code> antes do fallback em nuvem:</p>
+<table>
+<thead>
+<tr>
+<th>Ordem no Pipeline</th>
+<th>Ferramenta / Motor</th>
+<th>Quando entra em ação</th>
+<th>Custo de API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1º Estágio</strong></td>
+<td><code>PyMuPDF4LLM</code> + <code>PyMuPDF</code></td>
+<td>PDFs digitais com camada de texto nativa</td>
+<td>Zero (Local)</td>
+</tr>
+<tr>
+<td><strong>2º Estágio</strong></td>
+<td><code>rapidocr_onnxruntime</code> (CPU)</td>
+<td>PDFs digitalizados, antigos ou vetoriais sem camada de texto</td>
+<td>Zero (Local)</td>
+</tr>
+<tr>
+<td><strong>3º Estágio</strong></td>
+<td><code>MarkItDown</code></td>
+<td>Formatos de escritório variados e estruturas híbridas</td>
+<td>Zero (Local)</td>
+</tr>
+<tr>
+<td><strong>4º Estágio</strong></td>
+<td>API Gemini Multimodal</td>
+<td>Último fallback quando o documento exige leitura multimodal complexa</td>
+<td>Consome Tokens</td>
+</tr>
+</tbody>
+</table>
+<p>Por rodar sobre o ONNX Runtime na CPU, o <code>rapidocr_onnxruntime</code> dispensa GPU dedicada, roda de forma idêntica no Windows, Linux e macOS e resolveu localmente quase todos os PDFs escaneados de legislações e editais que processei.</p>
+<hr />
+<h2>O bug da cerca <code> ```json</code> órfã que engoliu uma apostila de 39 capítulos</h2>
+<p>Quando exportei para Word (<code>.docx</code>) a primeira apostila grande gerada pelo módulo de concursos — um material real de <strong>Saúde Mental</strong> com 39 capítulos —, abri o arquivo no Word e levei um susto.</p>
+<p>Do capítulo 1 ao 14, o documento estava bem diagramado. Da metade do capítulo 15 até a última página do capítulo 39, <strong>todo o restante do livro tinha virado um bloco de código monoespaçado</strong>, cheio de <code>##</code>, <code>**</code> e asteriscos literais, além de um sumário no início que listava dezenas de frases soltas em negrito como se fossem títulos de capítulos.</p>
+<p>Inspecionei o Markdown salvo no banco e o código de exportação e encontrei dois problemas encadeados:</p>
+<ol>
+<li>No capítulo 15, o modelo abriu uma cerca <code> ```json</code> para exemplificar um registro estruturado, mas esqueceu de fechar com os três acentos graves <code>```</code>. Como o parser antigo concatenava os capítulos antes de converter para o Word, aquela cerca aberta no capítulo 15 deixou os outros 24 capítulos seguintes presos dentro do estado de bloco de código!</li>
+<li>Na geração do Sumário, uma regra frouxa classificava qualquer linha inteira em <code>**negrito**</code> como título de capítulo, poluindo o índice.</li>
+</ol>
+<p>Isso motivou a versão <code>v2.1.0</code>, na qual centralizei a conversão de Markdown para Word no módulo compartilhado <code>src/core/docx_utils.py</code>.</p>
+<p>Reescrevi o parser (<code>renderizar_markdown()</code>) para isolar o escopo de cada seção e neutralizar cercas <code>```</code> ou <code> ```json</code> incompletas antes da renderização. Também padronizei o acabamento editorial dos <code>.docx</code> do <strong>Magnetares Knowledge DB</strong>:</p>
+<ul>
+<li>Margens uniformes de <strong>2 cm</strong>, capa sem paginação visível e remoção automática de títulos de capa duplicados no corpo;</li>
+<li>Sumário navegável com índice estático, links internos para cada tópico/artigo, líderes pontilhados, campos <code>PAGEREF</code> e instrução de campo <code>TOC</code> nativo do Word;</li>
+<li>Conversão de links Markdown em <strong>hyperlinks nativos clicáveis</strong> no Word e tabelas uniformes com colunas distribuídas pela largura útil da página, cabeçalhos repetidos e linhas alternadas.</li>
+</ul>
+<p>Ao reexportar a apostila de Saúde Mental, o sumário cravou os 39 títulos principais com zero resíduos de sintaxe Markdown. Mas, ao rolar até o capítulo 24 daquele arquivo, encontrei uma falha ainda mais séria.</p>
+<hr />
+<h2>A caçada ao bug do Ciclo 24 e o dump <code>GenerateContentResponse</code> no meio da apostila</h2>
+<p>O capítulo 24 tratava do subtópico <strong>&quot;Crack e Outras Drogas&quot;</strong> dentro da política de saúde mental e redução de danos. Quando abri a página correspondente no Word, em vez de texto didático, lá estava impresso um despejo técnico bruto do SDK do Google:</p>
+<pre><code class="language-text">GenerateContentResponse(
+    candidates=[Candidate(
+        content=Content(parts=[], role='model'),
+        finish_reason=&lt;FinishReason.RECITATION: 4&gt;,
+        safety_ratings=[...]
+    )],
+    usage_metadata=GenerateContentResponseUsageMetadata(...)
+)
+</code></pre>
+<p>Como um objeto interno do Python foi parar no banco SQLite e no arquivo Word final?</p>
+<p>Abri o <code>src/core/gerador_utils.py</code> na função <code>smart_generate()</code> e achei a causa. Quando a API do Gemini encerra uma geração sem texto por <code>finish_reason = RECITATION</code> (quando o detector julga que a saída está próxima demais de reproduzir trechos extensos de uma fonte) ou por filtros de segurança, o objeto <code>response</code> retorna sem levantar exceção HTTP, mas com <code>response.text</code> vazio.</p>
+<p>No código antigo, havia um fallback perigoso no final da função:</p>
+<pre><code class="language-python"># O fallback antigo que contaminou o Ciclo 24:
+texto = getattr(response, &quot;text&quot;, None)
+if not texto:
+    texto = str(response)  # &lt;-- Convertia o objeto do SDK em string e salvava como aula!
+return texto
+</code></pre>
+<p>Como <code>str(response)</code> gerava uma string longa com os metadados do SDK, o orquestrador achava que o capítulo 24 tinha sido redigido com sucesso e gravava aquele dump no banco de dados. Para piorar, o tema <em>&quot;Crack e Outras Drogas&quot;</em> acionava facilmente tanto os filtros de termos sensíveis quanto o <code>RECITATION</code>, por citar normas do Ministério da Saúde e a Lei nº 11.343/2006.</p>
+<p>Na versão <code>v2.2.0</code>, resolvi o problema na raiz em quatro frentes:</p>
+<ol>
+<li><strong>Bloqueio de <code>str(response)</code> e inspeção de <code>finish_reason</code></strong> — respostas sem <code>.text</code> válido nunca mais são convertidas por <code>str()</code> nem salvas como conteúdo didático.</li>
+<li><strong>Fallback automático de <code>RECITATION</code> com redação autoral</strong> — quando <code>smart_generate()</code> detecta uma resposta vazia encerrada por <code>RECITATION</code>, ele acrescenta automaticamente uma instrução de <strong>redação autoral analítica</strong> ao prompt e avança para o próximo modelo configurado na fila (tratando também erros <code>404</code> / <code>NOT_FOUND</code> sem abortar o lote e desativando o aviso de AFC com <code>AutomaticFunctionCallingConfig(disable=True)</code>).</li>
+<li><strong>Enquadramento clínico e de saúde pública</strong> — tópicos sobre álcool, crack e outras drogas passaram a receber diretriz explícita de abordagem clínica, preventiva, educacional e de saúde pública, evitando falsos positivos nos filtros.</li>
+<li><strong>Ação &quot;Regenerar Seções com Erro Técnico&quot;</strong> — criei uma rotina de recuperação seletiva que identifica e reescreve somente as seções vazias, com erro ou contaminadas por dumps, preservando intactos os outros 38 capítulos válidos. Também corrigi a importação de <code>re</code> no módulo de concursos para garantir a limpeza de cercas Markdown/JSON no pós-processamento da regeneração.</li>
+</ol>
+<p>Executei a recuperação seletiva na apostila de Saúde Mental: o sistema reprocessou apenas o Ciclo 24 (<em>&quot;Crack e Outras Drogas&quot;</em>), gerou <strong>20.366 caracteres válidos</strong> de conteúdo didático e limpou definitivamente o banco SQLite e o <code>.docx</code>.</p>
+<p>No mesmo dia 17 de setembro, fechei a <code>v2.2.0</code> empacotando o sistema com <strong>PyInstaller</strong> (<code>onedir</code>), instaladores sem privilégios administrativos para Windows, Linux, macOS Intel e Apple Silicon, inventário automático <code>THIRD_PARTY_LICENSES.txt</code> e pipeline de GitHub Release com trava de compliance para impedir que arquivos <code>.env</code>, bancos locais ou caches entrassem nos artefatos públicos.</p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Magnetares Knowledge</h3>
+              </div>
+              <span class="series-counter">Parte 8 de 11</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <a href="../../posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/" class="series-btn series-btn-prev">
+                <span class="series-btn-sub">← Artigo anterior</span>
+                <span class="series-btn-title">Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem</span>
+              </a>
+              
+              <a href="../../posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 11 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite</span>
+                    <span class="series-item-date">16 de abril de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-matrizes-embeddings-instituicoes-bi/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Matrizes curriculares sem repetição, busca vetorial entre áreas e o filtro por produtoras e instituições</span>
+                    <span class="series-item-date">30 de julho de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs</span>
+                    <span class="series-item-date">06 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-planos-ensino-livros-didaticos-ia/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Planos de ensino completos, disciplinas avulsas e o escritor iterativo de livros didáticos</span>
+                    <span class="series-item-date">12 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico</span>
+                    <span class="series-item-date">20 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cha-ebooks-legislacao-turso-cloud/">
+                    <span class="series-item-num">#6</span>
+                    <span class="series-item-title">Competências CHA, eBooks comerciais de cursos, base de legislação educacional e réplica na nuvem Turso</span>
+                    <span class="series-item-date">02 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/">
+                    <span class="series-item-num">#7</span>
+                    <span class="series-item-title">Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem</span>
+                    <span class="series-item-date">11 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="current">
+                  <a href="../../posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/">
+                    <span class="series-item-num">#8</span>
+                    <span class="series-item-title">Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API</span>
+                    <span class="series-item-date">17 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/">
+                    <span class="series-item-num">#9</span>
+                    <span class="series-item-title">Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens</span>
+                    <span class="series-item-date">21 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-studio-tauri-react-milkdown-v3/">
+                    <span class="series-item-num">#10</span>
+                    <span class="series-item-title">Da tela azul do terminal ao desktop multiplataforma com Tauri v2, React, FastAPI, Docker e editor Milkdown</span>
+                    <span class="series-item-date">07 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/vicios-escrita-ia-sicofantia-engenharia-texto/">
+                    <span class="series-item-num">#11</span>
+                    <span class="series-item-title">O que aprendi depurando os vícios de escrita de LLMs em um motor de textos longos</span>
+                    <span class="series-item-date">17 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

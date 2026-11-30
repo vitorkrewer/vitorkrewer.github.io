@@ -104,7 +104,8 @@ async function loadPostList() {
     const isSubdir = window.location.pathname.includes('/blog/');
     const postsJsonPath = isSubdir ? '../content/posts/index.json' : 'content/posts/index.json';
     const projectsJsonPath = isSubdir ? '../content/projects.json' : 'content/projects.json';
-    const postUrlPrefix = isSubdir ? 'post.html?slug=' : 'blog/post.html?slug=';
+    const postUrlPrefix = isSubdir ? '../posts/' : 'posts/';
+    const postUrlSuffix = '/';
     const projectUrl = isSubdir ? '../projects.html' : 'projects.html';
 
     let allPosts = [];
@@ -246,13 +247,13 @@ async function loadPostList() {
                   </div>
                   
                   <h2 class="post-title">
-                    <a href="${postUrlPrefix}${post.slug}">${post.title}</a>
+                    <a href="${postUrlPrefix}${post.slug}${postUrlSuffix}">${post.title}</a>
                   </h2>
 
                   <p class="post-excerpt">${post.excerpt}</p>
                   
                   <div class="post-card-footer">
-                    <a href="${postUrlPrefix}${post.slug}" class="read-more-link">
+                    <a href="${postUrlPrefix}${post.slug}${postUrlSuffix}" class="read-more-link">
                       ${t('btn_read_more') || 'Ler artigo'} →
                     </a>
 
@@ -340,6 +341,12 @@ async function loadPost() {
                 Este artigo ainda é um rascunho em desenvolvimento.<br>
                 <a href="../index.html" style="color:var(--accent-blue);margin-top:1rem;display:inline-block">← Voltar ao blog</a>
               </div>`;
+            return;
+        }
+
+        // Redireciona URLs antigas (?slug=...) para a página estática canônica (/posts/<slug>/)
+        if (window.location.pathname.includes('/blog/post.html')) {
+            window.location.replace(`../posts/${encodeURIComponent(slug)}/`);
             return;
         }
 

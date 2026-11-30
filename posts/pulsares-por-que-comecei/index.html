@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Por que comecei o Pulsares Research (e o que o Magnetares tem a ver com isso)</title>
+  <meta name="description" content="Um ambiente local-first para ler, anotar, citar e escrever trabalho acadêmico. O propósito do projeto, a relação com o Magnetares Notes, o trabalho em dupla…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/pulsares-por-que-comecei/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Por que comecei o Pulsares Research (e o que o Magnetares tem a ver com isso)" />
+  <meta property="og:description" content="Um ambiente local-first para ler, anotar, citar e escrever trabalho acadêmico. O propósito do projeto, a relação com o Magnetares Notes, o trabalho em dupla…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/pulsares-por-que-comecei/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-10-27T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Pulsares Research" />
+  <meta property="article:tag" content="Local-First" />
+  <meta property="article:tag" content="Pesquisa Acadêmica" />
+  <meta property="article:tag" content="Magnetares Notes" />
+  <meta property="article:tag" content="Go" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Por que comecei o Pulsares Research (e o que o Magnetares tem a ver com isso)" />
+  <meta name="twitter:description" content="Um ambiente local-first para ler, anotar, citar e escrever trabalho acadêmico. O propósito do projeto, a relação com o Magnetares Notes, o trabalho em dupla…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/pulsares-por-que-comecei/#article",
+      "headline": "Por que comecei o Pulsares Research (e o que o Magnetares tem a ver com isso)",
+      "description": "Um ambiente local-first para ler, anotar, citar e escrever trabalho acadêmico. O propósito do projeto, a relação com o Magnetares Notes, o trabalho em dupla…",
+      "datePublished": "2026-10-27T12:00:00-03:00",
+      "dateModified": "2026-10-27T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 945,
+      "keywords": "Pulsares Research, Local-First, Pesquisa Acadêmica, Magnetares Notes, Go",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/pulsares-por-que-comecei/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Pulsares Research"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Por que comecei o Pulsares Research (e o que o Magnetares tem a ver com isso)",
+          "item": "https://aleatorioehipersensivel.com.br/posts/pulsares-por-que-comecei/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Por que comecei o Pulsares Research (e o que o Magnetares tem a ver com isso)
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-10-27">27 de outubro de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Pulsares Research</strong> (1 de 7)</span>
+            <a href="../../index.html?tag=Pulsares Research" class="post-tag" style="text-decoration:none">#Pulsares Research</a><a href="../../index.html?tag=Local-First" class="post-tag" style="text-decoration:none">#Local-First</a><a href="../../index.html?tag=Pesquisa Acadêmica" class="post-tag" style="text-decoration:none">#Pesquisa Acadêmica</a><a href="../../index.html?tag=Magnetares Notes" class="post-tag" style="text-decoration:none">#Magnetares Notes</a><a href="../../index.html?tag=Go" class="post-tag" style="text-decoration:none">#Go</a>
+            <span class="post-read-time">⏱ 7 min</span>
+            
+            <a href="../../projects.html?highlight=11" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Pulsares Research</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>Existe um tipo de bagunça que só quem lê muito conhece. O PDF que está numa pasta, a anotação que ficou em outro aplicativo, o trecho que você sublinhou e nunca mais achou, a referência que você montou à mão na madrugada antes de uma entrega.</p>
+<p>Cada coisa, sozinha, é pequena. Juntas, elas viram a razão pela qual escrever um trabalho acadêmico às vezes parece mais difícil do que pensar nele.</p>
+<p>Foi dessa irritação que nasceu o <strong>Pulsares Research</strong>. Hoje, 27 de outubro, escrevi a primeira linha dele. Este é o primeiro post de uma série em que vou contar, dia a dia, como ele está sendo construído.</p>
+<hr />
+<h2>A ideia, sem rodeio</h2>
+<p>O Pulsares Research é um aplicativo de desktop, pessoal e <em>local-first</em>, para organizar, ler e estudar ebooks, artigos, teses e dissertações. A proposta inicial era organizar minha própria rotina de estudos no curso de Engenharia Mecatrônica. O trecho que você lê vira destaque, nota, citação e relação entre ideias, sem nunca perder a fonte de onde veio. A ideia era maximiar a leitura, associando funcionalidades de outras ferramentas que tenho desenvolvido nos últimos dois anos.</p>
+<p>Quando fui escrever as regras do projeto, quatro frases ficaram no topo:</p>
+<ol>
+<li><strong>Os dados são seus.</strong> Os arquivos ficam na pasta que você escolher. O catálogo e as notas ficam em um banco SQLite no seu computador.</li>
+<li><strong>Funciona offline.</strong> Nada essencial depende de conta, de rede ou de chave de API.</li>
+<li><strong>Rastreabilidade.</strong> Toda anotação sabe de onde veio: obra, página, trecho.</li>
+<li><strong>IA é opcional.</strong> Se você quiser, ela ajuda. Se não quiser, o aplicativo continua inteiro.</li>
+</ol>
+<p>Pesquisa acadêmica é trabalho de anos. Eu não queria que o acesso aos meus próprios destaques dependesse de uma assinatura ou de uma empresa continuar existindo.</p>
+<p>No roadmap, claro, está o fluxo de implementação para que usuários possam escolher sincronizar arquivos com algumas opções de serviços em nuvem. Mas a base será sempre local e soberana. Nuvem será para backup e sincronização entre dispositivos, além de restauração. Mas isso já é assunto para as próximas postagens.</p>
+<hr />
+<h2>E o Magnetares?</h2>
+<p>Quem me acompanha sabe do <strong>Magnetares Notes</strong>, o meu caderno local-first. Foi nele que aprendi, no uso diário, o que importa em um aplicativo de anotações: velocidade, um editor confortável e nada que atrapalhe o pensamento.</p>
+<p>O Pulsares Research nasce desse aprendizado, mas com outro foco. O Magnetares é um caderno geral. O Pulsares é um ambiente de <strong>pesquisa</strong>: tem leitor de PDF, citações em ABNT, fichamentos e, mais adiante, a escrita de teses, dissertações e artigos. Meu foco, como já comentei foi o uso pessoal na rotina de estudos.</p>
+<p>Por isso existe uma ponte entre os dois. Algumas peças que já estavam maduras no Magnetares, como o editor, os stickers e as listas de tarefas, vão ser trazidas para o Pulsares adaptadas à interface dele. Sobre isso eu conto nos próximos posts. A ideia é aproveitar o que já funciona em vez de reescrever tudo do zero.</p>
+<hr />
+<h2>Como estou trabalhando</h2>
+<p>Uma coisa que quero deixar clara desde o início: estou construindo o Pulsares Research em dupla com assistente de IA. Antes que alguém pense que isso é &quot;trapaça&quot; ou coisa do gênero, deixa eu explicar.</p>
+<p>Eu trago a direção, o gosto e a experiência de quem estuda e escreve. O assistente escreve código comigo, propõe estruturas, procura erros, auxilia na implementação de funcionalidades e executa os testes. Eu reviso, discordo quando preciso e peço correções, e já pedi muitas.</p>
+<p>Mas um ponto crucial continua &quot;humanizado&quot;. A arquitetura, com acertos e erros, a escolha da linguagem de programação e os frameworks foram escolha 100% minha.</p>
+<p>Não acho que isso diminua o projeto. Acho que é uma forma honesta de um desenvolvedor sozinho tocar um aplicativo deste tamanho. E é coerente com o que o Pulsares Research prega: a IA ajuda, mas a autoria e a responsabilidade continuam com quem pesquisa.</p>
+<hr />
+<h2>O que saiu no primeiro dia</h2>
+<p>Dois marcos no mesmo dia: a base (versão 0.0.1) e a primeira versão realmente utilizável (0.1.0).</p>
+<p><strong>A base</strong></p>
+<ul>
+<li>Aplicativo desktop com <strong>Wails</strong> (Go no núcleo, React e TypeScript na interface).</li>
+<li>Banco <strong>SQLite</strong> com migrações versionadas desde o começo.</li>
+<li>Importação de PDF, EPUB e HTML pela janela de arquivos do sistema, sem duplicar o arquivo original.</li>
+<li>Uma interface editorial: tipografia pensada para ler por horas, tema claro e escuro, ícones vetoriais.</li>
+<li>A marca, que mistura o feixe de rádio de um pulsar com as páginas de um fólio aberto.</li>
+</ul>
+<p><strong>A primeira versão útil</strong></p>
+<ul>
+<li>Leitor de PDF nativo, que lê o arquivo aos pedaços para não pesar na memória, mesmo com documentos enormes.</li>
+<li>Destaques e notas ancorados na página e no trecho, salvos no banco.</li>
+<li>Botão <strong>Citar</strong>: seleciono um trecho e o Pulsares guarda a citação com a página e já a copia no padrão ABNT.</li>
+<li>Cofre criptografado para chaves de IA (AES-256-GCM), para o caso de eu querer usar um assistente.</li>
+<li>Nomes de arquivo padronizados, como <code>Silva_2024_Emissao_de_radio_em_pulsares.pdf</code>.</li>
+</ul>
+<hr />
+<h2>Para onde isso vai</h2>
+<p>Tenho um mapa na cabeça: biblioteca, anotações, citações, conexões entre ideias, fichamentos e, no fim, um ambiente para escrever o trabalho acadêmico completo. Nos próximos posts mostro cada uma dessas etapas e o que deu errado no caminho.</p>
+<p>Se você também vive entre PDFs e referências, fique por aqui.</p>
+<hr />
+<h2>Quadro rápido</h2>
+<table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Data</th>
+<th>O que entrou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0.1</td>
+<td>27/10/2026</td>
+<td>Base do projeto, SQLite, importação de arquivos e interface editorial</td>
+</tr>
+<tr>
+<td>0.1.0</td>
+<td>27/10/2026</td>
+<td>Leitor de PDF, anotações, citações ABNT, editor com KaTeX e cofre de IA</td>
+</tr>
+</tbody>
+</table>
+<p><em>Acompanhe o desenvolvimento pelo <a href="https://github.com/vitorkrewer">GitHub</a>.</em></p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Pulsares Research</h3>
+              </div>
+              <span class="series-counter">Parte 1 de 7</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <div class="series-btn series-btn-disabled">
+                <span class="series-btn-sub">Início da série</span>
+                <span class="series-btn-title">Este é o primeiro artigo</span>
+              </div>
+              
+              <a href="../../posts/pulsares-etiquetas-e-grafo/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">Pulsares, dia 2 (parte 1): etiquetas que se organizam e um grafo para enxergar as ideias</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 7 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="current">
+                  <a href="../../posts/pulsares-por-que-comecei/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Por que comecei o Pulsares Research (e o que o Magnetares tem a ver com isso)</span>
+                    <span class="series-item-date">27 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-etiquetas-e-grafo/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Pulsares, dia 2 (parte 1): etiquetas que se organizam e um grafo para enxergar as ideias</span>
+                    <span class="series-item-date">28 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-colecoes/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Pulsares, dia 2 (parte 2): coleções e as correções que ninguém comemora</span>
+                    <span class="series-item-date">28 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-stickers-e-tarefas/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Pulsares, dia 2 (parte 3): trazendo stickers e tarefas do Magnetares</span>
+                    <span class="series-item-date">28 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-fichamentos/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Pulsares, dia 2 (parte 4): fichamento de verdade, com fórmulas, diagramas e ABNT</span>
+                    <span class="series-item-date">28 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-projetos-academicos/">
+                    <span class="series-item-num">#6</span>
+                    <span class="series-item-title">Pulsares, dia 2 (parte 5): uma IDE para escrever tese, dissertação e artigo</span>
+                    <span class="series-item-date">28 de outubro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-importador-de-documentos/">
+                    <span class="series-item-num">#7</span>
+                    <span class="series-item-title">Pulsares, dia 3: importar manuscritos .docx, .odt e .doc sem perder a estrutura</span>
+                    <span class="series-item-date">29 de outubro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

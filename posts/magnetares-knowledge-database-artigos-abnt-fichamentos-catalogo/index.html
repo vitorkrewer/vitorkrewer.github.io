@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico</title>
+  <meta name="description" content="Como impedi o modelo de inventar referências bibliográficas cruzando quatro bases científicas, criei o inventário JSON de rastreabilidade para citações apud…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico" />
+  <meta property="og:description" content="Como impedi o modelo de inventar referências bibliográficas cruzando quatro bases científicas, criei o inventário JSON de rastreabilidade para citações apud…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-08-20T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Magnetares Knowledge" />
+  <meta property="article:tag" content="Python" />
+  <meta property="article:tag" content="Escrita Científica" />
+  <meta property="article:tag" content="ABNT" />
+  <meta property="article:tag" content="RAG" />
+  <meta property="article:tag" content="Textual" />
+  <meta property="article:tag" content="SQLite" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico" />
+  <meta name="twitter:description" content="Como impedi o modelo de inventar referências bibliográficas cruzando quatro bases científicas, criei o inventário JSON de rastreabilidade para citações apud…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/#article",
+      "headline": "Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico",
+      "description": "Como impedi o modelo de inventar referências bibliográficas cruzando quatro bases científicas, criei o inventário JSON de rastreabilidade para citações apud…",
+      "datePublished": "2026-08-20T12:00:00-03:00",
+      "dateModified": "2026-08-20T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 2099,
+      "keywords": "Magnetares Knowledge, Python, Escrita Científica, ABNT, RAG, Textual, SQLite",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Magnetares Knowledge"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico",
+          "item": "https://aleatorioehipersensivel.com.br/posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-08-20">20 de agosto de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Magnetares Knowledge</strong> (5 de 11)</span>
+            <a href="../../index.html?tag=Magnetares Knowledge" class="post-tag" style="text-decoration:none">#Magnetares Knowledge</a><a href="../../index.html?tag=Python" class="post-tag" style="text-decoration:none">#Python</a><a href="../../index.html?tag=Escrita Científica" class="post-tag" style="text-decoration:none">#Escrita Científica</a><a href="../../index.html?tag=ABNT" class="post-tag" style="text-decoration:none">#ABNT</a><a href="../../index.html?tag=RAG" class="post-tag" style="text-decoration:none">#RAG</a><a href="../../index.html?tag=Textual" class="post-tag" style="text-decoration:none">#Textual</a><a href="../../index.html?tag=SQLite" class="post-tag" style="text-decoration:none">#SQLite</a>
+            <span class="post-read-time">⏱ 9 min</span>
+            
+            <a href="../../projects.html?highlight=13" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Magnetares Knowledge</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>Quando terminei o gerador de livros didáticos e o indexador vetorial do <strong>Magnetares Knowledge</strong>, achei que dar o próximo passo para escrever artigos científicos seria apenas trocar o prompt pedagógico por um prompt acadêmico. Bastaria pedir resumo, introdução, fundamentação teórica, metodologia, resultados e referências na norma ABNT NBR 6023.</p>
+<p>Na primeira bateria de testes do <code>artigo_cientifico.py</code>, em 16 de agosto de 2026 (<code>v1.6.0</code>), o sistema me entregou um texto com cara de periódico Qualis, dividido em seções, com linguagem impessoal na terceira pessoa e uma lista de doze referências no final. O problema apareceu quando fui checar uma por uma.</p>
+<p>Duas obras da lista final simplesmente não existiam — o modelo havia juntado o sobrenome de um pesquisador real da área com um título plausível e um ano recente. Em outros três parágrafos da revisão de literatura, ele lia um artigo contemporâneo do meu acervo local que mencionava um autor clássico de 1995 e citava o autor de 1995 diretamente, como se eu tivesse o livro original de 1995 aberto na minha máquina. Pior ainda, quando ele tentava aplicar a regra de <code>apud</code>, às vezes colocava o título do PDF no lugar do sobrenome do autor secundário, gerando aberrações como <code>(RUSSELL; NORVIG, 2021 apud A INFLUÊNCIA DA IA NA EDUCAÇÃO, 2026)</code>.</p>
+<p>Escrever material didático tolera paráfrases amplas. Escrever um artigo científico ou um projeto de pesquisa para agências de fomento não tolera citação fantasma nem falso acesso a fonte primária. Passei os dez dias seguintes, entre as versões <code>v1.6.0</code> e <code>v1.7.9</code>, desmontando e reconstruindo a forma como o sistema lida com fontes, citações, fichamentos de obras longas e metadados bibliográficos.</p>
+<hr />
+<h2>Das propostas de pesquisa ao artigo completo</h2>
+<p>Antes de atacar a validação das referências em si, percebi que raramente começo um paper direto pela introdução do artigo. Na prática acadêmica, quase tudo nasce como um projeto ou proposta de pesquisa — aquele documento estruturado no estilo FAPESP ou CNPq em que definimos o problema de pesquisa, a justificativa, o objetivo geral, os objetivos específicos e o desenho metodológico.</p>
+<p>Na versão <code>v1.7.0</code>, criei a tabela <code>propostas_pesquisa</code> no SQLite e integrei um fluxo de duas etapas dentro do <code>artigo_cientifico.py</code>. Eu podia cadastrar uma proposta manualmente preenchendo cada campo ou, a partir da <code>v1.7.9</code>, rodar a geração por briefing. No modo por briefing, digito apenas um parágrafo descrevendo a hipótese ou o recorte que quero investigar; o sistema converte esse parágrafo em vetor, busca no meu acervo local os livros e papers com maior similaridade de cosseno e monta a proposta completa amarrada exclusivamente às obras que eu realmente possuo.</p>
+<p>Coloquei uma trava simples antes de gravar no banco. Assim que o modelo termina de redigir a proposta, ela abre direto no editor Markdown em tela dividida (<code>editor_md.py</code>) no terminal. Eu reviso o problema de pesquisa, corto o que estiver genérico, ajusto os objetivos e só então aprovo a persistência. Se eu rejeitar na tela de revisão, o rascunho é descartado sem sujar o banco.</p>
+<p>Uma vez aprovada a proposta, adicionei a ação de converter proposta em artigo. Em vez de digitar tudo de novo, o gerador de artigos herda o problema, os objetivos, a metodologia e a lista exata de fontes validadas na proposta, fatiando a redação seção por seção e injetando os trechos reais dos arquivos Markdown indexados no RAG (<code>v1.8.0</code>). Na <code>v1.7.8</code>, juntei as duas pontas na visão <strong>Minhas Pesquisas</strong>, que permite exportar um pacote único contendo a proposta original, o artigo derivado, o relatório de citações e uma pasta com os PDFs e Markdowns locais usados no embasamento.</p>
+<hr />
+<h2>A batalha contra as citações inventadas e o apud malformado</h2>
+<p>Para impedir o modelo de citar o título da obra como se fosse autor ou de fingir que leu uma fonte primária que só apareceu citada por terceiros, parei de mandar metadados soltos no prompt. Passei a pré-processar cada obra selecionada no Python para gerar uma chave canônica imutável chamada <code>CITACAO_AUTOR_DATA</code>, acompanhada do identificador interno e da referência ABNT já higienizada.</p>
+<p>Além disso, obriguei o modelo a devolver, ao final de cada seção escrita, um bloco delimitado por <code>---INVENTARIO_FONTES---</code>. O Python intercepta a resposta bruta, separa o texto acadêmico em Markdown do bloco JSON de auditoria e salva o inventário na coluna <code>inventario_fontes</code> da tabela da seção.</p>
+<pre><code class="language-python"># Trecho do contrato exigido em cada ciclo do artigo_cientifico.py
+PROMPT_INVENTARIO = &quot;&quot;&quot;
+Cada fonte é apresentada com ID_FONTE, CITACAO_AUTOR_DATA e REFERENCIA_ABNT.
+Use exatamente a chave CITACAO_AUTOR_DATA indicada. Nunca use o título da obra como autor.
+
+Quando fundamentar ideias que o autor da fonte citou de outra obra (sem acesso à obra primária),
+aplique obrigatoriamente a regra da ABNT NBR 10520:
+(SOBRENOME_AUTOR_ORIGINAL, ANO apud CITACAO_AUTOR_DATA_FONTE_CONSULTADA, p. X)
+
+Ao final da resposta, gere obrigatoriamente o bloco:
+---INVENTARIO_FONTES---
+[
+  {
+    &quot;fato&quot;: &quot;Síntese do argumento afirmado no parágrafo&quot;,
+    &quot;id_fonte&quot;: &quot;local_42&quot;,
+    &quot;citacao_no_texto&quot;: &quot;(RUSSELL; NORVIG, 2021 apud TEIXEIRA; MANUEL, 2026, p. 14)&quot;,
+    &quot;citacao_tipo&quot;: &quot;apud&quot;,
+    &quot;autor_original&quot;: &quot;RUSSELL; NORVIG&quot;,
+    &quot;ano_original&quot;: &quot;2021&quot;,
+    &quot;autor_fonte_secundaria&quot;: &quot;TEIXEIRA; MANUEL&quot;,
+    &quot;ano_fonte_secundaria&quot;: &quot;2026&quot;,
+    &quot;pagina_ou_paragrafo&quot;: &quot;p. 14&quot;
+  }
+]
+&quot;&quot;&quot;
+</code></pre>
+<p>Exigir esse JSON ao final de cada seção teve um efeito curioso no comportamento do modelo. Quando o LLM sabe que precisará preencher <code>id_fonte</code>, <code>citacao_tipo</code> (<code>direta</code>, <code>indireta</code> ou <code>apud</code>), <code>autor_original</code> e <code>autor_fonte_secundaria</code> num array estruturado logo abaixo do texto, a taxa de alucinação de autores no corpo dos parágrafos despenca. E, quando o modelo ainda errava a associação na compilação final, eu tinha os dados estruturados no SQLite para cruzar <code>id_fonte</code> e <code>CITACAO_AUTOR_DATA</code> por código e consolidar a seção de referências de forma determinística, sem deixar o LLM reescrever a lista final de cabeça.</p>
+<p>O segundo flanco dessa guerra estava nos planos de ensino e nas disciplinas em que meu acervo local ainda não tinha livros suficientes sobre um tema muito específico. Nas versões <code>v1.7.4</code> e <code>v1.7.5</code>, construí um pipeline de consulta bibliográfica externa que roda antes da chamada do Gemini, interrogando cinco fontes de dados reais:</p>
+<ol>
+<li><strong>Google Books API</strong> e <strong>Open Library</strong> para livros e manuais técnicos (destinados exclusivamente à Bibliografia Básica).</li>
+<li><strong>Crossref</strong>, <strong>OpenAlex</strong> e <strong>Semantic Scholar</strong> para artigos revisados por pares e anais (destinados à Bibliografia Complementar).</li>
+</ol>
+<p>Claro que integrar cinco APIs públicas no meio de um gerador em lote trouxe dores de cabeça imediatas no mesmo dia (<code>2026-08-20</code>):</p>
+<ul>
+<li>O <strong>Google Books</strong> começou a devolver erro <code>429 Too Many Requests</code> quando eu gerava várias disciplinas em sequência; precisei tratar o <code>429</code> de forma silenciosa e fazer fallback automático para a Open Library sem abortar o plano.</li>
+<li>O <strong>Semantic Scholar</strong> estourava limite de taxa quando eu não tinha uma <code>SEMANTIC_SCHOLAR_API_KEY</code> configurada no <code>.env</code>; ajustei o cliente para pular a consulta silenciosamente quando a chave estiver vazia.</li>
+<li>Muitas APIs devolvem registros sujos — livros sem editora ou sem ISBN, e papers de preprint sem periódico nem DOI. Criei um filtro estrito em Python que descarta qualquer candidato incompleto antes de montar o prompt e normaliza nomes no formato <code>SOBRENOME, Prenomes</code> sem pontos duplicados. Se as APIs retornarem apenas três livros válidos em vez de cinco, o sistema preserva apenas os três reais. Nunca preenche a lacuna com obras inventadas.</li>
+</ul>
+<hr />
+<h2>Fichamentos em ciclos de 75 mil caracteres e diagramas no terminal</h2>
+<p>Com o acervo cheio de livros de 400 páginas e teses de doutorado convertidas para Markdown, surgiu outra necessidade prática da pós-graduação: gerar <strong>fichamentos acadêmicos</strong> (temáticos, de citações ou crítico-analíticos) para estudo próprio.</p>
+<p>Na primeira versão do <code>fichamentos_academicos.py</code> (<code>v1.7.1</code>), tentei mandar a obra inteira de uma vez. Para artigos de 15 páginas funcionava muito bem, mas quando selecionei um livro de quase 600 mil caracteres, aconteceram dois problemas: o modelo comprimia capítulos inteiros em duas linhas superficiais para caber na janela de saída, ou a conexão caía aos quatro minutos de processamento e eu perdia tudo.</p>
+<p>No mesmo dia (<code>v1.7.2</code>), refatorei a leitura para operar em <strong>ciclos de 75 mil caracteres</strong> (<code>TAMANHO_CICLO_CARACTERES = 75_000</code>), apoiada por uma nova tabela relacional <code>fichamento_ciclos</code>.</p>
+<pre><code class="language-python">def _fatiar_markdown_em_ciclos(conteudo_md: str, limite: int = 75_000) -&gt; list[str]:
+    &quot;&quot;&quot;Divide obras extensas respeitando quebras de parágrafo para fichamento incremental.&quot;&quot;&quot;
+    if len(conteudo_md) &lt;= limite:
+        return [conteudo_md]
+    blocos, atual, tamanho_atual = [], [], 0
+    for paragrafo in conteudo_md.split(&quot;\n\n&quot;):
+        tam_p = len(paragrafo) + 2
+        if tamanho_atual + tam_p &gt; limite and atual:
+            blocos.append(&quot;\n\n&quot;.join(atual))
+            atual, tamanho_atual = [paragrafo], tam_p
+        else:
+            atual.append(paragrafo)
+            tamanho_atual += tam_p
+    if atual:
+        blocos.append(&quot;\n\n&quot;.join(atual))
+    return blocos
+</code></pre>
+<p>A lógica passou a imitar como eu ficho um livro grosso na vida real. O sistema fatia o Markdown respeitando as quebras de parágrafo, lê o bloco 1 (primeiros 75 mil caracteres), extrai as teses, conceitos, citações literais verificáveis e páginas daquele trecho e grava o mapa intermediário na tabela <code>fichamento_ciclos</code>. Se a internet cair ou a API falhar no bloco 6 de 8, basta clicar em <strong>Retomar Geração por Ciclos</strong> no menu e ele continua exatamente do bloco 6. Só quando todos os blocos intermediários estão salvos é que o modelo faz a síntese final consolidada, separando com clareza o que é argumento do autor original e o que é comentário crítico do fichador.</p>
+<p>Para ajudar a visualizar a estrutura de uma tese sem sair do terminal, pedi para o fichamento gerar ao final dois diagramas em sintaxe Mermaid (<code>mindmap</code> e <code>flowchart TD</code>). E, na versão <code>v1.7.3</code>, integrei a biblioteca <code>termaid</code> dentro do <code>editor_md.py</code>. Quando abro o fichamento no editor Textual em tela dividida, o painel da esquerda mostra o código Markdown puro e o painel da direita intercepta os blocos ````mermaid<code> e desenha o fluxograma em caracteres Unicode direto no terminal, mantendo o código original intacto na hora de exportar. Aproveitei para consertar um bug irritante no preview (</code>v1.7.2<code>): envolvi o painel direito num contêiner </code>VerticalScroll` com sincronização proporcional bidirecional, para que rolar o texto no editor desça o preview exatamente na mesma proporção.</p>
+<hr />
+<h2>Por que criei um segundo banco SQLite só para o catálogo bibliográfico</h2>
+<p>Até a versão <code>v1.7.6</code>, toda obra conhecida pelo sistema morava na tabela <code>conhecimento</code> do <code>academico.db</code>. Mas essa tabela foi desenhada para o acervo físico/digital do RAG — ela esperava um arquivo PDF ou DOCX original, um arquivo <code>.md</code> convertido, links para o Bunny CDN e dezenas de vetores na tabela <code>conhecimento_embeddings</code>.</p>
+<p>Na rotina de coordenação e elaboração de matrizes curriculares, porém, muitas vezes eu tenho planilhas, listas de bibliografias de cursos ou arquivos <code>.json</code> e <code>.yaml</code> com centenas de referências clássicas homologadas pelo MEC para as quais eu não tenho (nem preciso ter) o PDF completo no disco. Eu só preciso dos metadados exatos — título, autores, ano, editora, edição, ISBN, DOI e referência ABNT — para compor a bibliografia básica e complementar de planos de ensino sem depender de buscas externas a toda hora.</p>
+<p>Misturar milhares de referências &quot;somente metadados&quot; na tabela do RAG ia poluir os seletores de escrita profunda (que exigem texto integral em Markdown para fazer grounding). Por isso, na versão <code>v1.7.7</code>, tomei a decisão de criar um segundo banco SQLite dedicado: <code>data/db/catalogo_bibliografico.db</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Acervo de Conhecimento (<code>academico.db</code>)</th>
+<th>Catálogo Bibliográfico (<code>catalogo_bibliografico.db</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objetivo principal</strong></td>
+<td>Grounding de conteúdo profundo, leitura integral, RAG e fichamentos</td>
+<td>Referenciamento rápido ABNT para planos de ensino, ementas e bibliografias</td>
+</tr>
+<tr>
+<td><strong>Exige arquivo físico (<code>.pdf</code>/<code>.md</code>)?</strong></td>
+<td>Sim (local ou sincronizado na Bunny CDN)</td>
+<td>Não (armazena apenas metadados verificados)</td>
+</tr>
+<tr>
+<td><strong>Possui vetores de embedding?</strong></td>
+<td>Sim (<code>conhecimento_embeddings</code> com <code>gemini-embedding-001</code>)</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><strong>Deduplicação automática</strong></td>
+<td>Por hash e nome de arquivo normalizado</td>
+<td>Por <code>DOI</code>, <code>ISBN</code>, <code>ISSN</code> ou chave composta <code>título + autor + ano</code></td>
+</tr>
+<tr>
+<td><strong>Formas de alimentação</strong></td>
+<td>Upload de arquivos com conversão OCR/MarkItDown</td>
+<td>Importador JSON/YAML em lote, cadastro manual ou busca assistida nas 5 APIs</td>
+</tr>
+</tbody>
+</table>
+<p>Construí um navegador próprio em Textual para esse catálogo, com busca incremental por título, autor ou área, painel lateral de detalhes e o atalho <code>E</code> para editar qualquer campo na hora. Também criei um modo de <strong>Busca e Revisão de Candidatos</strong>: digito uma lista de termos (por exemplo, cinco temas de engenharia de dados), o sistema varre Google Books, Open Library, Crossref e OpenAlex em segundo plano, exibe os resultados formatados em ABNT numa tabela de revisão e eu marco apenas os livros e artigos que quero importar para o <code>catalogo_bibliografico.db</code>.</p>
+<p>A partir daí, na versão <code>v1.8.0</code>, a fronteira ficou cristalina dentro do <strong>Magnetares Knowledge</strong>: o catálogo bibliográfico e as APIs científicas fornecem metadados limpos e referências padronizadas para planos de ensino, enquanto a redação argumentativa de artigos científicos e livros didáticos consome os trechos reais em Markdown do acervo vetorizado. No próximo post da série, conto como levei essa mesma base para gerar matrizes baseadas em Competências, Habilidades e Atitudes (CHA), eBooks comerciais de lançamento de cursos, consultoria sobre legislação do MEC e replicação na nuvem com Turso.</p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Magnetares Knowledge</h3>
+              </div>
+              <span class="series-counter">Parte 5 de 11</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <a href="../../posts/magnetares-knowledge-database-planos-ensino-livros-didaticos-ia/" class="series-btn series-btn-prev">
+                <span class="series-btn-sub">← Artigo anterior</span>
+                <span class="series-btn-title">Planos de ensino completos, disciplinas avulsas e o escritor iterativo de livros didáticos</span>
+              </a>
+              
+              <a href="../../posts/magnetares-knowledge-database-cha-ebooks-legislacao-turso-cloud/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">Competências CHA, eBooks comerciais de cursos, base de legislação educacional e réplica na nuvem Turso</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 11 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-arquitetura-inicial-tui-sqlite/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Por que criei o Magnetares Knowledge, os menus retrô em Curses e a virada do JSON solto para o SQLite</span>
+                    <span class="series-item-date">16 de abril de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-matrizes-embeddings-instituicoes-bi/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Matrizes curriculares sem repetição, busca vetorial entre áreas e o filtro por produtoras e instituições</span>
+                    <span class="series-item-date">30 de julho de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-acervo-rag-markitdown-bunny-cdn/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Construindo o gerenciador de conhecimento RAG com MarkItDown, Bunny CDN e assinatura de URLs</span>
+                    <span class="series-item-date">06 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-planos-ensino-livros-didaticos-ia/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Planos de ensino completos, disciplinas avulsas e o escritor iterativo de livros didáticos</span>
+                    <span class="series-item-date">12 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="current">
+                  <a href="../../posts/magnetares-knowledge-database-artigos-abnt-fichamentos-catalogo/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Escrita de artigos científicos com rastreabilidade de apud, fichamentos em ciclos e catálogo bibliográfico</span>
+                    <span class="series-item-date">20 de agosto de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cha-ebooks-legislacao-turso-cloud/">
+                    <span class="series-item-num">#6</span>
+                    <span class="series-item-title">Competências CHA, eBooks comerciais de cursos, base de legislação educacional e réplica na nuvem Turso</span>
+                    <span class="series-item-date">02 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-workspace-ekphos-ojs-trilhas-aprendizagem/">
+                    <span class="series-item-num">#7</span>
+                    <span class="series-item-title">Um estúdio estilo Ekphos no terminal, artigos no padrão OJS SciELO e o gerador de trilhas de aprendizagem</span>
+                    <span class="series-item-date">11 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-concursos-leis-comentadas-ocr-resiliencia/">
+                    <span class="series-item-num">#8</span>
+                    <span class="series-item-title">Apostilas para concursos públicos, leis comentadas artigo por artigo, OCR local e recuperação de falhas da API</span>
+                    <span class="series-item-date">17 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-cadernos-aulas-versionamento-series/">
+                    <span class="series-item-num">#9</span>
+                    <span class="series-item-title">Cadernos de aulas didáticas com controle de versão, técnicas socráticas e séries de postagens</span>
+                    <span class="series-item-date">21 de setembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/magnetares-knowledge-database-studio-tauri-react-milkdown-v3/">
+                    <span class="series-item-num">#10</span>
+                    <span class="series-item-title">Da tela azul do terminal ao desktop multiplataforma com Tauri v2, React, FastAPI, Docker e editor Milkdown</span>
+                    <span class="series-item-date">07 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/vicios-escrita-ia-sicofantia-engenharia-texto/">
+                    <span class="series-item-num">#11</span>
+                    <span class="series-item-title">O que aprendi depurando os vícios de escrita de LLMs em um motor de textos longos</span>
+                    <span class="series-item-date">17 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

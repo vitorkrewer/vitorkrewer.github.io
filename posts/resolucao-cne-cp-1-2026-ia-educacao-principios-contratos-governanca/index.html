@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>A Resolução CNE/CP nº 1/2026 explicada na prática, parte 1 — princípios, contratos de software e o fim da adoção de IA por impulso</title>
+  <meta name="description" content="Uma análise artigo por artigo dos Capítulos I, II e III (Arts. 1º a 8º) e dos Anexos I e II da Resolução CNE/CP nº 1/2026 sob a ótica de quem atua no Ensino…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="A Resolução CNE/CP nº 1/2026 explicada na prática, parte 1 — princípios, contratos de software e o fim da adoção de IA por impulso" />
+  <meta property="og:description" content="Uma análise artigo por artigo dos Capítulos I, II e III (Arts. 1º a 8º) e dos Anexos I e II da Resolução CNE/CP nº 1/2026 sob a ótica de quem atua no Ensino…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+  <meta property="article:published_time" content="2026-11-24T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Resolução CNE/CP 1/2026" />
+  <meta property="article:tag" content="MEC" />
+  <meta property="article:tag" content="Ensino Superior" />
+  <meta property="article:tag" content="Governança de IA" />
+  <meta property="article:tag" content="Legislação Educacional" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Resolução CNE/CP nº 1/2026 explicada na prática, parte 1 — princípios, contratos de software e o fim da adoção de IA por impulso" />
+  <meta name="twitter:description" content="Uma análise artigo por artigo dos Capítulos I, II e III (Arts. 1º a 8º) e dos Anexos I e II da Resolução CNE/CP nº 1/2026 sob a ótica de quem atua no Ensino…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca/#article",
+      "headline": "A Resolução CNE/CP nº 1/2026 explicada na prática, parte 1 — princípios, contratos de software e o fim da adoção de IA por impulso",
+      "description": "Uma análise artigo por artigo dos Capítulos I, II e III (Arts. 1º a 8º) e dos Anexos I e II da Resolução CNE/CP nº 1/2026 sob a ótica de quem atua no Ensino…",
+      "datePublished": "2026-11-24T12:00:00-03:00",
+      "dateModified": "2026-11-24T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 2839,
+      "keywords": "Resolução CNE/CP 1/2026, MEC, Ensino Superior, Governança de IA, Legislação Educacional",
+      "image": "https://aleatorioehipersensivel.com.br/assets/img/vitor.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "A Resolução CNE/CP nº 1/2026 explicada na prática, parte 1 — princípios, contratos de software e o fim da adoção de IA por impulso",
+          "item": "https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            A Resolução CNE/CP nº 1/2026 explicada na prática, parte 1 — princípios, contratos de software e o fim da adoção de IA por impulso
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-11-24">24 de novembro de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)</strong> (1 de 2)</span>
+            <a href="../../index.html?tag=Resolução CNE/CP 1/2026" class="post-tag" style="text-decoration:none">#Resolução CNE/CP 1/2026</a><a href="../../index.html?tag=MEC" class="post-tag" style="text-decoration:none">#MEC</a><a href="../../index.html?tag=Ensino Superior" class="post-tag" style="text-decoration:none">#Ensino Superior</a><a href="../../index.html?tag=Governança de IA" class="post-tag" style="text-decoration:none">#Governança de IA</a><a href="../../index.html?tag=Legislação Educacional" class="post-tag" style="text-decoration:none">#Legislação Educacional</a>
+            <span class="post-read-time">⏱ 13 min</span>
+            
+          </div>
+        </header>
+
+        <div class="prose">
+<p>No dia 12 de novembro de 2026 saiu no Diário Oficial da União, a <strong>Resolução CNE/CP nº 1, de 11 de novembro de 2026</strong> (registrada no portal MEC Normas, em <code>https://mecnormas.mec.gov.br/pesquisa/detalhar/15979</code>, e originada do Parecer CNE/CP nº 15/2026).</p>
+<p>Minha primeira reação não foi a de um espectador acompanhando uma novidade legislativa. Li cada parágrafo com duas janelas abertas na cabeça. Na primeira estava a minha rotina no Ensino Superior e na Educação a Distância — reuniões de NEAD, estruturação de matrizes curriculares, revisão de planos de ensino e preparação para comissões de avaliação do MEC e do INEP. Na segunda estavam os repositórios de código das ferramentas de engenharia acadêmica e inteligência artificial que venho construindo nos últimos anos, especialmente o <strong>Magnetares Knowledge</strong> e o <strong>Pulsares Research</strong>, que ainda está em desenvolvimento.</p>
+<p>Durante os últimos três anos, o setor educacional brasileiro viveu uma espécie de corrida do ouro desregulada com modelos de linguagem. Vi mantenedoras comprarem pacotes de chatbots da noite para o dia prometendo atendimento pedagógico integral, coordenações conectarem planilhas de notas de alunos em APIs públicas sem contrato de processamento de dados e plataformas de ensino embutirem botões de geração automática de provas sem nenhuma camada de revisão docente. Havia um vácuo normativo específico para a sala de aula e para a gestão acadêmica.</p>
+<p>A Resolução CNE/CP nº 1/2026 encerra esse período de improviso. Distribuída em <strong>47 artigos organizados ao longo de 8 capítulos</strong>, além de <strong>dois anexos normativos densos</strong> (um Glossário Técnico-Pedagógico com 94 verbetes e um Guia Operacional de Classificação de Risco), a norma institui as Diretrizes Nacionais para a Utilização da Inteligência Artificial na Educação Brasileira.</p>
+<p>Para analisar o conteúdo da resolução sem cair em resumos superficiais com intuito de ranquear em buscadores, decidi escrever e estruturar esta série em cinco partes, analisando a resolução bloco por bloco. Neste primeiro artigo, examino os <strong>Capítulos I, II e o início do Capítulo III (Artigos 1º ao 8º)</strong>, em conjunto com os <strong>Anexos I e II</strong>, traduzindo o texto regulatório do Conselho Nacional de Educação para a prática real de quem coordena cursos, assina contratos de software educacional e projeta sistemas de IA para universidades.</p>
+<p>Como critério de transparência, todos os textos foram escritos com auxílio de IA e revisados por IA e humanos, inclusive utilizando o Magnetares Knowledge, repositório de informações sobre direito educacional do MEC e INEP.</p>
+<p>Um ponto que deve ser observado com olhos atentos é que o uso da inteligência artificial, sob a minha análise e entendimento, deixou de ser uma decisão meramente técnica das equipes de TI para se tornar um ato de conformidade regulatória sujeito à supervisão direta do Ministério da Educação. Não é uma questão de escolha, mas sim uma questão de sobrevivência para as instituições de ensino, visto que a inadequação aos novos parâmetros impacta diretamente os processos de avaliação, regulação e supervisão institucional.</p>
+<p>A todos que aprenderem, de alguma forma, a operar agentes de inteligência artificial, passaram a fazer mais, dentro de um lapso temporal menor do que seria humanamente possível. Isso se aplica a todos os setores, sejam eles corporativos, sejam eles acadêmicos.</p>
+<p>Enquanto escrevo, por exemplo, este artigo, diversas tarefas estão sendo desempenhadas por ferramentas de IA, com ciclos de monitoramento e correção, com revisões finais feitas por mim. Claude, Antigravity e Codex passaram a operar como aplicações de rotina, quase como uma extensão da minha cognição e capacidade de operação.</p>
+<hr />
+<h2>O escopo nacional e os cinco filtros de legitimidade nos artigos 1º ao 3º</h2>
+<p>O <strong>Capítulo I (Disposições Preliminares)</strong> estabelece a cerca jurídica onde todo o resto da resolução opera. Quem trabalha com regulação educacional sabe que o primeiro instinto de algumas mantenedoras diante de uma norma nova é procurar brechas de escopo. O <strong>Art. 1º, §§ 1º e 2º</strong>, fecha essas portas de uma só vez.</p>
+<p>As diretrizes têm alcance nacional obrigatório para redes e instituições <strong>públicas e privadas</strong> em todas as etapas e modalidades, abarcando Educação Básica, <strong>Educação Superior</strong> (graduação e pós-graduação <em>lato</em> e <em>stricto sensu</em>), <strong>Educação a Distância (EaD)</strong> e <strong>Educação Profissional e Tecnológica (EPT)</strong>. Mais importante do que a abrangência territorial é a trava de entrada do Art. 1º. O uso de IA em ambientes educacionais não se justifica por mera eficiência administrativa ou corte de custos; toda aplicação precisa atravessar simultaneamente <strong>cinco filtros de legitimidade</strong>:</p>
+<ol>
+<li><strong>Finalidade educacional legítima</strong>, demonstrando como a tecnologia serve ao projeto formativo e não apenas à automação burocrática.</li>
+<li><strong>Necessidade</strong>, comprovando que o tratamento algorítmico resolve um problema real não suprido por fluxos pedagógicos convencionais.</li>
+<li><strong>Proporcionalidade</strong>, calibrando o volume de dados coletados e o grau de interferência tecnológica ao objetivo didático pretendido.</li>
+<li><strong>Supervisão humana efetiva</strong>, exigindo que profissionais da educação detenham poder real de revisão, intervenção e veto sobre o resultado computacional.</li>
+<li><strong>Centralidade da mediação pedagógica</strong>, preservando o vínculo humano entre docente e estudante como núcleo inegociável do processo educativo.</li>
+</ol>
+<p>Logo em seguida, o <strong>Art. 2º</strong> desfaz uma armadilha conceitual comum. Muitas diretorias tratam &quot;Inteligência Artificial&quot; como sinônimo exclusivo de grandes modelos de linguagem (LLMs) ou chatbots conversacionais. O CNE adota uma definição funcional abrangente que regula não apenas a <strong>IA generativa e conversacional</strong>, mas também os <strong>sistemas preditivos</strong> (como algoritmos de predição de evasão ou risco de reprovação no AVA), os <strong>algoritmos gerenciais de recomendação e ranqueamento</strong> (motores de trilhas adaptativas e alocação de turmas) e os <strong>agentes autônomos ou semiautônomos</strong> integrados aos fluxos institucionais. Se o seu Ambiente Virtual de Aprendizagem calcula uma nota de propensão à desistência do aluno e dispara ações na secretaria, esse módulo está tão submetido à resolução quanto um assistente generativo de texto.</p>
+<p>Fechando o capítulo preliminar, o <strong>Art. 3º</strong> amarra a norma educacional ao ordenamento legal brasileiro vigente, subordinando qualquer sistema de IA escolar ou universitário à <strong>Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018)</strong>, ao <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong>, ao <strong>ECA Digital</strong> e aos direitos fundamentais constitucionais. Uma falha de governança em um sistema de IA acadêmico deixa de ser mero apontamento pedagógico em recredenciamento do MEC para configurar infração direta à legislação de proteção de dados.</p>
+<hr />
+<h2>A regência humana no artigo 4º e como aplico esse princípio no código</h2>
+<p>No <strong>Capítulo II (Princípios, Objetivos e Diretrizes Pedagógicas)</strong>, o <strong>Art. 4º</strong> detalha os quatro eixos estruturantes da arquitetura educacional mediada por algoritmos. No <strong>Inciso I</strong>, o CNE crava a <strong>centralidade da regência humana</strong>, distinguindo <em>assessoramento</em> de <em>decisão</em>. Sistemas de IA podem organizar insumos, sugerir recortes bibliográficos e mapear lacunas de aprendizagem, mas <strong>jamais substituem o julgamento e a decisão pedagógica do professor, do coordenador ou do colegiado</strong>.</p>
+<p>Quando arquitetei o <strong>Magnetares Knowledge</strong> para estruturar matrizes curriculares, planos de ensino e livros didáticos em SQLite e Python, parti exatamente dessa premissa. No módulo de montagem de matrizes (<code>gerador_utils.py</code>) e no gerador de planos (<code>plano_ensino.py</code>), o modelo de linguagem nunca publica um currículo sozinho. Ele opera sob restrições determinísticas — buscando disciplinas por embeddings vetoriais no catálogo homologado da instituição e aplicando travas de integridade por hash MD5 contra grades clonadas — e entrega uma proposta para que eu, como docente ou coordenador, revise cada ementa, ajuste objetivos e aprove a bibliografia ABNT antes da exportação. O algoritmo faz o cruzamento semântico entre 1.650 disciplinas; a regência curricular permanece 100% humana.</p>
+<p>Os demais incisos do Art. 4º completam essa estrutura:</p>
+<ul>
+<li><strong>Integração curricular progressiva (Inciso II)</strong> — A IA entra nos cursos de maneira gradual e coerente com o amadurecimento cognitivo do estudante e com as Diretrizes Curriculares Nacionais (DCNs) de cada área.</li>
+<li><strong>Proteção de dados, privacidade e segurança da informação (Inciso III)</strong> — Vedação à prática de submeter dados sensíveis de alunos e produções acadêmicas inéditas a serviços de nuvem sem isolamento de locatário (<em>tenant</em>) ou garantias contra treinamento externo.</li>
+<li><strong>Inclusão, equidade, acessibilidade e autonomia intelectual (Inciso IV)</strong> — A tecnologia deve apoiar o Desenho Universal para a Aprendizagem e recursos assistivos enquanto combate a atrofia cognitiva. O objetivo da IA na universidade é expandir a capacidade investigativa do aluno — algo que materializo no <strong>Pulsares Research</strong>, onde o fichamento e o grafo de conceitos exigem leitura ativa sobre o PDF original —, e nunca transformar o estudante em um copista de respostas prontas.</li>
+</ul>
+<hr />
+<h2>Por que o artigo 5º muda todos os contratos com fornecedores de tecnologia educacional</h2>
+<p>Se o Art. 4º orienta a coordenação pedagógica, o <strong>Art. 5º</strong> atinge diretamente a mantenedora, a diretoria de TI e o departamento jurídico das instituições de ensino. Até novembro de 2026, a contratação de plataformas SaaS (<em>Software as a Service</em>) com recursos de IA seguia um roteiro padronizado em que a faculdade assinava um contrato de adesão genérico e os termos de uso transferiam toda a responsabilidade por erros do algoritmo ou vazamentos de contexto para a própria instituição.</p>
+<p>O <strong>Art. 5º da Resolução CNE/CP nº 1/2026</strong> torna esse modelo contratual irregular perante o MEC. Todo processo de aquisição, contratação, licenciamento, parceria ou adoção gratuita de sistemas de IA por instituições de ensino passa a exigir <strong>cláusulas explícitas</strong> garantindo cinco pontos:</p>
+<ol>
+<li><strong>Governança e conformidade regulatória</strong>, vinculando o software às exigências da Resolução CNE/CP nº 1/2026.</li>
+<li><strong>Direito de auditoria técnica e pedagógica</strong>, assegurando que a instituição e os órgãos de supervisão possam inspecionar parâmetros de funcionamento, fontes de dados e critérios de decisão do sistema.</li>
+<li><strong>Transparência algorítmica e explicabilidade</strong>, obrigando o fornecedor a documentar modelos subjacentes, limitações conhecidas, taxas de erro e lógica de recomendação ou avaliação.</li>
+<li><strong>Proteção rigorosa contra uso secundário ou indevido de dados</strong>, vedando que dados pessoais, históricos escolares, interações no AVA e produções intelectuais de docentes e discentes sejam capturados para treinar modelos comerciais próprios ou de terceiros.</li>
+<li><strong>Responsabilização solidária de fornecedores e operadores</strong>, impedindo cláusulas de isenção total da EdTech quando defeitos de projeto, vieses discriminatórios ou falhas de segurança causarem danos acadêmicos, morais ou regulatórios.</li>
+</ol>
+<p>Quem participa de avaliações de fornecedores no Ensino Superior sabe que muitas ferramentas vendidas como &quot;plataformas inteligentes de gestão acadêmica&quot; são apenas <em>wrappers</em> que enviam o texto do aluno via API para modelos externos sem controle de retenção nem trilha de auditoria local. Foi por esbarrar nessa caixa-preta dos softwares de prateleira que construí arquiteturas soberanas e auditáveis no <strong>Magnetares Knowledge</strong>. Mantendo o banco canônico em SQLite local (com sincronização controlada via Turso Cloud e armazenamento próprio no Bunny CDN) e registrando nas tabelas <code>planos_ensino</code>, <code>plano_disciplina</code>, <code>materiais_academicos</code> e <code>material_secoes</code> exatamente qual fonte do acervo alimentou cada seção via RAG (<em>Retrieval-Augmented Generation</em>), qual revisão humana foi aplicada e qual o hash de integridade da matriz, garanto rastreabilidade completa perante qualquer comissão do MEC.</p>
+<p>Se você não está familiarizado com termos como RAG, LLM ou API, não se preocupe. Vou explicar tudo isso de forma simples e clara. Wrapper é uma aplicação que envolve outra aplicação, LLM ou modelo de linguagem é o cérebro que processa a informação e API ou Interface de Programação de Aplicações é a ponte que conecta as aplicações.</p>
+<hr />
+<h2>O fim da adoção por impulso e a governança baseada em risco nos artigos 6º ao 8º</h2>
+<p>No <strong>Capítulo III (Da Adoção, Governança e Gestão de Riscos)</strong>, o <strong>Art. 6º</strong> decreta o fim da implantação de IA por tentativa e erro. <strong>Nenhum sistema de inteligência artificial pode entrar em produção no ambiente institucional sem ser precedido por uma avaliação técnica, pedagógica e de impacto formalmente documentada</strong>. Liberar um plugin de IA no Moodle para todas as turmas &quot;para testar no semestre&quot; passa a configurar não conformidade direta. Antes de ativar qualquer ferramenta, a instituição precisa documentar o problema pedagógico atacado, os dados consumidos, os riscos éticos e cognitivos, a capacitação docente realizada e o protocolo de contingência contra falhas ou alucinações.</p>
+<p>Os <strong>Artigos 7º e 8º</strong> conectam essa avaliação prévia a uma <strong>governança proporcional ao risco</strong>, estruturada pelos dois anexos normativos da resolução. O <strong>Anexo I</strong> traz um <strong>Glossário Técnico-Pedagógico com 94 verbetes oficiais</strong>, padronizando termos como <em>alucinação algorítmica</em>, <em>viés de automação</em>, <em>supervisão humana significativa</em>, <em>avaliação formativa mediada por IA</em>, <em>perfilamento estudantil</em>, <em>dados sintéticos</em> e <em>explicabilidade</em>. Já o <strong>Anexo II (Guia de Classificação de Risco e Salvaguardas Obrigatórias)</strong> divide as aplicações em faixas que vão do risco baixo ou mínimo até sistemas de <strong>risco elevado</strong> (que impactam acesso, avaliação somativa, certificação, progressão, retenção ou perfilamento comportamental) e práticas de <strong>risco inaceitável ou vedadas</strong>.</p>
+<hr />
+<h2>As quatro regras de ouro do Anexo II que todo arquiteto de software educacional precisa dominar</h2>
+<p>O ponto mais estratégico do <strong>Anexo II</strong> em conjunto com os <strong>Arts. 7º e 8º</strong> reside nas <strong>quatro regras metodológicas de enquadramento</strong> que impedem a burla regulatória e redefinem projetos como o <strong>Magnetares Knowledge</strong> e o <strong>Gerador de Trilhas de Aprendizagem</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Regra de Enquadramento (Anexo II)</th>
+<th style="text-align:left">O que a Resolução CNE/CP nº 1/2026 determina</th>
+<th style="text-align:left">Impacto prático na TI e na Coordenação Acadêmica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. Primazia da finalidade concreta sobre o rótulo comercial</strong></td>
+<td style="text-align:left">Classifica-se o risco pelo uso real e pelos efeitos práticos na vida acadêmica do estudante, e nunca pelo rótulo de marketing do fornecedor.</td>
+<td style="text-align:left">Se um software vendido como &quot;Assistente Lúdico de Engajamento&quot; gera um score usado para cortar bolsas ou bloquear rematrículas, ele é auditado como <strong>Alto Risco</strong>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. Prevalência do nível mais restritivo em sistemas multifuncionais</strong></td>
+<td style="text-align:left">Quando uma mesma plataforma executa múltiplas funções com diferentes criticidades, todo o sistema obedece às salvaguardas do nível mais alto presente.</td>
+<td style="text-align:left">Se um AVA possui um gerador de resumos (baixo risco) e, no mesmo pipeline, um corretor automatizado de provas finais (alto risco), toda a suíte submete-se aos controles de alto risco.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. Princípio da precaução em caso de dúvida classificatória</strong></td>
+<td style="text-align:left">Havendo incerteza técnica ou pedagógica entre dois níveis de risco na avaliação do Art. 6º, a instituição deve aplicar o estrato mais rigoroso.</td>
+<td style="text-align:left">Elimina zonas cinzentas em comitês de governança. Na dúvida se um recomendador de trilha afeta a progressão curricular formal, exige-se supervisão docente obrigatória.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. Gatilho de reavaliação obrigatória por integração com banco institucional</strong></td>
+<td style="text-align:left">Ferramentas de baixo risco exigem <strong>nova avaliação formal de risco</strong> no instante em que passam a se integrar ao banco de dados institucional (ERP acadêmico ou AVA oficial).</td>
+<td style="text-align:left">Um chatbot avulso sem login tem um perfil de risco. No segundo em que a TI o conecta via API ao banco do ERP para ler históricos e gravar conceitos, o risco escala e exige nova homologação.</td>
+</tr>
+</tbody>
+</table>
+<p>Essa quarta regra merece atenção redobrada das equipes de desenvolvimento universitário. Quando operamos uma ferramenta desacoplada — como o <strong>Magnetares Knowledge</strong> manipulando apenas matrizes curriculares, ementas e acervos bibliográficos institucionais —, não há tratamento de dados pessoais de alunos nem decisão automatizada sobre indivíduos, mantendo o risco baixo e controlado. Porém, a Resolução CNE/CP nº 1/2026 deixa claro que <strong>conectar uma aplicação de IA ao ERP acadêmico (Totvs RM, Lyceum, JACAD) ou ao banco de produção do AVA não é uma simples tarefa de engenharia de dados; é um evento regulatório</strong> que altera a natureza do sistema e aciona todas as travas de governança crítica.</p>
+<p>A resolução traça uma linha divisória muito clara: enquanto sistemas de apoio à gestão ou ferramentas de criação de conteúdo <em>off-line</em> operam com risco baixo, qualquer arquitetura que utilize os dados de alunos (histórico, notas, frequência, perfil socioeconômico) ou de corpo docente como insumo para gerar recomendações, avaliações, cortes ou trilhas passa a ser tratada como ** Alto Risco (AR)** — independentemente de o fornecedor se posicionar como &quot;assistente&quot; ou &quot;ferramenta pedagógica&quot;.</p>
+<p>Para o desenvolvedor universitário, isso tem duas implicações arquitetônicas brutais:</p>
+<ol>
+<li><strong>Migração de arquitetura obrigatória</strong>:
+A transferência de dados da máquina local (como o SQLite do Magnetares K) para o banco do ERP/AVA configura uma mudança de &quot;espectro de risco&quot;. A arquitetura de &quot;banco próprio + sincronização controlada&quot; deixa de ser apenas uma decisão técnica de soberania de dados e se transforma em requisito legal de conformidade.</li>
+<li><strong>Rotulagem e transparência por padrão</strong>:
+A resolução exige que a instituição mantenha um <strong>inventário público e atualizado</strong> de todos os sistemas de IA em uso, com classificação de risco, versão do modelo, responsáveis, origem dos dados e salvaguardas aplicadas. Isso invalida a prática comum de &quot;esconder&quot; o uso de IA por trás de uma interface de usuário neutra ou de rótulos genéricos.</li>
+</ol>
+<hr />
+<h2>O que vem a seguir na Parte 2 desta série</h2>
+<p>Na <strong>Parte 2</strong> desta série, vou avançar para o <strong>Art. 9º, § 2º</strong>, e para os <strong>Capítulos V e VI (Art. 27 e seguintes)</strong>, dedicados especificamente à Educação Superior, à Educação a Distância e à Educação Profissional e Tecnológica. Vamos analisar por que o CNE proibiu expressamente que chatbots, avatares e &quot;tutores digitais&quot; sejam contabilizados como corpo de tutoria na EaD, como isso será fiscalizado <em>in loco</em> pelo INEP e como estruturar a revisão obrigatória do <strong>PDI (Plano de Desenvolvimento Institucional)</strong> e dos <strong>PPCs (Projetos Pedagógicos de Curso)</strong> usando engenharia curricular auditável.</p>
+<p>Se você quiser consultar ou imprimir o texto normativo integral dos Artigos 1º ao 10 com todas as anotações técnicas, doutrinárias e de governança universitária, <strong><a href="../../content/posts/pdf/resolucao-cne-cp-1-2026-comentada.pdf">clique aqui para baixar a versão comentada em PDF</a></strong>.</p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)</h3>
+              </div>
+              <span class="series-counter">Parte 1 de 2</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <div class="series-btn series-btn-disabled">
+                <span class="series-btn-sub">Início da série</span>
+                <span class="series-btn-title">Este é o primeiro artigo</span>
+              </div>
+              
+              <a href="../../posts/resolucao-cne-cp-1-2026-ensino-superior-ead-tutoria-pdi-ppc/" class="series-btn series-btn-next">
+                <span class="series-btn-sub">Próximo artigo →</span>
+                <span class="series-btn-title">A Resolução CNE/CP nº 1/2026 no Ensino Superior e na EaD, parte 2 — por que chatbot não conta como tutor e o impacto no PDI e nos PPCs</span>
+              </a>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 2 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="current">
+                  <a href="../../posts/resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">A Resolução CNE/CP nº 1/2026 explicada na prática, parte 1 — princípios, contratos de software e o fim da adoção de IA por impulso</span>
+                    <span class="series-item-date">24 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/resolucao-cne-cp-1-2026-ensino-superior-ead-tutoria-pdi-ppc/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">A Resolução CNE/CP nº 1/2026 no Ensino Superior e na EaD, parte 2 — por que chatbot não conta como tutor e o impacto no PDI e nos PPCs</span>
+                    <span class="series-item-date">25 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

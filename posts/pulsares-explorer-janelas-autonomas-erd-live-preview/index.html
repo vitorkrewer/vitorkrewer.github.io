@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M47JSSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <title>Pulsares Explorer, parte 5: janelas independentes, Mapa ER de bancos de dados, prévia web viva e o terminal que caminha junto</title>
+  <meta name="description" content="O que aconteceu quando abri um banco real de 52 mil linhas e a pasta de um projeto web no Pulsares: a separação do Studio Editor e do DB Studio em janelas…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-janelas-autonomas-erd-live-preview/" />
+  <link rel="alternate" type="application/rss+xml" title="Vitor Krewer — Feed RSS" href="https://aleatorioehipersensivel.com.br/feed.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Vitor Krewer | Dev & Educação" />
+  <meta property="og:title" content="Pulsares Explorer, parte 5: janelas independentes, Mapa ER de bancos de dados, prévia web viva e o terminal que caminha junto" />
+  <meta property="og:description" content="O que aconteceu quando abri um banco real de 52 mil linhas e a pasta de um projeto web no Pulsares: a separação do Studio Editor e do DB Studio em janelas…" />
+  <meta property="og:url" content="https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-janelas-autonomas-erd-live-preview/" />
+  <meta property="og:image" content="https://aleatorioehipersensivel.com.br/content/posts/images/shot-5-ermap.jpg" />
+  <meta property="article:published_time" content="2026-11-10T12:00:00-03:00" />
+  <meta property="article:author" content="Vitor Krewer" />
+  <meta property="article:tag" content="Pulsares Explorer" />
+  <meta property="article:tag" content="SQLite" />
+  <meta property="article:tag" content="Modelagem de Dados" />
+  <meta property="article:tag" content="Editor" />
+  <meta property="article:tag" content="Terminal" />
+  <meta property="article:tag" content="Go" />
+  <meta property="article:tag" content="Wails" />
+  <meta property="article:tag" content="Engenharia de Software" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pulsares Explorer, parte 5: janelas independentes, Mapa ER de bancos de dados, prévia web viva e o terminal que caminha junto" />
+  <meta name="twitter:description" content="O que aconteceu quando abri um banco real de 52 mil linhas e a pasta de um projeto web no Pulsares: a separação do Studio Editor e do DB Studio em janelas…" />
+  <meta name="twitter:image" content="https://aleatorioehipersensivel.com.br/content/posts/images/shot-5-ermap.jpg" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-janelas-autonomas-erd-live-preview/#article",
+      "headline": "Pulsares Explorer, parte 5: janelas independentes, Mapa ER de bancos de dados, prévia web viva e o terminal que caminha junto",
+      "description": "O que aconteceu quando abri um banco real de 52 mil linhas e a pasta de um projeto web no Pulsares: a separação do Studio Editor e do DB Studio em janelas…",
+      "datePublished": "2026-11-10T12:00:00-03:00",
+      "dateModified": "2026-11-10T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "wordCount": 1413,
+      "keywords": "Pulsares Explorer, SQLite, Modelagem de Dados, Editor, Terminal, Go, Wails, Engenharia de Software",
+      "image": "https://aleatorioehipersensivel.com.br/content/posts/images/shot-5-ermap.jpg",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-janelas-autonomas-erd-live-preview/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/",
+        "sameAs": [
+          "https://linkedin.com/in/vitorkrewer",
+          "https://github.com/vitorkrewer",
+          "http://lattes.cnpq.br/4432603310392389"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Pulsares Explorer"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Blog",
+          "item": "https://aleatorioehipersensivel.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulsares Explorer, parte 5: janelas independentes, Mapa ER de bancos de dados, prévia web viva e o terminal que caminha junto",
+          "item": "https://aleatorioehipersensivel.com.br/posts/pulsares-explorer-janelas-autonomas-erd-live-preview/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261130b" />
+  <style>
+    @media (min-width: 993px) {
+      html[data-sidebar-collapsed="true"] .sidebar {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right-color: transparent !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+      html[data-sidebar-collapsed="true"] .sidebar-expand-btn {
+        opacity: 0.68 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+
+  <!-- Anti-flash: aplica o tema e o estado do sidebar antes do render -->
+  <script>
+    !function () {
+      try {
+        if (!localStorage.getItem('vk-theme-initialized')) {
+          localStorage.removeItem('vk-theme');
+          localStorage.setItem('vk-theme-initialized', 'true');
+        }
+      } catch (e) {}
+      var t = 'light';
+      try { t = localStorage.getItem('vk-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      try {
+        var collapsed = false;
+        if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=true') !== -1) {
+          collapsed = true;
+        } else if (typeof window.name === 'string' && window.name.indexOf('vk-sidebar-collapsed=false') !== -1) {
+          collapsed = false;
+        } else if (
+          (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vk-sidebar-collapsed') === 'true') ||
+          (typeof localStorage !== 'undefined' && localStorage.getItem('vk-sidebar-collapsed') === 'true')
+        ) {
+          collapsed = true;
+        }
+        if (collapsed) {
+          document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-sidebar-collapsed');
+        }
+      } catch (e) {}
+    }();
+  </script>
+</head>
+<body>
+  <header class="mobile-header-bar">
+    <a href="../../index.html" class="mobile-brand">
+      <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="mobile-brand-avatar" />
+      <span class="mobile-brand-text">VK_</span>
+    </a>
+    <div class="mobile-header-actions">
+      <button class="mobile-menu-btn" id="mobile-menu-trigger" aria-label="Abrir Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      aria-label="Mostrar barra lateral"
+      title="Mostrar barra lateral ["
+      onclick="document.documentElement.removeAttribute('data-sidebar-collapsed');window.name='vk-sidebar-collapsed=false';try{sessionStorage.setItem('vk-sidebar-collapsed','false')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','false')}catch(e){}"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M9 3v18"></path>
+        <path d="m14 9 3 3-3 3"></path>
+      </svg>
+      <span>menu</span>
+      <kbd class="expand-kbd">[</kbd>
+    </button>
+
+    <aside class="sidebar" id="author-sidebar">
+      <button
+        type="button"
+        class="sidebar-collapse-btn"
+        aria-label="Recolher barra lateral (modo leitura)"
+        title="Recolher barra lateral ["
+        onclick="document.documentElement.setAttribute('data-sidebar-collapsed','true');window.name='vk-sidebar-collapsed=true';try{sessionStorage.setItem('vk-sidebar-collapsed','true')}catch(e){};try{localStorage.setItem('vk-sidebar-collapsed','true')}catch(e){}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
+      </button>
+
+      <div class="author-profile">
+        <div class="author-avatar-wrapper">
+          <div class="author-avatar-frame">
+            <img src="../../assets/img/vitor.jpg" alt="Vitor Krewer" class="author-avatar-img" />
+          </div>
+        </div>
+
+        <p class="author-name">Vitor Krewer</p>
+        <p class="author-role" data-i18n="sidebar_role">Dev & Educação · Eng. de Software</p>
+        <p class="author-bio" data-i18n="sidebar_bio">
+          Minha mente vaga por aí; penso em coisas diferentes dia e noite. Como um autor de ficção científica, ponho-me a pensar: E se as coisas fossem assim?
+        </p>
+
+        <nav class="sidebar-nav">
+          <a href="../../index.html" class="sidebar-nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span data-i18n="sidebar_nav_blog">~/blog</span>
+          </a>
+
+          <a href="../../profile.html" class="sidebar-nav-link" style="display: none" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span data-i18n="sidebar_nav_profile">~/perfil</span>
+          </a>
+
+          <a href="../../projects.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="sidebar_nav_projects">~/projetos</span>
+          </a>
+
+          <a href="../../tags.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span data-i18n="sidebar_nav_tags">~/tópicos</span>
+          </a>
+
+          <a href="../../readings.html" class="sidebar-nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span data-i18n="sidebar_nav_readings">~/leituras</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls">
+          <div class="lang-pill-group" role="group" aria-label="Idiomas">
+            <button class="lang-pill-btn active" data-lang="pt-br">PT</button>
+            <button class="lang-pill-btn" data-lang="en">EN</button>
+            <button class="lang-pill-btn" data-lang="es">ES</button>
+          </div>
+          <button class="theme-toggle-btn" aria-label="Alternar tema">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/vitorkrewer" target="_blank" rel="noopener" class="sidebar-social-btn" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="http://lattes.cnpq.br/4432603310392389" target="_blank" rel="noopener" class="sidebar-social-btn" title="Currículo Lattes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </a>
+          <a href="https://magnetaresnotes.com.br/" target="_blank" rel="noopener" class="sidebar-social-btn sidebar-social-btn--full" title="Magnetares Notes" aria-label="Magnetares Notes">
+            <img src="../../assets/img/magnetares-notes-icon.png" alt="Magnetares Notes" width="36" height="36" />
+          </a>
+        </div>
+
+        <div class="sidebar-copyright">
+          <span>© <span class="js-year"></span> Vitor Krewer</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <article class="post-reader">
+        <div style="margin-bottom:1.75rem">
+          <a href="../../index.html"
+            style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s">
+            ← Voltar aos artigos
+          </a>
+        </div>
+
+        <header class="post-hero" style="margin-bottom:2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border)">
+          <h1 class="post-hero-title" style="font-size:2.2rem; font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-primary)">
+            Pulsares Explorer, parte 5: janelas independentes, Mapa ER de bancos de dados, prévia web viva e o terminal que caminha junto
+          </h1>
+          <div class="post-card-meta" style="margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <time class="post-date" datetime="2026-11-10">10 de novembro de 2026</time>
+            <span class="post-series-badge">📖 Série: <strong>Pulsares Explorer</strong> (5 de 5)</span>
+            <a href="../../index.html?tag=Pulsares Explorer" class="post-tag" style="text-decoration:none">#Pulsares Explorer</a><a href="../../index.html?tag=SQLite" class="post-tag" style="text-decoration:none">#SQLite</a><a href="../../index.html?tag=Modelagem de Dados" class="post-tag" style="text-decoration:none">#Modelagem de Dados</a><a href="../../index.html?tag=Editor" class="post-tag" style="text-decoration:none">#Editor</a><a href="../../index.html?tag=Terminal" class="post-tag" style="text-decoration:none">#Terminal</a><a href="../../index.html?tag=Go" class="post-tag" style="text-decoration:none">#Go</a><a href="../../index.html?tag=Wails" class="post-tag" style="text-decoration:none">#Wails</a><a href="../../index.html?tag=Engenharia de Software" class="post-tag" style="text-decoration:none">#Engenharia de Software</a>
+            <span class="post-read-time">⏱ 9 min</span>
+            
+            <a href="../../projects.html?highlight=12" class="post-project-badge" title="Projeto relacionado" style="margin:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Projeto relacionado: <strong>Pulsares Explorer</strong></span>
+            </a>
+          </div>
+        </header>
+
+        <div class="prose">
+<p>Existe uma diferença enorme entre testar uma ferramenta com um arquivo de exemplo de dez linhas e colocá-la para trabalhar num projeto real.</p>
+<p>No dia seguinte à versão <code>1.1.0</code>, abri no <strong>Pulsares DB Studio</strong> um banco SQLite de verdade, com <code>37 MB</code> e <code>52.973</code> registros na tabela de matrizes de disciplinas. Logo depois, cliquei com o botão direito na pasta de um projeto web (<code>dev-full-stack-pos</code>) e pedi para abrir no <strong>Pulsares Studio Editor</strong>.</p>
+<p>Em menos de dez minutos, anotei no caderno uma lista de coisas que precisavam mudar. Algumas eram erros claros de código; outras eram lições de design que só aparecem quando você realmente usa o que construiu. Daí nasceu a <strong>versão 1.1.1</strong>.</p>
+<hr />
+<h2>1. Integrar não é prender tudo na mesma janela (e o caso dos ícones azuis)</h2>
+<p>A primeira coisa que me incomodou foi estrutural. Na <code>1.1.0</code>, quando eu abria o <strong>DB Studio</strong> ou o <strong>Studio Editor</strong>, eles abriam acoplados dentro da janela do explorador de arquivos, cobrindo a lista de pastas lá atrás.</p>
+<p>Na teoria parecia prático. Na prática, estragava o fluxo de trabalho. Se eu estava olhando uma tabela do banco ou editando um arquivo e queria conferir outro diretório no explorador, ficava preso. Percebi na hora: <strong>integrar ferramentas no mesmo ecossistema não significa amarrar todas na mesma janela</strong>. O Pulsares Studio Editor e o Pulsares DB Studio precisavam ser janelas independentes de verdade, livres para ir para outro monitor ou alternar no <code>Alt+Tab</code>.</p>
+<p>Separei a arquitetura para que cada um abrisse na sua própria janela nativa do sistema. Mas aí apareceu um segundo detalhe: olhei para a barra de tarefas do Windows e vi <strong>três ícones de pasta azul idênticos</strong> lado a lado. Para saber qual era o explorador, qual era o editor de código e qual era o banco de dados, eu tinha que passar o mouse um por um.</p>
+<p>Mantive o mesmo fundo azul arredondado para preservar a identidade da família Pulsares, mas desenhei um símbolo próprio para cada ferramenta — a <strong>pasta</strong> para o Explorer, o sinal de <strong>código (<code>&lt;/&gt;</code>)</strong> para o Studio Editor e o <strong>cilindro de dados com engrenagem</strong> para o DB Studio — e fiz cada janela se registrar de forma independente no Windows (<code>AppUserModelID</code> e mensagens <code>WM_SETICON</code>). Agora bato o olho na barra de tarefas e sei exatamente onde clicar.</p>
+<hr />
+<h2>2. Bancos grandes sem engasgo, Mapa de Entidade-Relacionamento e Criador SQLite</h2>
+<p>Com o DB Studio em janela própria, voltei àquele banco de <code>52.973</code> linhas. Quando ele abriu da primeira vez, o rodapé da paginação mostrou um estranho <code>1–NaN of undefined</code> e a abertura demorou mais do que deveria.</p>
+<p>O defeito do <code>NaN</code> era um desencontro bobo de nomes entre o Go e o TypeScript na hora de ler o total de linhas. Já a demora acontecia porque o aplicativo tentava contar todas as linhas de todas as tabelas na força bruta assim que o arquivo abria. Configurei o SQLite para usar memória mapeada (<code>mmap</code> de <code>256 MB</code> e cache de <code>64 MB</code> em RAM) e leitura instantânea de metadados. O banco de <code>52 mil</code> linhas passou a abrir num piscar de olhos.</p>
+<p>Com a velocidade resolvida, coloquei no DB Studio dois recursos que eu queria há muito tempo:</p>
+<h3>O Mapa de Entidade-Relacionamento (Mapa ER)</h3>
+<p>Quando você pega um banco de dados com várias tabelas que se relacionam por chaves primárias (<code>PK</code>) e chaves estrangeiras (<code>FK</code>), olhar só para tabelas isoladas não conta a história toda.</p>
+<p>Adicionei o botão <strong>Mapa ER</strong> na barra superior. Ele lê as relações do banco e monta um diagrama interativo no estilo <em>React Flow</em>: cada tabela vira um cartão que posso arrastar pela tela, com as chaves primárias marcadas em dourado, as estrangeiras em azul e linhas curvas ligando uma tabela à outra (<code>1 ──&lt; N</code>). Se clico numa tabela, ele ilumina todas as conexões dela; se preciso colocar o diagrama num trabalho ou documentação, um clique exporta o desenho inteiro em <code>.svg</code> vetorial.</p>
+<figure class="post-figure"><img loading="lazy" decoding="async" src="../../content/posts/images/shot-5-ermap.jpg" alt="Mapa de Entidade-Relacionamento (Mapa ER) no Pulsares DB Studio exibindo 46 tabelas, relações PK/FK, minimapa e botão de exportação SVG" /><figcaption class="post-figcaption">Mapa de Entidade-Relacionamento (Mapa ER) no Pulsares DB Studio exibindo 46 tabelas, relações PK/FK, minimapa e botão de exportação SVG</figcaption></figure>
+<h3>O Criador de Banco SQLite (de CSV e JSON para <code>.db</code>)</h3>
+<p>Sabe quando você tem uma planilha <code>.csv</code> grande ou um arquivo <code>.json</code> e queria poder fazer consultas SQL nele sem precisar criar banco e tabela na mão? Criei um assistente que lê o arquivo, descobre sozinho o separador e o tipo de cada coluna (número inteiro, decimal, data, texto) e gera o banco <code>.db</code> pronto em segundos — com um <strong>Modo Simples</strong> de um clique e um <strong>Modo Desenvolvedor</strong> para quem quiser ajustar chaves primárias, índices e ver o comando <code>CREATE TABLE</code> ao vivo.</p>
+<hr />
+<h2>3. O projeto web no Studio Editor: pastas reais, prévia conectada e botão direito</h2>
+<p>A segunda metade das correções veio do uso do <strong>Pulsares Studio Editor</strong> naquela pasta do projeto web <code>dev-full-stack-pos</code>.</p>
+<p>Quando cliquei com o botão direito na pasta para abrir no Studio, aconteceram duas coisas erradas:</p>
+<ol>
+<li>Em vez de simplesmente abrir a pasta na lateral, o sistema se confundiu e criou uma aba vazia sem extensão com o nome da pasta (e às vezes abas <code>sem-titulo.md</code> que eu não tinha pedido).</li>
+<li>Quando abri o <code>index.html</code> do projeto e cliquei em <strong>Prévia</strong>, a página apareceu toda desmontada, em preto e branco. O HTML estava lá, mas não conversava com o <code>style.css</code> nem com os arquivos <code>.js</code> que estavam na mesma pasta.</li>
+</ol>
+<p>Corrigi os dois pela raiz:</p>
+<ul>
+<li><strong>Abrir pasta abre a pasta, ponto final:</strong> agora o Studio reconhece quando o caminho recebido é um diretório, carrega todos os arquivos na coluna <strong><code>ARQUIVOS DO PROJETO</code></strong>, limpa qualquer aba fantasma e já deixa o <code>index.html</code> ou <code>README.md</code> pronto na tela.</li>
+<li><strong>Prévia Web Conectada em Tempo Real:</strong> criei uma ponte local (<code>/ __project /</code>) que serve o CSS, o JavaScript e as imagens da pasta junto com o HTML. E fui além: se eu estiver editando o <code>style.css</code> em uma aba e voltar para o <code>index.html</code>, a prévia já mostra o estilo novo na hora, mesmo antes de salvar o arquivo.</li>
+<li><strong>Menu de contexto completo nos arquivos do projeto:</strong> cliquei com o botão direito na lista de arquivos da lateral do Studio e senti falta do básico. Agora posso criar arquivos novos (com botões rápidos para <code>.html</code>, <code>.css</code>, <code>.js</code>, <code>.ts</code>, <code>.go</code>, <code>.py</code>, <code>.sql</code>, <code>.md</code>), criar pastas, duplicar, renomear com <code>F2</code> (atualizando as abas abertas sozinho), mover para outra pasta ou excluir direto por ali.</li>
+</ul>
+<figure class="post-figure"><img loading="lazy" decoding="async" src="../../content/posts/images/shot-8-studio-preview.jpg" alt="Pulsares Studio Editor em janela independente com a árvore de arquivos do projeto à esquerda, o código no centro e a Prévia em Tempo Real renderizando o HTML com CSS e JS conectados" /><figcaption class="post-figcaption">Pulsares Studio Editor em janela independente com a árvore de arquivos do projeto à esquerda, o código no centro e a Prévia em Tempo Real renderizando o HTML com CSS e JS conectados</figcaption></figure>
+<hr />
+<h2>4. O terminal que caminha junto (<code>Follow-up</code>) e 10 idiomas</h2>
+<p>Para fechar a versão <strong>1.1.1</strong>, nasceu uma ideia simples enquanto eu navegava pelo terminal integrado: muitas vezes eu dou <code>cd</code> em duas ou três pastas pelo terminal e, quando olho para cima, o gerenciador de arquivos ficou parado lá na pasta antiga.</p>
+<p>Coloquei na barra do terminal um botão chamado <strong>Follow-up</strong>. Por padrão ele vem desligado, para não mudar sua pasta sem você querer. Mas, quando você o ativa (o pequeno ponto ao lado dele acende), toda vez que você navega para outra pasta no terminal, a aba ativa do explorador lá em cima <strong>caminha junto na mesma hora</strong>.</p>
+<p>Também adicionamos uma barra estreita de ícones (<strong>Activity Bar</strong>) com gaveta flutuante quando a barra lateral está recolhida, o modo portátil para levar o Pulsares no pendrive e ampliamos as traduções completas para <strong>10 idiomas</strong> (<code>pt-BR</code>, <code>en</code>, <code>es</code>, <code>de</code>, <code>fr</code>, <code>it</code>, <code>ja</code>, <code>zh-CN</code>, <code>tr</code> e <code>sv</code>).</p>
+<p>Olhar para trás — desde aqueles primeiros rascunhos debatidos com o Gemini, o ChatGPT e o Claude e da escrita cuidadosa do <code>AGENTS.md</code> e do <code>roadmap.md</code> em repositório fechado — até ver o Explorer, o Studio Editor e o DB Studio trabalhando juntos hoje na minha tela dá aquela sensação boa de que valeu a pena construir com calma. E, como todo projeto que uso todos os dias, a história certamente continua.</p>
+<hr />
+<h2>Quadro rápido</h2>
+<table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Data</th>
+<th>O que entrou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1.1</td>
+<td>10/11/2026</td>
+<td>Studio Editor e DB Studio em janelas independentes com ícones próprios na barra de tarefas, otimização para bancos SQLite grandes, Mapa ER interativo com exportação SVG, Criador SQLite (CSV/JSON), abertura limpa de pastas e Prévia Web conectada no Studio, menu de contexto de projeto, botão Follow-up no terminal, Activity Bar e 10 idiomas</td>
+</tr>
+</tbody>
+</table>
+<p><em>Acompanhe o projeto e baixe as versões pelo <a href="https://github.com/vitorkrewer/pulsares-file-explorer">GitHub</a>.</em></p>
+
+        </div>
+
+        
+          <section class="series-nav-box" aria-label="Navegação da série">
+            <div class="series-nav-header">
+              <div class="series-title-row">
+                <span class="series-pill">Série</span>
+                <h3>Pulsares Explorer</h3>
+              </div>
+              <span class="series-counter">Parte 5 de 5</span>
+            </div>
+            <div class="series-nav-buttons">
+              
+              <a href="../../posts/pulsares-explorer-sftp-tofu-multimidia-studio/" class="series-btn series-btn-prev">
+                <span class="series-btn-sub">← Artigo anterior</span>
+                <span class="series-btn-title">Pulsares Explorer, parte 4: servidores SSH sem programas extras, vídeos gigantes sem engasgo e o nascimento dos estúdios</span>
+              </a>
+              
+              <div class="series-btn series-btn-disabled">
+                <span class="series-btn-sub">Fim da série</span>
+                <span class="series-btn-title">Você leu o artigo mais recente</span>
+              </div>
+            </div>
+            <details class="series-dropdown">
+              <summary class="series-dropdown-toggle">
+                <span>Índice: ver todos os 5 artigos da série</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <ol class="series-posts-list">
+                
+                <li class="">
+                  <a href="../../posts/pulsares-explorer-por-que-construi/">
+                    <span class="series-item-num">#1</span>
+                    <span class="series-item-title">Por que comecei o Pulsares Explorer: seis programas abertos, muitos rascunhos e um plano antes do código</span>
+                    <span class="series-item-date">04 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-explorer-terminal-previas-busca/">
+                    <span class="series-item-num">#2</span>
+                    <span class="series-item-title">Pulsares Explorer, parte 2: o terminal morando embaixo da pasta, quatro jeitos de enxergar arquivos e busca sem espera</span>
+                    <span class="series-item-date">05 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-explorer-produtividade-arquivos-v1/">
+                    <span class="series-item-num">#3</span>
+                    <span class="series-item-title">Pulsares Explorer, parte 3: do laboratório privado à versão 1.0, aposentando utilitários soltos pelo caminho</span>
+                    <span class="series-item-date">06 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="">
+                  <a href="../../posts/pulsares-explorer-sftp-tofu-multimidia-studio/">
+                    <span class="series-item-num">#4</span>
+                    <span class="series-item-title">Pulsares Explorer, parte 4: servidores SSH sem programas extras, vídeos gigantes sem engasgo e o nascimento dos estúdios</span>
+                    <span class="series-item-date">08 de novembro de 2026</span>
+                  </a>
+                </li>
+                <li class="current">
+                  <a href="../../posts/pulsares-explorer-janelas-autonomas-erd-live-preview/">
+                    <span class="series-item-num">#5</span>
+                    <span class="series-item-title">Pulsares Explorer, parte 5: janelas independentes, Mapa ER de bancos de dados, prévia web viva e o terminal que caminha junto</span>
+                    <span class="series-item-date">10 de novembro de 2026</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+          </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../assets/js/i18n.js?v=20261029c"></script>
+  <script src="../../assets/js/main.js?v=20261130b"></script>
+</body>
+</html>

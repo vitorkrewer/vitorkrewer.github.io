@@ -3,7 +3,7 @@ title: "A Resolução CNE/CP nº 1/2026 no Ensino Superior e na EaD, parte 2 —
 slug: resolucao-cne-cp-1-2026-ensino-superior-ead-tutoria-pdi-ppc
 date: "2026-11-25"
 category: "Educação & IA"
-tags: ["Resolução CNE/CP 1/2026", "Ensino Superior", "EaD", "PDI", "PPC", "Tutoria", "Magnetares Knowledge Database"]
+tags: ["Resolução CNE/CP 1/2026", "Ensino Superior", "EaD", "PDI", "PPC", "Tutoria"]
 readTime: "14 min de leitura"
 excerpt: "O que muda na regulação do Ensino Superior, na Educação a Distância e na Educação Profissional com o Art. 9º, § 2º e o Capítulo V da Resolução CNE/CP nº 1/2026, da proibição de substituir tutores humanos por avatares à revisão obrigatória de PDI e PPCs."
 series: "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)"

@@ -7,14 +7,12 @@
         "status": "Rascunho",
         "series": "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)",
         "seriesOrder": 5,
-        "project": 13,
         "tags": [
             "Resolução CNE/CP 1/2026",
             "Artigo 41",
             "Compliance Educacional",
             "Ensino Superior",
-            "Governança de IA",
-            "Magnetares Knowledge Database"
+            "Governança de IA"
         ],
         "readTime": "15 min"
     },
@@ -26,7 +24,6 @@
         "status": "Rascunho",
         "series": "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)",
         "seriesOrder": 4,
-        "project": 13,
         "tags": [
             "Resolução CNE/CP 1/2026",
             "Avaliação Acadêmica",
@@ -45,15 +42,12 @@
         "status": "Rascunho",
         "series": "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)",
         "seriesOrder": 3,
-        "project": 13,
         "tags": [
             "Resolução CNE/CP 1/2026",
             "Pesquisa Científica",
             "Propriedade Intelectual",
             "ABNT",
-            "LGPD",
-            "Magnetares Knowledge Database",
-            "Pulsares Research"
+            "LGPD"
         ],
         "readTime": "14 min"
     },
@@ -65,15 +59,13 @@
         "status": "Publicado",
         "series": "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)",
         "seriesOrder": 2,
-        "project": 13,
         "tags": [
             "Resolução CNE/CP 1/2026",
             "Ensino Superior",
             "EaD",
             "PDI",
             "PPC",
-            "Tutoria",
-            "Magnetares Knowledge Database"
+            "Tutoria"
         ],
         "readTime": "14 min"
     },
@@ -85,14 +77,12 @@
         "status": "Publicado",
         "series": "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)",
         "seriesOrder": 1,
-        "project": 13,
         "tags": [
             "Resolução CNE/CP 1/2026",
             "MEC",
             "Ensino Superior",
             "Governança de IA",
-            "Legislação Educacional",
-            "Magnetares Knowledge Database"
+            "Legislação Educacional"
         ],
         "readTime": "13 min"
     },

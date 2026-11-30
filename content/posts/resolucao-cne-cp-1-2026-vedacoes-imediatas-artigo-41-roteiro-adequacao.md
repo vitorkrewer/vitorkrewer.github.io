@@ -3,7 +3,7 @@ title: "A Resolução CNE/CP nº 1/2026 e o prazo de 12 meses, parte 5 — as pr
 slug: resolucao-cne-cp-1-2026-vedacoes-imediatas-artigo-41-roteiro-adequacao
 date: "2026-11-28"
 category: "Educação & IA"
-tags: ["Resolução CNE/CP 1/2026", "Artigo 41", "Compliance Educacional", "Ensino Superior", "Governança de IA", "Magnetares Knowledge Database"]
+tags: ["Resolução CNE/CP 1/2026", "Artigo 41", "Compliance Educacional", "Ensino Superior", "Governança de IA"]
 readTime: "15 min de leitura"
 excerpt: "O que já está proibido desde novembro de 2026 pelo Artigo 41 da Resolução CNE/CP nº 1/2026 sem prazo de carência e um plano de ação trimestral de 12 meses (Art. 46) para adequar PDI, PPCs, contratos e softwares acadêmicos."
 series: "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)"

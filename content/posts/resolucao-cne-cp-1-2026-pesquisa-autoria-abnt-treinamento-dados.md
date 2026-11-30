@@ -3,7 +3,7 @@ title: "A Resolução CNE/CP nº 1/2026 na pesquisa acadêmica, parte 3 — auto
 slug: resolucao-cne-cp-1-2026-pesquisa-autoria-abnt-treinamento-dados
 date: "2026-11-26"
 category: "Educação & IA"
-tags: ["Resolução CNE/CP 1/2026", "Pesquisa Científica", "Propriedade Intelectual", "ABNT", "LGPD", "Magnetares Knowledge Database", "Pulsares Research"]
+tags: ["Resolução CNE/CP 1/2026", "Pesquisa Científica", "Propriedade Intelectual", "ABNT", "LGPD"]
 readTime: "14 min de leitura"
 excerpt: "Análise profunda dos artigos 10, 15, 21 a 26 e das regras de pesquisa científica do Capítulo V da Resolução CNE/CP nº 1/2026 sobre propriedade intelectual docente e discente, declaração de uso de IA e responsabilidade sobre citações."
 series: "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)"

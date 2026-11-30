@@ -4,7 +4,7 @@ slug: resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca
 date: "2026-11-24"
 status: Publicado
 category: "Educação & IA"
-tags: ["Resolução CNE/CP 1/2026", "MEC", "Ensino Superior", "Governança de IA", "Legislação Educacional", "Magnetares Knowledge Database"]
+tags: ["Resolução CNE/CP 1/2026", "MEC", "Ensino Superior", "Governança de IA", "Legislação Educacional"]
 readTime: "13 min de leitura"
 excerpt: "Uma análise artigo por artigo dos Capítulos I, II e III (Arts. 1º a 8º) e dos Anexos I e II da Resolução CNE/CP nº 1/2026 sob a ótica de quem atua no Ensino Superior e constrói ferramentas de IA para engenharia acadêmica."
 series: "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)"

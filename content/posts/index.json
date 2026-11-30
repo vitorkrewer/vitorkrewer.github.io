@@ -70,6 +70,24 @@
         "readTime": "14 min"
     },
     {
+        "slug": "v2-1-0",
+        "title": "Magnetares Notes v2.1.0: Galeria de Templates, Minhas Conexões e Salto de Desempenho",
+        "excerpt": "A versão 2.1.0 traz uma Galeria com 26 Templates prontos em 10 áreas do conhecimento (+ biblioteca pessoal Meus Templates), o novo módulo Minhas Conexões com grafo interativo e vínculos [[Nota]], além de um amplo ciclo de segurança e desempenho.",
+        "date": "2026-11-25",
+        "status": "Publicado",
+        "series": "Magnetares Notes",
+        "seriesOrder": 16,
+        "project": 9,
+        "tags": [
+            "Magnetares Notes",
+            "Engenharia de Software",
+            "Templates",
+            "Grafo de Conhecimento",
+            "SQLite"
+        ],
+        "readTime": "4 min"
+    },
+    {
         "slug": "resolucao-cne-cp-1-2026-ia-educacao-principios-contratos-governanca",
         "title": "A Resolução CNE/CP nº 1/2026 explicada na prática, parte 1 — princípios, contratos de software e o fim da adoção de IA por impulso",
         "excerpt": "Uma análise artigo por artigo dos Capítulos I, II e III (Arts. 1º a 8º) e dos Anexos I e II da Resolução CNE/CP nº 1/2026 sob a ótica de quem atua no Ensino Superior e constrói ferramentas de IA para engenharia acadêmica.",

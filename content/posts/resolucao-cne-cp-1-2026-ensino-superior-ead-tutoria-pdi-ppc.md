@@ -8,12 +8,12 @@ readTime: "14 min de leitura"
 excerpt: "O que muda na regulação do Ensino Superior, na Educação a Distância e na Educação Profissional com o Art. 9º, § 2º e o Capítulo V da Resolução CNE/CP nº 1/2026, da proibição de substituir tutores humanos por avatares à revisão obrigatória de PDI e PPCs."
 series: "IA na Educação Brasileira (Resolução CNE/CP nº 1/2026)"
 seriesOrder: 2
-status: Rascunho
+status: Publicado
 ---
 
-Na primeira parte desta série sobre a **Resolução CNE/CP nº 1, de 11 de novembro de 2026** (publicada no DOU em 12/11/2026, oriunda do Parecer CNE/CP nº 15/2026 e registrada sob o ID `15979` no portal MEC Normas), analisei os filtros de legitimidade dos artigos iniciais, as cláusulas obrigatórias nos contratos de software (Art. 5º) e as regras de classificação de risco do Anexo II.
+Na primeira parte desta série sobre a **Resolução CNE/CP nº 1, de 11 de novembro de 2026** (publicada no DOU em 12/11/2026, oriunda do Parecer CNE/CP nº 15/2026), analisei os filtros de legitimidade dos artigos iniciais, as cláusulas obrigatórias nos contratos de software (Art. 5º) e as regras de classificação de risco do Anexo II.
 
-Nesta segunda parte, entro no território onde atuo diariamente como professor, coordenador e desenvolvedor de ferramentas como o **Magnetares Knowledge**, e outros projetos prototipados como o **FocusConnecta** e o **Gerador de Trilhas de Aprendizagem**. Examino os dispositivos que atingem a operação da **Educação a Distância (EaD)**, a governança na **Educação Superior** e a prática na **Educação Profissional e Tecnológica (EPT)** — cobrindo o **Art. 9º, § 2º**, o **Capítulo V (Art. 27 e seguintes)** e o **Capítulo VI**.
+Nesta segunda parte, entro no território onde atuo diariamente como professor, coordenador e desenvolvedor de ferramentas como o **Magnetares Knowledge**, e outros projetos prototipados. Examino os dispositivos que atingem a operação da **Educação a Distância (EaD)**, a governança na **Educação Superior** e a prática na **Educação Profissional e Tecnológica (EPT)** — cobrindo o **Art. 9º, § 2º**, o **Capítulo V (Art. 27 e seguintes)** e o **Capítulo VI**.
 
 ---
 
@@ -34,16 +34,14 @@ Na prática de quem recebe comissão avaliadora do INEP, o recado é direto. A i
 
 A resolução não proíbe o uso de assistentes inteligentes na EaD; ela proíbe a fraude de fingir que um endpoint de API equivale a um educador. Quando abandonamos a ideia de substituir o tutor humano, abrimos espaço para atacar o verdadeiro gargalo do aluno a distância, que é a **desorganização do estudo autônomo** diante de dezenas de PDFs e videoaulas.
 
-Foi com essa filosofia que projetei duas ferramentas que utilizo na docência e no ecossistema de estudos: o **FocusConnecta** e o **Gerador de Trilhas de Aprendizagem** (integrado ao fluxo de workspace e cadernos do **Magnetares Knowledge Database**).
-
-| Critério Pedagógico e Regulatório | Uso Ilegítimo (Vedado pelo Art. 9º, § 2º) | Uso Legítimo e Auditável (Exemplos na minha arquitetura) |
+| Critério Pedagógico e Regulatório | Uso Ilegítimo (Vedado pelo Art. 9º, § 2º) | Uso Legítimo e Auditável |
 | :--- | :--- | :--- |
 | **Papel do sistema de IA no AVA** | O bot assume a identidade de "Tutor da Disciplina", responde fóruns oficiais e valida entregas sem revisão humana. | O sistema atua explicitamente como organizador cognitivo do estudante e copiloto de curadoria do professor. |
 | **Impacto no dimensionamento humano** | Usado pela mantenedora para inflar a relação aluno/tutor humano ou cortar horas de docência. | Mantém intacto o quadro docente e de tutoria humana, reduzindo apenas o esforço mecânico de formatação. |
-| **Transparência para o estudante** | Interface ambígua ou avatar antropomórfico que induz o aluno a crer que interage com a equipe docente. | No **FocusConnecta**, o estudante controla ciclos de concentração, metas de leitura e revisão espaçada ciente da automação. |
-| **Geração de roteiros de estudo** | Algoritmo opaco que altera o currículo obrigatório ou aprova o aluno automaticamente por cliques. | No **Gerador de Trilhas de Aprendizagem**, a trilha deriva estritamente do plano de ensino aprovado pelo docente no **Magnetares Knowledge Database**. |
+| **Transparência para o estudante** | Interface ambígua ou avatar antropomórfico que induz o aluno a crer que interage com a equipe docente. | Em vários dos meus protótipos, o estudante controla ciclos de concentração, metas de leitura e revisão espaçada ciente da automação. |
+| **Geração de roteiros de estudo** | Algoritmo opaco que altera o currículo obrigatório ou aprova o aluno automaticamente por cliques. | No **Gerador de Trilhas de Aprendizagem**, a trilha deriva estritamente do plano de ensino aprovado pelo docente no **Magnetares Knowledge**. |
 
-No **FocusConnecta**, a tecnologia apoia o aluno em sua escrivaninha durante a noite, ajudando-o a manter o foco, estruturar sessões de leitura ativa e anotar dúvidas para levar à mediação humana. Já no **Gerador de Trilhas de Aprendizagem**, o algoritmo não inventa conteúdos nem avalia o mérito final do estudante; ele decompõe as unidades programáticas já homologadas pelo professor no **Magnetares Knowledge Database** em etapas lógicas de leitura, fichamento e prática. O software organiza a jornada individual do estudante, enquanto a tutoria e a avaliação permanecem 100% nas mãos de professores e tutores humanos contratados.
+A tecnologia apoia o aluno em sua escrivaninha durante a noite, ajudando-o a manter o foco, estruturar sessões de leitura ativa e anotar dúvidas para levar à mediação humana. Já no **Gerador de Trilhas de Aprendizagem**, o algoritmo não inventa conteúdos nem avalia o mérito final do estudante; ele decompõe as unidades programáticas já homologadas pelo professor no **Magnetares Knowledge** em etapas lógicas de leitura, fichamento e prática. O software organiza a jornada individual do estudante, enquanto a tutoria e a avaliação permanecem 100% nas mãos de professores e tutores humanos contratados.
 
 ---
 
@@ -65,9 +63,9 @@ O ponto decisivo do **Art. 27** é a proibição da "governança de fachada" bas
 
 ## Como a arquitetura Human-in-the-Loop do Magnetares Knowledge Database antecipa o artigo 27 na criação de PPCs e Planos de Ensino
 
-As exigências do Art. 27 e seguintes do Capítulo V validam diretamente a arquitetura que construí no **Magnetares Knowledge Database**. Gerar um PPC ou plano de ensino pedindo um texto corrido em um chat genérico da web produz ementas repetitivas, bibliografias alucinadas e zero vínculo com a biblioteca real da faculdade — um passivo regulatório imediato sob a Resolução CNE/CP nº 1/2026.
+As exigências do Art. 27 e seguintes do Capítulo V validam diretamente a arquitetura que construí no **Magnetares Knowledge**. Gerar um PPC ou plano de ensino pedindo um texto corrido em um chat genérico da web produz ementas repetitivas, bibliografias alucinadas e zero vínculo com a biblioteca real da faculdade — um passivo regulatório imediato sob a Resolução CNE/CP nº 1/2026.
 
-No **Magnetares Knowledge Database**, desenhei a engenharia curricular como um fluxo **Human-in-the-Loop (HITL)** determinístico e auditável sobre SQLite (`academico.db`), onde o coordenador e o NDE governam cada transição de estado:
+No **Magnetares Knowledge**, desenhei a engenharia curricular como um fluxo **Human-in-the-Loop (HITL)** determinístico e auditável sobre SQLite (`academico.db`), onde o coordenador e o NDE governam cada transição de estado:
 
 1. **Filtro contratual e institucional na origem** — Antes de montar qualquer grade, o módulo multi-instituição (`instituicoes_ui.py` e `gerador_utils.py`) filtra o catálogo SQLite mantendo apenas as disciplinas e produtoras autorizadas para aquela IES específica, garantindo aderência ao PDI.
 2. **Cruzamento semântico por embeddings e trava de integridade** — O motor vetorial (`indexador_vetorial.py`) seleciona disciplinas candidatas cruzando Área Primária e Área Secundária entre as 1.650 matérias do banco, e a função `verificar_integridade_global()` aplica comparação de conjuntos e hash MD5 para barrar grades duplicadas entre cursos.
@@ -101,4 +99,10 @@ Para fechar esta segunda parte, resumo as quatro ações que qualquer coordenaç
 3. **Atualização estruturada dos PPCs via NDE** — Incluir nas atas de NDE e nos PPCs a matriz de competências em IA alinhada ao perfil do egresso, as regras para avaliações e TCCs e os recursos tecnológicos homologados.
 4. **Blindagem das práticas de laboratório na EPT e nos CSTs** — Revisar os planos de ensino das disciplinas práticas para garantir avaliações onde o aluno demonstre domínio autônomo dos fundamentos técnicos antes de usar copilotos de IA.
 
-Na **Parte 3** desta série, recuo na numeração dos capítulos para examinar o **Capítulo IV**, dedicado à **Educação Básica**, à proteção de crianças e adolescentes, ao desenvolvimento cognitivo por faixa etária e ao papel insubstituível da escola na alfabetização e na socialização humana.
+Na **Parte 3** desta série, avanço para o exame das diretrizes sobre **pesquisa acadêmica, autoria intelectual, proteção da produção docente e discente contra o treinamento não autorizado de modelos de terceiros (Art. 15)**, transparência algorítmica e governança de dados.
+
+> 📄 **Material Complementar em PDF — Caderno Comentado Artigo por Artigo (Parte 2 — Cap. III, Arts. 11 ao 20)**
+>
+> Preparei o segundo volume do caderno técnico e doutrinário em PDF com o texto integral dos **Artigos 11 ao 20 da Resolução CNE/CP nº 1/2026**, contendo comentários jurídicos, diálogo com a LDB, LGPD, ECA e Lei de Direitos Autorais, além de diretrizes práticas sobre formação docente permanente, governança institucional, proteção da propriedade intelectual contra treinamento de modelos de terceiros e regras para a Educação Básica.
+>
+> **[📥 Baixar PDF — Resolução CNE/CP nº 1/2026 Comentada — Parte 2 (Arts. 11 ao 20)](../content/posts/pdf/resolucao-cne-cp-1-2026-comentada-parte-2.pdf)**

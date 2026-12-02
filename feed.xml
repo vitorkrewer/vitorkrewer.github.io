@@ -6,7 +6,15 @@
     <atom:link href="https://aleatorioehipersensivel.com.br/feed.xml" rel="self" type="application/rss+xml" />
     <description>Artigos técnicos sobre engenharia de software, inteligência artificial, regulação educacional e projetos em tecnologia.</description>
     <language>pt-br</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 -0300</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0300</lastBuildDate>
+    <item>
+      <title>Stairway to Heaven: o que, afinal, essa música quer dizer?</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/stairway-to-heaven-o-que-afinal-essa-musica-quer-dizer/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/stairway-to-heaven-o-que-afinal-essa-musica-quer-dizer/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0300</pubDate>
+      <description>Uma investigação sem respostas fáceis sobre o clássico do Led Zeppelin: da história em Headley Grange às declarações de Robert Plant, às três leituras da letra, às polêmicas e ao papel do simbolismo hermético de Jimmy Page.</description>
+      <category>Led Zeppelin</category><category>Stairway to Heaven</category><category>Rock Clássico</category><category>Música</category><category>Análise</category>
+    </item>
     <item>
       <title>A Resolução CNE/CP nº 1/2026 no Ensino Superior e na EaD, parte 2 — por que chatbot não conta como tutor e o impacto no PDI e nos PPCs</title>
       <link>https://aleatorioehipersensivel.com.br/posts/resolucao-cne-cp-1-2026-ensino-superior-ead-tutoria-pdi-ppc/</link>
@@ -238,14 +246,6 @@
       <pubDate>Tue, 06 Oct 2026 12:00:00 -0300</pubDate>
       <description>Trazendo a experiência Magnetares nativamente para distribuições Linux (Debian/Ubuntu via .deb e AppImage universal). Melhorias severas de sincronização de estado.</description>
       <category>Linux</category><category>AppImage</category><category>Release</category><category>Magnetares Notes</category>
-    </item>
-    <item>
-      <title>Magnetares Notes v1.2.0: Editor Ampliado e Sincronização Automática</title>
-      <link>https://aleatorioehipersensivel.com.br/posts/v1-2-0/</link>
-      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-2-0/</guid>
-      <pubDate>Mon, 28 Sep 2026 12:00:00 -0300</pubDate>
-      <description>Editor Tiptap super carregado com hiperlinks, formatação de código inline e criação rica de tabelas. Sincronização em nuvem agora rodando em background perfeitamente.</description>
-      <category>Tiptap</category><category>Sincronização</category><category>Release</category><category>Magnetares Notes</category>
     </item>
   </channel>
 </rss>

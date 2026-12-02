@@ -449,16 +449,22 @@ async function loadPost() {
 
                 const defaultLinkRenderer = renderer.link.bind(renderer);
                 renderer.link = function (hrefOrObj, title, text) {
-                    if (typeof hrefOrObj === 'object' && hrefOrObj !== null) {
-                        if (hrefOrObj.href && /^(?:\.\/)?pdf\//i.test(hrefOrObj.href)) {
-                            hrefOrObj.href = '../content/posts/' + hrefOrObj.href.replace(/^\.\//, '');
+                    const isObj = typeof hrefOrObj === 'object' && hrefOrObj !== null;
+                    let rawHref = isObj ? hrefOrObj.href : hrefOrObj;
+                    if (rawHref && /^(?:\.\/)?pdf\//i.test(rawHref)) {
+                        rawHref = '../content/posts/' + rawHref.replace(/^\.\//, '');
+                        if (isObj) hrefOrObj.href = rawHref;
+                        else hrefOrObj = rawHref;
+                    }
+                    const htmlLink = isObj
+                        ? defaultLinkRenderer(hrefOrObj)
+                        : defaultLinkRenderer(hrefOrObj, title, text);
+                    if (rawHref && /^https?:\/\//i.test(rawHref) && !/^https?:\/\/(?:www\.)?aleatorioehipersensivel\.com\.br\b/i.test(rawHref)) {
+                        if (!/\btarget=/.test(htmlLink)) {
+                            return htmlLink.replace(/^<a\b/, '<a target="_blank" rel="noopener noreferrer"');
                         }
-                        return defaultLinkRenderer(hrefOrObj);
                     }
-                    if (hrefOrObj && /^(?:\.\/)?pdf\//i.test(hrefOrObj)) {
-                        hrefOrObj = '../content/posts/' + hrefOrObj.replace(/^\.\//, '');
-                    }
-                    return defaultLinkRenderer(hrefOrObj, title, text);
+                    return htmlLink;
                 };
 
                 marked.setOptions({ breaks: true, gfm: true, renderer });

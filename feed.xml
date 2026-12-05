@@ -6,7 +6,15 @@
     <atom:link href="https://aleatorioehipersensivel.com.br/feed.xml" rel="self" type="application/rss+xml" />
     <description>Artigos técnicos sobre engenharia de software, inteligência artificial, regulação educacional e projetos em tecnologia.</description>
     <language>pt-br</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0300</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 -0300</lastBuildDate>
+    <item>
+      <title>Em busca do tempo emprestado</title>
+      <link>https://aleatorioehipersensivel.com.br/posts/em-busca-do-tempo-emprestado/</link>
+      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/em-busca-do-tempo-emprestado/</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 -0300</pubDate>
+      <description>Sobre o vira-tempo de Hermione, a física do impossível e as horas que a gente queria viver de novo — um ensaio entre Harry Potter, Einstein, Novikov, Matt Haig e Milan Kundera.</description>
+      <category>Física</category><category>Literatura</category><category>Viagem no Tempo</category><category>Harry Potter</category><category>Ensaio</category>
+    </item>
     <item>
       <title>Stairway to Heaven: o que, afinal, essa música quer dizer?</title>
       <link>https://aleatorioehipersensivel.com.br/posts/stairway-to-heaven-o-que-afinal-essa-musica-quer-dizer/</link>
@@ -238,14 +246,6 @@
       <pubDate>Tue, 06 Oct 2026 12:00:00 -0300</pubDate>
       <description>Novo mural em tela cheia para gerenciar dezenas de notas adesivas (Stickers) coloridas com Drag &amp; Drop e suporte nativo a múltiplos quadros (Boards).</description>
       <category>Mural de Stickers</category><category>Release</category><category>Magnetares Notes</category>
-    </item>
-    <item>
-      <title>Magnetares Notes v1.3.0: Novo AppImage e Site Atualizado</title>
-      <link>https://aleatorioehipersensivel.com.br/posts/v1-3-0/</link>
-      <guid isPermaLink="true">https://aleatorioehipersensivel.com.br/posts/v1-3-0/</guid>
-      <pubDate>Tue, 06 Oct 2026 12:00:00 -0300</pubDate>
-      <description>Trazendo a experiência Magnetares nativamente para distribuições Linux (Debian/Ubuntu via .deb e AppImage universal). Melhorias severas de sincronização de estado.</description>
-      <category>Linux</category><category>AppImage</category><category>Release</category><category>Magnetares Notes</category>
     </item>
   </channel>
 </rss>

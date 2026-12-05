@@ -1,5 +1,21 @@
 [
     {
+        "slug": "em-busca-do-tempo-emprestado",
+        "title": "Em busca do tempo emprestado",
+        "excerpt": "Sobre o vira-tempo de Hermione, a física do impossível e as horas que a gente queria viver de novo — um ensaio entre Harry Potter, Einstein, Novikov, Matt Haig e Milan Kundera.",
+        "date": "2026-12-05",
+        "status": "Publicado",
+        "category": "Cultura & Ciência",
+        "tags": [
+            "Física",
+            "Literatura",
+            "Viagem no Tempo",
+            "Harry Potter",
+            "Ensaio"
+        ],
+        "readTime": "10 min"
+    },
+    {
         "slug": "stairway-to-heaven-o-que-afinal-essa-musica-quer-dizer",
         "title": "Stairway to Heaven: o que, afinal, essa música quer dizer?",
         "excerpt": "Uma investigação sem respostas fáceis sobre o clássico do Led Zeppelin: da história em Headley Grange às declarações de Robert Plant, às três leituras da letra, às polêmicas e ao papel do simbolismo hermético de Jimmy Page.",
